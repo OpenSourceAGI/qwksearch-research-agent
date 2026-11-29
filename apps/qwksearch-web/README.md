@@ -22,7 +22,8 @@ in `app/`.
 | Docs | `/docs` | Fumadocs over `packages/qwksearch-help-docs`. |
 | Accounts | `/login`, `/settings` | better-auth — Google, Discord and LinkedIn OAuth, plus email via Resend. |
 | Admin | `/admin` | Gated on `ADMIN_EMAILS`; nobody is an admin when it is unset. |
-| Marketing | `/features`, `/enterprise`, `/legal` | Static pages. |
+| Marketing | `/features`, `/enterprise` | Static pages. |
+| Legal | `/terms`, `/privacy` | Terms of Service and Privacy Policy, from `packages/legal-terms-privacy-policy`. `/legal/privacy` (the old combined page) redirects to `/privacy`. |
 
 ## Stack
 

@@ -160,7 +160,7 @@ export function EnterpriseSignupForm({ className }: { className?: string }) {
           I agree to receive communications about {config.appName} and accept
           the{" "}
           <Link
-            href="/legal/privacy"
+            href="/privacy"
             className="hover:text-foreground underline underline-offset-2"
           >
             privacy policy
@@ -184,8 +184,21 @@ export function EnterpriseSignupForm({ className }: { className?: string }) {
       </Button>
 
       <p className="text-muted-foreground text-center text-xs">
-        By submitting this form, you agree to our terms of service and privacy
-        policy. We typically respond within 24 hours.
+        By submitting this form, you agree to our{" "}
+        <Link
+          href="/terms"
+          className="hover:text-foreground underline underline-offset-2"
+        >
+          terms of service
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/privacy"
+          className="hover:text-foreground underline underline-offset-2"
+        >
+          privacy policy
+        </Link>
+        . We typically respond within 24 hours.
       </p>
     </form>
   );

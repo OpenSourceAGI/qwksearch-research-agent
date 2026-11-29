@@ -55,6 +55,12 @@ const nextConfig = {
       "node:url": { browser: "./lib/stubs/node-builtins-browser.mjs" },
     },
   },
+  async redirects() {
+    return [
+      // The combined Terms + Privacy page, before it was split in two.
+      { source: "/legal/privacy", destination: "/privacy", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

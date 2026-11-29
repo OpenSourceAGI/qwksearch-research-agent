@@ -633,7 +633,9 @@ const FOOTER_SECTIONS: { title: string; links: FooterLink[] }[] = [
   },
   {
     title: "Legal",
-    links: listFooterLinks.filter((link) => link.url.startsWith("/legal")),
+    links: listFooterLinks.filter(
+      (link) => link.url === "/terms" || link.url === "/privacy",
+    ),
   },
 ];
 
