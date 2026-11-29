@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useTrendingNews } from '../src/hooks/useTrendingNews';
 import * as trendingApi from '../src/api/trending';
@@ -88,5 +88,49 @@ describe('useTrendingNews', () => {
     resolve(DATA);
 
     expect(result.current.data).toBeNull();
+  });
+
+  it('drops the previous source’s list when the source changes', async () => {
+    let resolveSecond!: (value: TrendingNewsData) => void;
+    const spy = vi
+      .spyOn(trendingApi, 'getTrendingNews')
+      .mockResolvedValueOnce(DATA)
+      .mockReturnValueOnce(
+        new Promise<TrendingNewsData>((r) => {
+          resolveSecond = r;
+        })
+      );
+
+    const { result, rerender } = renderHook(
+      (props: { source: 'trending' | 'hckr' }) => useTrendingNews({ apiEndpoint: ENDPOINT, ...props }),
+      { initialProps: { source: 'trending' } }
+    );
+    await waitFor(() => expect(result.current.data).toEqual(DATA));
+
+    rerender({ source: 'hckr' });
+
+    await waitFor(() => expect(result.current.loading).toBe(true));
+    expect(result.current.data).toBeNull();
+    expect(spy).toHaveBeenLastCalledWith(expect.objectContaining({ source: 'hckr' }));
+
+    const next: TrendingNewsData = { topics: [{ topic: 'x', newsCount: 1, articles: [{ title: 'Y' }] }] };
+    resolveSecond(next);
+    await waitFor(() => expect(result.current.data).toEqual(next));
+  });
+
+  it('refetches on retry after a failure', async () => {
+    const spy = vi
+      .spyOn(trendingApi, 'getTrendingNews')
+      .mockRejectedValueOnce(new Error('boom'))
+      .mockResolvedValueOnce(DATA);
+
+    const { result } = renderHook(() => useTrendingNews({ apiEndpoint: ENDPOINT }));
+    await waitFor(() => expect(result.current.error?.message).toBe('boom'));
+
+    act(() => result.current.retry());
+
+    await waitFor(() => expect(result.current.data).toEqual(DATA));
+    expect(result.current.error).toBeNull();
+    expect(spy).toHaveBeenCalledTimes(2);
   });
 });

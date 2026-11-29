@@ -63,4 +63,25 @@ describe('homepage widgets', () => {
     expect(received.education.at(-1)).toMatchObject({ compact: true });
     expect(received.news.at(-1)).toMatchObject({ compact: true, expandable: true });
   });
+
+  it('hands the news card the stored provider and a settings cog, and follows changes to it', async () => {
+    localStorage.setItem('trendingNewsSource', 'hckr');
+    render(<ChatHomepage />);
+
+    await waitFor(() => expect(received.news.length).toBeGreaterThan(0), { timeout: 4000 });
+    expect(received.news.at(-1)).toMatchObject({ source: 'hckr' });
+    expect(received.news.at(-1)!.headerActions).toBeTruthy();
+
+    localStorage.setItem('trendingNewsSource', 'hckrnews');
+    window.dispatchEvent(new Event('client-config-changed'));
+
+    await waitFor(() => expect(received.news.at(-1)).toMatchObject({ source: 'hckrnews' }));
+  });
+
+  it('starts on the default provider when none is stored', async () => {
+    render(<ChatHomepage />);
+
+    await waitFor(() => expect(received.news.length).toBeGreaterThan(0), { timeout: 4000 });
+    expect(received.news.at(-1)).toMatchObject({ source: 'trending' });
+  });
 });

@@ -226,6 +226,29 @@ describe('<TrendingNews />', () => {
     expect(imgOf('Bad')).toBeNull();
   });
 
+  it('does not borrow another list\'s last loaded image for a list with no images', async () => {
+    const mock = vi.spyOn(trendingApi, 'getTrendingNews').mockResolvedValue(data());
+    const { unmount } = render(<TrendingNews apiEndpoint={ENDPOINT} compact />);
+    const img = (await screen.findByText('Eclipse')).closest('a')?.querySelector('img') as HTMLImageElement;
+    fireEvent.load(img);
+    unmount();
+
+    mock.mockResolvedValue({
+      date: '2026-11-29',
+      source: 'hckr',
+      topics: [
+        {
+          topic: 'github.com',
+          newsCount: 1,
+          articles: [{ title: 'Farewell', url: 'https://github.com/x/y', points: 10, comments: 2 }],
+        },
+      ],
+    });
+    render(<TrendingNews apiEndpoint={ENDPOINT} compact source="hckr" />);
+
+    expect((await screen.findByText('Farewell')).closest('a')?.querySelector('img')).toBeNull();
+  });
+
   it('omits thumbnails when showImages is false', async () => {
     vi.spyOn(trendingApi, 'getTrendingNews').mockResolvedValue(data());
 
@@ -271,5 +294,69 @@ describe('<TrendingNews />', () => {
     expect(await screen.findByText('Hacker News')).toBeTruthy();
     expect(screen.getByText('120 points · 1 comment')).toBeTruthy();
     expect(screen.getByText('1 point · 0 comments')).toBeTruthy();
+  });
+
+  describe('with headerActions (a settings cog)', () => {
+    const cog = <button type="button">Settings</button>;
+
+    it('shows the actions and a loading status while the first load is in flight', () => {
+      vi.spyOn(trendingApi, 'getTrendingNews').mockReturnValue(new Promise(() => {}));
+
+      render(<TrendingNews apiEndpoint={ENDPOINT} compact headerActions={cog} source="hckr" />);
+
+      expect(screen.getByRole('button', { name: 'Settings' })).toBeTruthy();
+      expect(screen.getByText('hckr news')).toBeTruthy();
+      expect(screen.getByRole('status').getAttribute('aria-busy')).toBe('true');
+    });
+
+    it('stays on the page with the actions and a Retry button when the request fails', async () => {
+      const spy = vi.spyOn(trendingApi, 'getTrendingNews').mockRejectedValue(new Error('worker down'));
+
+      render(<TrendingNews apiEndpoint={ENDPOINT} compact headerActions={cog} />);
+
+      const alert = await screen.findByRole('alert');
+      expect(alert.textContent).toContain('worker down');
+      expect(screen.getByRole('button', { name: 'Settings' })).toBeTruthy();
+
+      spy.mockResolvedValue(data());
+      fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+
+      expect(await screen.findByText('Eclipse')).toBeTruthy();
+      expect(screen.queryByRole('alert')).toBeNull();
+      expect(spy).toHaveBeenCalledTimes(2);
+    });
+
+    it('says so when the provider answers with nothing', async () => {
+      vi.spyOn(trendingApi, 'getTrendingNews').mockResolvedValue({ topics: [] });
+
+      render(<TrendingNews apiEndpoint={ENDPOINT} compact headerActions={cog} />);
+
+      expect(await screen.findByText('No headlines right now.')).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Settings' })).toBeTruthy();
+      expect(screen.queryByRole('button', { name: /Expand/ })).toBeNull();
+    });
+
+    it('does not show the previous provider’s list while the next one loads', async () => {
+      const spy = vi.spyOn(trendingApi, 'getTrendingNews').mockResolvedValue(data());
+      const { rerender } = render(
+        <TrendingNews apiEndpoint={ENDPOINT} compact headerActions={cog} source="trending" />
+      );
+      expect(await screen.findByText('Eclipse')).toBeTruthy();
+
+      spy.mockReturnValue(new Promise(() => {}));
+      rerender(<TrendingNews apiEndpoint={ENDPOINT} compact headerActions={cog} source="hckr" />);
+
+      expect(screen.queryByText('Eclipse')).toBeNull();
+      expect(screen.getByRole('status')).toBeTruthy();
+      expect(screen.getByText('hckr news')).toBeTruthy();
+    });
+
+    it('renders no actions or states outside compact mode', () => {
+      vi.spyOn(trendingApi, 'getTrendingNews').mockReturnValue(new Promise(() => {}));
+
+      const { container } = render(<TrendingNews apiEndpoint={ENDPOINT} headerActions={cog} />);
+
+      expect(container.firstChild).toBeNull();
+    });
   });
 });

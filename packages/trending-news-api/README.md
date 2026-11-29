@@ -141,8 +141,27 @@ npm run build
     `twitter:image`, looked up server-side so the widget has a thumbnail on first render.
     `?images=0` skips the image lookups. Needs no News API key.
 
-On the client, pass `source="hckrnews"` to `<TrendingNews />` (or `getTrendingNews`) to use it;
-the widget also warms each lead image in the browser cache as soon as the list arrives.
+  - `GET /?source=hckr` — "hckr news": the top stories on [hckrnews.com](https://hckrnews.com/)
+    by points (`?limit=` stories, default 20, capped at 50). The page is server-rendered, so the
+    handler fetches the HTML and parses it with cheerio; there is no JSON endpoint behind it.
+    Dead rows, jobs, link-less rows and duplicates are dropped, then the rest are ranked by points
+    (newest first on a tie). Entries carry title, link, source domain, points, comments, the
+    discussion URL and when they were posted; there are no images. The parsed page is cached in
+    memory for five minutes, and a stale copy is served if a refresh fails. Needs no News API key.
+
+On the client, pass `source="hckrnews"` or `source="hckr"` to `<TrendingNews />` (or
+`getTrendingNews`) to use them; the widget also warms each lead image in the browser cache as soon
+as the list arrives.
+
+#### Choosing a provider
+
+`NEWS_PROVIDERS` is the registry the settings cog is built from: each entry has an `id`, a `label`,
+a `description` and a `fetch` function returning the common `NewsArticle` shape (`title`, `url`,
+`source`, `points`, `comments`, `discussionUrl`, `publishedAt`, ...). `readNewsProvider()` and
+`writeNewsProvider(id)` keep the choice in `localStorage` under `trendingNewsSource` and fire
+`client-config-changed`. Give `<TrendingNews compact headerActions={...} />` a menu to get the cog
+slot, a loading state and an error state with a Retry button; the default provider stays
+`trending`.
 
 Topics with no matching headlines are dropped from the *daily* list, so it looks at up to twice
 as many Wikipedia entries as topics requested and stops once the quota is filled. A named topic
