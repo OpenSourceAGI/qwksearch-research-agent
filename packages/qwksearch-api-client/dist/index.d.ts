@@ -2840,6 +2840,80 @@ export declare type ImportFromGoogleDocsResponses = {
 export declare type LimitQuery = number;
 
 /**
+ * List suggested card texts
+ *
+ * A page of suggestions, newest first, with per-status counts for the review tabs.
+ */
+export declare const listAdminCardTextSubmissions: <ThrowOnError extends boolean = false>(options?: Options<ListAdminCardTextSubmissionsData, ThrowOnError>) => RequestResult_2<ListAdminCardTextSubmissionsResponses, ListAdminCardTextSubmissionsErrors, ThrowOnError>;
+
+export declare type ListAdminCardTextSubmissionsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        status?: 'pending' | 'approved' | 'rejected' | 'all';
+        page?: number;
+        limit?: number;
+    };
+    url: '/admin/card-text-submissions';
+};
+
+export declare type ListAdminCardTextSubmissionsError = ListAdminCardTextSubmissionsErrors[keyof ListAdminCardTextSubmissionsErrors];
+
+export declare type ListAdminCardTextSubmissionsErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+};
+
+export declare type ListAdminCardTextSubmissionsResponse = ListAdminCardTextSubmissionsResponses[keyof ListAdminCardTextSubmissionsResponses];
+
+export declare type ListAdminCardTextSubmissionsResponses = {
+    /**
+     * One page of submissions
+     */
+    200: {
+        submissions?: Array<{
+            id?: number;
+            documentKey?: string;
+            documentTitle?: string | null;
+            referenceKey?: string;
+            referenceLabel?: string | null;
+            submittedText?: string;
+            status?: 'pending' | 'approved' | 'rejected';
+            submitterIpHash?: string | null;
+            userId?: string | null;
+            /**
+             * SQLite timestamp, `YYYY-MM-DD HH:MM:SS` (UTC)
+             */
+            createdAt?: string;
+            reviewedAt?: string | null;
+            reviewedBy?: string | null;
+        }>;
+        page?: number;
+        limit?: number;
+        /**
+         * Submissions matching `status`
+         */
+        matched?: number;
+        pageCount?: number;
+        counts?: {
+            pending?: number;
+            approved?: number;
+            rejected?: number;
+        };
+    };
+};
+
+/**
  * Get one page of a table's rows
  */
 export declare const listAdminTableRows: <ThrowOnError extends boolean = false>(options: Options<ListAdminTableRowsData, ThrowOnError>) => RequestResult_2<ListAdminTableRowsResponses, ListAdminTableRowsErrors, ThrowOnError>;
@@ -3980,6 +4054,69 @@ export declare type RequestDocumentAccessResponses = {
 export { RequestResult }
 
 /**
+ * Approve, reject or re-open a suggested card text
+ */
+export declare const reviewAdminCardTextSubmission: <ThrowOnError extends boolean = false>(options: Options<ReviewAdminCardTextSubmissionData, ThrowOnError>) => RequestResult_2<ReviewAdminCardTextSubmissionResponses, ReviewAdminCardTextSubmissionErrors, ThrowOnError>;
+
+export declare type ReviewAdminCardTextSubmissionData = {
+    body: {
+        id: number;
+        status: 'pending' | 'approved' | 'rejected';
+    };
+    path?: never;
+    query?: never;
+    url: '/admin/card-text-submissions';
+};
+
+export declare type ReviewAdminCardTextSubmissionError = ReviewAdminCardTextSubmissionErrors[keyof ReviewAdminCardTextSubmissionErrors];
+
+export declare type ReviewAdminCardTextSubmissionErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+};
+
+export declare type ReviewAdminCardTextSubmissionResponse = ReviewAdminCardTextSubmissionResponses[keyof ReviewAdminCardTextSubmissionResponses];
+
+export declare type ReviewAdminCardTextSubmissionResponses = {
+    /**
+     * The updated submission
+     */
+    200: {
+        submission?: {
+            id?: number;
+            documentKey?: string;
+            documentTitle?: string | null;
+            referenceKey?: string;
+            referenceLabel?: string | null;
+            submittedText?: string;
+            status?: 'pending' | 'approved' | 'rejected';
+            submitterIpHash?: string | null;
+            userId?: string | null;
+            /**
+             * SQLite timestamp, `YYYY-MM-DD HH:MM:SS` (UTC)
+             */
+            createdAt?: string;
+            reviewedAt?: string | null;
+            reviewedBy?: string | null;
+        };
+    };
+};
+
+/**
  * Revoke all other sessions
  */
 export declare const revokeOtherSessions: <ThrowOnError extends boolean = false>(options?: Options<RevokeOtherSessionsData, ThrowOnError>) => RequestResult_2<RevokeOtherSessionsResponses, RevokeOtherSessionsErrors, ThrowOnError>;
@@ -4509,6 +4646,82 @@ export declare type StorageInfo = {
     quotaMB?: number;
     remainingMB?: number;
     percentage?: number;
+};
+
+/**
+ * Suggest the full text of a citation card
+ *
+ * Where the "suggest the full text" dialog of an `extract-refdoc` citation card with no quoted text posts. Public and CORS-enabled: no account or API key. The suggestion is stored as `pending` for an admin to review at `/admin/card-text`. Each hashed address may send 5 suggestions per hour; a filled hidden `website` field gets a 201 with nothing stored.
+ */
+export declare const submitCardText: <ThrowOnError extends boolean = false>(options: Options<SubmitCardTextData, ThrowOnError>) => RequestResult_2<SubmitCardTextResponses, SubmitCardTextErrors, ThrowOnError>;
+
+export declare type SubmitCardTextData = {
+    body: {
+        /**
+         * The refdoc's source URL or title
+         */
+        document: string;
+        documentTitle?: string;
+        /**
+         * The card's id, e.g. `ref-12`
+         */
+        reference: string;
+        /**
+         * Author line and citation of the card
+         */
+        referenceLabel?: string;
+        /**
+         * The full text of the card
+         */
+        text: string;
+        /**
+         * Honeypot: leave empty
+         */
+        website?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/card-text-submissions';
+};
+
+export declare type SubmitCardTextError = SubmitCardTextErrors[keyof SubmitCardTextErrors];
+
+export declare type SubmitCardTextErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Body larger than 256 KB
+     */
+    413: {
+        error?: string;
+    };
+    /**
+     * Rate limited. Every `/api` route is limited per client IP; wait `Retry-After` seconds.
+     */
+    429: {
+        error?: 'rate_limited';
+        message?: string;
+        retryAfter?: number;
+        limit?: number;
+        windowSeconds?: number;
+    };
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export declare type SubmitCardTextResponse = SubmitCardTextResponses[keyof SubmitCardTextResponses];
+
+export declare type SubmitCardTextResponses = {
+    /**
+     * Stored for review
+     */
+    201: {
+        success?: boolean;
+    };
 };
 
 /**
