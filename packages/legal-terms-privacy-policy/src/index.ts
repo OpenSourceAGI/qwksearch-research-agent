@@ -41,3 +41,27 @@ export interface LegalTermsPrivacyPolicyProps {
     /** Extra class on the page wrapper, for sites that style it further. */
     className?: string;
 }
+
+/** Props shared by the separate Terms of Service and Privacy Policy pages. */
+export interface LegalDocumentPageProps {
+    /** Product name, woven through the clauses (e.g. "QwkSearch"). */
+    appName: string;
+    /** Address users write to for account closure, deletion requests and questions. */
+    contactEmail: string;
+    /** Revision date shown under the title, formatted however the site prefers. */
+    lastRevisedDate: string;
+    /** Where the "Back to Home" link points. Omit to leave the link out. */
+    homeUrl?: string;
+    /** Extra class on the page wrapper, for sites that style it further. */
+    className?: string;
+}
+
+export interface TermsOfServiceProps extends LegalDocumentPageProps {
+    /** Where the cross-link to the Privacy Policy page points. Defaults to `/privacy`. */
+    privacyUrl?: string;
+}
+
+export interface PrivacyPolicyProps extends LegalDocumentPageProps {
+    /** Where the cross-link to the Terms of Service page points. Defaults to `/terms`. */
+    termsUrl?: string;
+}

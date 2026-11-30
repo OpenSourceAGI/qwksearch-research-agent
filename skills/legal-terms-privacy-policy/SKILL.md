@@ -25,10 +25,11 @@ import { LegalTermsPrivacyPolicy } from 'legal-terms-privacy-policy/react';
 />
 ```
 
-`apps/qwksearch-web/app/legal/privacy/page.tsx` is the reference consumer: a
-server component whose whole body is this call, with the three values read from
-`config` in `lib/config/site` and `defaultVariant` spelled out rather than left
-to the default.
+`apps/qwksearch-web/app/terms/page.tsx` and `app/privacy/page.tsx` are the
+reference consumers: each renders `TermsOfService` / `PrivacyPolicy` with the
+values read from `config` in `lib/config/site`. (`/legal/privacy`, the old combined
+page, redirects to `/privacy`.) Debate AI and the other sites still render the
+combined `LegalTermsPrivacyPolicy` above.
 
 **The package exports raw `.ts`/`.tsx`** — `exports` points straight at `src/`,
 there is no build step and no `dist/`. Every consumer has to transpile it:
@@ -42,7 +43,7 @@ the "rebuild the package first" rule in
 | Import | Gives you | React? |
 | --- | --- | --- |
 | `legal-terms-privacy-policy` | `LegalTermsPrivacyPolicyProps`, `LegalVariant`, `LEGAL_SUMMARY_URL` | No — safe for server code that just wants the URL |
-| `legal-terms-privacy-policy/react` | `LegalTermsPrivacyPolicy` (also the default export), plus `FullLegalTerms`, `LegalSummary` and `legalTermsStyles` | Yes, `'use client'` |
+| `legal-terms-privacy-policy/react` | `LegalTermsPrivacyPolicy` (also the default export), `TermsOfService`, `PrivacyPolicy`, plus `FullLegalTerms`, `LegalSummary` and `legalTermsStyles` | Yes, `'use client'` |
 
 `FullLegalTerms` and `LegalSummary` take `{ appName, contactEmail }` and render
 one document each, without the page chrome — reach for them only if a site needs
@@ -70,8 +71,9 @@ eight plain-language headings and opens by saying that where the two differ, the
 full text is the agreement. A longer plain-language version lives at
 `LEGAL_SUMMARY_URL` (rights.institute/terms-privacy).
 
-**Edit a clause in `src/react/full-terms.tsx` and `src/react/summary.tsx`, never
-in a consumer's page** — a site that hand-edits its own copy is the drift this
+**Edit a clause in `src/react/sections.tsx` (one component per numbered section,
+shared by the combined document and the separate Terms and Privacy pages) and
+`src/react/summary.tsx`, never in a consumer's page** — a site that hand-edits its own copy is the drift this
 package exists to prevent. Keep the two sides saying the same thing, and treat a
 change to either as a change to a published legal document: say so in the PR.
 
@@ -92,7 +94,7 @@ to come before any other rule, so **add new rules below it**, never above.
 | --- | --- | --- |
 | `Unexpected token` / syntax error importing the package | Raw TSX reached a bundler that does not transpile `node_modules` | Add the package to `transpilePackages` (Next) or the equivalent allowlist |
 | `useState only works in a Client Component` | The page re-exported the component from a server module | Import it in a client boundary, or let the page render it directly — it already carries `'use client'` |
-| Clause edit does not show | Editing the consumer's page rather than `src/react/full-terms.tsx` | Edit the package; the app has no copy to edit |
+| Clause edit does not show | Editing the consumer's page rather than `src/react/sections.tsx` | Edit the package; the app has no copy to edit |
 | Back link missing | `homeUrl` not passed | Pass it; the link is omitted by design when it is absent |
 | Lato not loading | A rule was added above the `@import` in `styles.ts` | Move it below |
 

@@ -53,7 +53,8 @@ export const listFooterLinks: FooterLink[] = [
     icon: "MessageCircle",
   },
   { url: "/#downloads", text: "Downloads", icon: "Download" },
-  { url: "/legal/privacy", text: "Privacy", icon: "Lock" },
+  { url: "/terms", text: "Terms", icon: "FileText" },
+  { url: "/privacy", text: "Privacy", icon: "Lock" },
   { url: "https://rights.institute/ethics", text: "Ethics", icon: "Bot" },
 ];
 

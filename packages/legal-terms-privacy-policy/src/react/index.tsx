@@ -2,15 +2,17 @@
 
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { LegalTermsPrivacyPolicyProps, LegalVariant } from '../index';
+import type { LegalTermsPrivacyPolicyProps, LegalVariant, PrivacyPolicyProps, TermsOfServiceProps } from '../index';
 import { FullLegalTerms } from './full-terms';
 import { LegalSummary } from './summary';
 import { legalTermsStyles } from './styles';
 
-export type { LegalTermsPrivacyPolicyProps, LegalVariant };
+export type { LegalTermsPrivacyPolicyProps, LegalVariant, PrivacyPolicyProps, TermsOfServiceProps };
 export { LEGAL_SUMMARY_URL } from '../index';
 export { FullLegalTerms } from './full-terms';
 export { LegalSummary } from './summary';
+export { TermsOfService } from './terms-of-service';
+export { PrivacyPolicy } from './privacy-policy';
 export { legalTermsStyles } from './styles';
 export { CookieConsent } from './cookie-consent';
 export type { CookieConsentLink, CookieConsentProps } from './cookie-consent';

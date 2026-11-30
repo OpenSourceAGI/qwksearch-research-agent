@@ -63,6 +63,36 @@ The page opens on the full legal text, with a switch to a plain-language summary
 of the same clauses; the summary links out to the longer plain-language version
 at [rights.institute/terms-privacy](https://rights.institute/terms-privacy).
 
+### Separate Terms and Privacy pages
+
+A site that publishes the two documents at their own URLs uses `TermsOfService`
+and `PrivacyPolicy` instead. They take the same props (minus `defaultVariant`)
+plus a cross-link target — `privacyUrl` (default `/privacy`) on the Terms page,
+`termsUrl` (default `/terms`) on the Privacy page.
+
+```tsx
+import { PrivacyPolicy, TermsOfService } from 'legal-terms-privacy-policy/react';
+
+// app/terms/page.tsx
+<TermsOfService appName="QwkSearch" contactEmail="support@qwksearch.com" lastRevisedDate="2026-01-15" homeUrl="/" />;
+
+// app/privacy/page.tsx
+<PrivacyPolicy appName="QwkSearch" contactEmail="support@qwksearch.com" lastRevisedDate="2026-01-15" homeUrl="/" />;
+```
+
+The pages are cut from the combined text at its section boundaries, with the
+wording untouched and each section keeping its number (clauses cite each other
+by number, so renumbering would mean rewriting them):
+
+| Page | Sections |
+| --- | --- |
+| Terms of Service | 1 Introduction, 2 Changes, 3 AI Ethical Use, 4 Accounts, 5 Use of Our Services, 6 Prompts and Outputs, 15 Feedback, 16 Warranties and Liability, 17 Termination, 18 Contact |
+| Privacy Policy | 1 Introduction (second and third paragraphs), 2 Changes, 7 Privacy Policy, 8 Cookies, 9 Disclosure, 10 Social Features, 11 Third Party Links, 12 Children's Privacy, 13 Security and Retention, 14 California Residents, 18 Contact |
+
+Sections 1, 2 and 18 appear on both pages because each page needs the
+definitions, the change notice and the contact address. The plain-language
+summary is only part of the combined `LegalTermsPrivacyPolicy` page.
+
 The component carries its own stylesheet, inlined into a `<style>` element
 rather than imported as a `.css` file, so it drops into any bundler without
 CSS-in-`node_modules` configuration.
@@ -77,7 +107,7 @@ import { CookieConsent } from 'legal-terms-privacy-policy/react';
 
 <CookieConsent
     appName="QwkSearch"
-    links={[{ url: '/legal/privacy', text: 'Privacy' }]}
+    links={[{ url: '/privacy', text: 'Privacy' }]}
     heightVar="--qs-bottom-right-inset"
 />;
 ```
@@ -121,7 +151,8 @@ darkens with `prefers-color-scheme`.
 
 - `legal-terms-privacy-policy` — types, `LEGAL_SUMMARY_URL` and the cookie
   consent storage helpers, no React import.
-- `legal-terms-privacy-policy/react` — `LegalTermsPrivacyPolicy`, the
+- `legal-terms-privacy-policy/react` — `LegalTermsPrivacyPolicy`,
+  `TermsOfService` and `PrivacyPolicy` (the two documents as separate pages), the
   `FullLegalTerms` / `LegalSummary` halves should a site want to lay them out
   itself, and `CookieConsent`.
 
