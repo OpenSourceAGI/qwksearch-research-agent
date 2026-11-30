@@ -19,10 +19,8 @@ const mockGetCloudflareContext = getCloudflareContext as unknown as ReturnType<t
 const send = vi.fn().mockResolvedValue({ id: 'email-1' })
 
 const VALID = {
-  name: 'Jane Doe',
   email: 'Jane@Company.com',
   businessType: 'saas',
-  teamSize: '11-50',
   message: 'We need <b>white-label</b> search.',
   consent: true,
 }
@@ -55,19 +53,32 @@ describe('POST /api/enterprise-request', () => {
 
     expect(res.status).toBe(201)
     expect(db.calls.values[0][0]).toMatchObject({
-      name: 'Jane Doe',
+      name: '',
       email: 'jane@company.com',
       businessType: 'saas',
-      teamSize: '11-50',
+      teamSize: '',
       status: 'sent',
     })
     expect(send).toHaveBeenCalledTimes(1)
     const message = send.mock.calls[0][0]
-    expect(message.subject).toContain('Jane Doe')
+    expect(message.subject).toContain('jane@company.com')
     expect(message.subject).toContain('SaaS Company')
+    expect(message.html).not.toContain('Team size')
     // User text is escaped before it goes into the email body.
     expect(message.html).toContain('&lt;b&gt;white-label&lt;/b&gt;')
     expect(db.calls.update).toBeUndefined()
+  })
+
+  it('still accepts the legacy name and team size fields', async () => {
+    const db = setup()
+
+    const res = await post({ ...VALID, name: 'Jane Doe', teamSize: '11-50' })
+
+    expect(res.status).toBe(201)
+    expect(db.calls.values[0][0]).toMatchObject({ name: 'Jane Doe', teamSize: '11-50' })
+    const message = send.mock.calls[0][0]
+    expect(message.subject).toContain('Jane Doe')
+    expect(message.html).toContain('11-50 employees')
   })
 
   it('keeps the request and marks it failed when the email cannot be sent', async () => {
@@ -81,7 +92,7 @@ describe('POST /api/enterprise-request', () => {
   })
 
   it.each([
-    ['a missing name', { name: '' }],
+    ['an overlong name', { name: 'x'.repeat(201) }],
     ['an invalid email', { email: 'not-an-email' }],
     ['an unknown business type', { businessType: 'bank' }],
     ['an unknown team size', { teamSize: '5' }],

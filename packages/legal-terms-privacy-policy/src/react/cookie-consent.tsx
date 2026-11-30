@@ -69,7 +69,7 @@ const noop = () => {};
  * ```tsx
  * <CookieConsent
  *     appName="QwkSearch"
- *     links={[{ url: '/legal/privacy', text: 'Privacy' }]}
+ *     links={[{ url: '/privacy', text: 'Privacy' }]}
  *     heightVar="--qs-bottom-right-inset"
  * />
  * ```

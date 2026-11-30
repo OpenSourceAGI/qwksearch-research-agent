@@ -25,7 +25,9 @@
  *    back to.
  */
 import {
+  HCKR_SOURCE,
   HCKRNEWS_SOURCE,
+  parseHckrLimit,
   parseHckrNewsLimit,
   fetchWikipediaTopPages,
   handleTrendingNewsRequest,
@@ -216,8 +218,9 @@ export async function serveTrendingNews(request: Request): Promise<Response> {
   const cacheSeconds = settings.cacheMinutes * 60;
   const kv = getKV();
 
-  if (url.searchParams.get("source") === HCKRNEWS_SOURCE) {
-    return serveHckrNews(request, url, kv, cacheSeconds);
+  const source = url.searchParams.get("source");
+  if (source === HCKRNEWS_SOURCE || source === HCKR_SOURCE) {
+    return serveHackerNews(request, url, kv, cacheSeconds, source);
   }
 
   const apiKey = getNewsApiKey();
@@ -360,22 +363,30 @@ const HCKRNEWS_MAX_CACHE_SECONDS = 10 * 60;
 
 /**
  * `?source=hckrnews`: headlines scraped from hckrnews.com, each with its
- * article's preview image already looked up.
+ * article's preview image already looked up. `?source=hckr`: the most-upvoted
+ * stories from the same site, parsed with cheerio, without images.
  *
  * It needs no News API key and is not written to the D1 archive (that table
  * is keyed by topic, and a domain is not one). A cold answer costs one page
  * plus one request per article for its image, so it is cached in KV like the
  * rest, with a last-good copy to fall back on when hckrnews.com is down.
  */
-async function serveHckrNews(
+async function serveHackerNews(
   request: Request,
   url: URL,
   kv: any,
   cacheSeconds: number,
+  source: typeof HCKRNEWS_SOURCE | typeof HCKR_SOURCE,
 ): Promise<Response> {
-  const limit = parseHckrNewsLimit(url.searchParams.get("limit"));
+  const limit =
+    source === HCKR_SOURCE
+      ? parseHckrLimit(url.searchParams.get("limit"))
+      : parseHckrNewsLimit(url.searchParams.get("limit"));
   const images = url.searchParams.get("images") !== "0";
-  const key = `${CACHE_PREFIX}hckrnews:${limit}:${images ? "img" : "noimg"}`;
+  const key =
+    source === HCKR_SOURCE
+      ? `${CACHE_PREFIX}hckr:${limit}`
+      : `${CACHE_PREFIX}hckrnews:${limit}:${images ? "img" : "noimg"}`;
   const seconds = Math.min(cacheSeconds, HCKRNEWS_MAX_CACHE_SECONDS);
 
   if (kv) {

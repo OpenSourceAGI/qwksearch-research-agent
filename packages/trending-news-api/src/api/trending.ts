@@ -1,3 +1,4 @@
+import { isTrendingNewsSource } from '../types';
 import type { NewsArticle, TrendingNewsData, TrendingNewsOptions, TrendingNewsTopicData } from '../types';
 import {
   readCachedTrendingNews,
@@ -74,15 +75,18 @@ function cleanTopics(topics: string[] | undefined): string[] {
   return (topics ?? []).map((t) => t.trim()).filter(Boolean);
 }
 
-function isHckrNews(options: TrendingNewsOptions): boolean {
-  return options.source === 'hckrnews';
+/**
+ * True for every source that is its own fixed list (Hacker News front pages):
+ * no topics, just how many stories to keep. An unknown source is `trending`.
+ */
+function isListSource(options: TrendingNewsOptions): boolean {
+  return isTrendingNewsSource(options.source) && options.source !== 'trending';
 }
 
 function buildUrl(apiEndpoint: string, options: TrendingNewsOptions) {
   const url = resolveEndpoint(apiEndpoint);
-  // hckrnews.com is its own list: no topics, just how many stories to keep.
-  if (isHckrNews(options)) {
-    url.searchParams.set('source', 'hckrnews');
+  if (isListSource(options)) {
+    url.searchParams.set('source', options.source as string);
     if (options.limit) url.searchParams.set('limit', String(options.limit));
     return url.toString();
   }
@@ -174,7 +178,7 @@ export async function getTrendingNews(options: TrendingNewsOptions): Promise<Tre
   // The Hacker News front page turns over within the hour, so a day-old local
   // copy is not news either; it too only uses the cache as a fallback.
   const skipFresh =
-    isHckrNews(options) || (!options.topic && cleanTopics(options.topics).length === 0);
+    isListSource(options) || (!options.topic && cleanTopics(options.topics).length === 0);
   const cached = skipFresh ? null : readCachedTrendingNews<WorkerTopicsResponse>(url);
   if (cached) return mapTopicsResponse(cached, options);
 
@@ -201,7 +205,7 @@ function mapTopicsResponse(
   // A custom topic list is exactly what the caller asked for, so it is never
   // truncated — only the daily ranking is.
   const limit =
-    !isHckrNews(options) && cleanTopics(options.topics).length > 0 ? Infinity : (options.limit ?? 25);
+    !isListSource(options) && cleanTopics(options.topics).length > 0 ? Infinity : (options.limit ?? 25);
   return {
     date: data.date,
     source: data.source,

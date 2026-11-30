@@ -69,9 +69,15 @@ export const SPOTLIGHT_LINKS: SpotlightLink[] = [
     keywords: 'business pricing teams',
   },
   {
-    href: '/legal/privacy',
+    href: '/terms',
+    label: 'Terms of Service',
+    description: 'The agreement for using QwkSearch',
+    keywords: 'legal terms conditions agreement',
+  },
+  {
+    href: '/privacy',
     label: 'Privacy Policy',
     description: 'What is stored and what is not',
-    keywords: 'legal terms data',
+    keywords: 'legal privacy data',
   },
 ];

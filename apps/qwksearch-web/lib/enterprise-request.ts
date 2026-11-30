@@ -23,6 +23,11 @@ export const TEAM_SIZES = [
 
 export const MESSAGE_MAX_LENGTH = 5000;
 
+/**
+ * `name` and `teamSize` are no longer collected by the form. They are still
+ * accepted (and validated when present) so older callers keep working, and
+ * come back as empty strings when omitted.
+ */
 export interface EnterpriseRequestInput {
   name: string;
   email: string;
@@ -41,7 +46,8 @@ const labelFor = (
 
 export const businessTypeLabel = (value: string) =>
   labelFor(BUSINESS_TYPES, value);
-export const teamSizeLabel = (value: string) => labelFor(TEAM_SIZES, value);
+export const teamSizeLabel = (value: string) =>
+  value ? labelFor(TEAM_SIZES, value) : "";
 
 /**
  * Normalizes an untrusted request body. Returns the cleaned request, or the
@@ -63,8 +69,8 @@ export function parseEnterpriseRequest(
     consent: raw.consent === true,
   };
 
-  if (!value.name || value.name.length > 200) {
-    return { ok: false, error: "Please enter your name." };
+  if (value.name.length > 200) {
+    return { ok: false, error: "Please keep your name under 200 characters." };
   }
   if (!EMAIL_PATTERN.test(value.email) || value.email.length > 320) {
     return { ok: false, error: "Please enter a valid work email." };
@@ -72,7 +78,10 @@ export function parseEnterpriseRequest(
   if (!BUSINESS_TYPES.some((option) => option.value === value.businessType)) {
     return { ok: false, error: "Please select a business type." };
   }
-  if (!TEAM_SIZES.some((option) => option.value === value.teamSize)) {
+  if (
+    value.teamSize &&
+    !TEAM_SIZES.some((option) => option.value === value.teamSize)
+  ) {
     return { ok: false, error: "Please select a team size." };
   }
   if (value.message.length > MESSAGE_MAX_LENGTH) {

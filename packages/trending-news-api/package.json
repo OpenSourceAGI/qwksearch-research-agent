@@ -1,6 +1,6 @@
 {
   "name": "trending-news-api",
-  "version": "0.1.214",
+  "version": "0.1.223",
   "description": "React trending news widget backed by Wikipedia pageviews and The News API, via a Cloudflare Worker proxy",
   "keywords": ["react", "news", "trending", "wikipedia", "thenewsapi", "cloudflare", "component-library"],
   "repository": {
@@ -29,6 +29,9 @@
   "peerDependencies": {
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260908.1",

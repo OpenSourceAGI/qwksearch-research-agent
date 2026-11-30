@@ -11,14 +11,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { config } from "@/lib/config/site";
-import {
-  BUSINESS_TYPES,
-  MESSAGE_MAX_LENGTH,
-  TEAM_SIZES,
-} from "@/lib/enterprise-request";
+import { BUSINESS_TYPES, MESSAGE_MAX_LENGTH } from "@/lib/enterprise-request";
 import { cn } from "@/lib/utils";
 
-// Matches `components/ui/input` so the two selects sit flush with the fields.
+// Matches `components/ui/input` so the select sits flush with the email field.
 const SELECT_CLASS =
   "bg-card flex h-11 w-full rounded-2xl border px-3 py-1 text-sm font-medium outline-none focus:ring-2 focus:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -29,7 +25,7 @@ const SELECT_CLASS =
  * features page follows light and dark mode.
  *
  * Ids are prefixed with `useId` because the homepage mounts the whole features
- * page underneath the workspace, where bare ids like `name` or `email` would
+ * page underneath the workspace, where bare ids like `email` would
  * collide with the app's own fields.
  */
 export function EnterpriseSignupForm({ className }: { className?: string }) {
@@ -48,10 +44,8 @@ export function EnterpriseSignupForm({ className }: { className?: string }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: data.get("name"),
           email: data.get("email"),
           businessType: data.get("business-type"),
-          teamSize: data.get("team-size"),
           message: data.get("message"),
           consent: data.get("consent") === "on",
         }),
@@ -84,11 +78,6 @@ export function EnterpriseSignupForm({ className }: { className?: string }) {
     <form onSubmit={handleSubmit} className={cn("space-y-5 text-left", className)}>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor={`${id}-name`}>Full Name *</Label>
-          <Input id={`${id}-name`} name="name" required placeholder="John Doe" />
-        </div>
-
-        <div className="space-y-2">
           <Label htmlFor={`${id}-email`}>Work Email *</Label>
           <Input
             id={`${id}-email`}
@@ -118,26 +107,6 @@ export function EnterpriseSignupForm({ className }: { className?: string }) {
             ))}
           </select>
         </div>
-
-        <div className="space-y-2">
-          <Label htmlFor={`${id}-team-size`}>Team Size *</Label>
-          <select
-            id={`${id}-team-size`}
-            name="team-size"
-            required
-            defaultValue=""
-            className={SELECT_CLASS}
-          >
-            <option value="" disabled>
-              Select team size
-            </option>
-            {TEAM_SIZES.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
       </div>
 
       <div className="space-y-2">
@@ -160,7 +129,7 @@ export function EnterpriseSignupForm({ className }: { className?: string }) {
           I agree to receive communications about {config.appName} and accept
           the{" "}
           <Link
-            href="/legal/privacy"
+            href="/privacy"
             className="hover:text-foreground underline underline-offset-2"
           >
             privacy policy
@@ -184,8 +153,21 @@ export function EnterpriseSignupForm({ className }: { className?: string }) {
       </Button>
 
       <p className="text-muted-foreground text-center text-xs">
-        By submitting this form, you agree to our terms of service and privacy
-        policy. We typically respond within 24 hours.
+        By submitting this form, you agree to our{" "}
+        <Link
+          href="/terms"
+          className="hover:text-foreground underline underline-offset-2"
+        >
+          terms of service
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/privacy"
+          className="hover:text-foreground underline underline-offset-2"
+        >
+          privacy policy
+        </Link>
+        . We typically respond within 24 hours.
       </p>
     </form>
   );
