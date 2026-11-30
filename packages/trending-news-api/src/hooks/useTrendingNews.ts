@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { TrendingNewsData, TrendingNewsOptions } from '../types';
 import { getTrendingNews } from '../api/trending';
+import { resolveNewsProviderId } from '../providers';
 
 /** Lead images warmed in the browser cache as soon as the list arrives. */
 const PREFETCH_IMAGES = 24;
@@ -25,9 +26,13 @@ export function prefetchTrendingImages(data: TrendingNewsData | null, max = PREF
 }
 
 export function useTrendingNews(options: TrendingNewsOptions = {}) {
-  const [data, setData] = useState<TrendingNewsData | null>(null);
+  // The answer is stored with the source it was fetched for, so switching
+  // source never shows the previous source's list under the new one's heading.
+  const [result, setResult] = useState<{ source: string; data: TrendingNewsData } | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const [loading, setLoading] = useState(Boolean(options.apiEndpoint));
+  const [attempt, setAttempt] = useState(0);
+  const source = resolveNewsProviderId(options.source);
 
   useEffect(() => {
     if (!options.apiEndpoint) {
@@ -40,10 +45,10 @@ export function useTrendingNews(options: TrendingNewsOptions = {}) {
     setError(null);
 
     getTrendingNews(options)
-      .then((result) => {
+      .then((data) => {
         if (!active) return;
-        prefetchTrendingImages(result);
-        setData(result);
+        prefetchTrendingImages(data);
+        setResult({ source, data });
       })
       .catch((err) => { if (active) setError(err instanceof Error ? err : new Error('Unknown error')); })
       .finally(() => { if (active) setLoading(false); });
@@ -57,7 +62,10 @@ export function useTrendingNews(options: TrendingNewsOptions = {}) {
     options.limit,
     options.source,
     (options.topics ?? []).join('\u0000'),
+    attempt,
   ]);
 
-  return { data, error, loading };
+  const data = result && result.source === source ? result.data : null;
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  return { data, error, loading, retry };
 }

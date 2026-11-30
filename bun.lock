@@ -1364,6 +1364,9 @@
     "packages/trending-news-api": {
       "name": "trending-news-api",
       "version": "0.1.214",
+      "dependencies": {
+        "cheerio": "^1.2.0",
+      },
       "devDependencies": {
         "@cloudflare/workers-types": "^5.20260908.1",
         "@testing-library/react": "^16.3.3",

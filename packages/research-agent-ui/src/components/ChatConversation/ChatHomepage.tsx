@@ -8,6 +8,7 @@ import ChatInputBox from '../MessageComposer/ChatInputBox';
 import RecentHistoryChips from './RecentHistoryChips';
 import Footer from '../Footer';
 import type { WeatherLocationInput } from 'use-weather-forecast';
+import type { TrendingNewsSource } from 'trending-news-api';
 import { useChat } from '../../hooks/useChat';
 import { useOptionalExtractPanel } from '../ArticleReader/ExtractPanelContext';
 import ArticleReaderMount from '../ArticleReader/ArticleReaderMount';
@@ -35,6 +36,9 @@ const WeatherForecast = lazy(() =>
 const TrendingNews = lazy(() =>
   import('trending-news-api').then((mod) => ({ default: mod.TrendingNews })),
 );
+// The cog menu comes with the news widget's chunk: it needs the provider list
+// from `trending-news-api`, which the first screen should not wait on.
+const NewsProviderMenu = lazy(() => import('./NewsProviderMenu'));
 const EducationPlaylists = lazy(() =>
   import('education-playlists').then((mod) => ({ default: mod.EducationPlaylists })),
 );
@@ -166,7 +170,9 @@ export default function ChatHomepage() {
   const [trendingNewsMaxTopics, setTrendingNewsMaxTopics] = useState<number | null>(null);
   const [trendingNewsShowImages, setTrendingNewsShowImages] = useState<boolean | null>(null);
   const [trendingNewsCustomTopics, setTrendingNewsCustomTopics] = useState<string[]>([]);
-  const [trendingNewsSource, setTrendingNewsSource] = useState<'trending' | 'hckrnews'>('trending');
+  // Any stored string is accepted here; the news package falls back to its
+  // default provider for one it does not know.
+  const [trendingNewsSource, setTrendingNewsSource] = useState('trending' as TrendingNewsSource);
   const [newsSiteSettings, setNewsSiteSettings] = useState<NewsSiteSettings | null>(null);
   const [showEducationWidget, setShowEducationWidget] = useState(true);
   // The weather and news widgets (their chunks and their API calls) wait until
@@ -236,7 +242,7 @@ export default function ChatHomepage() {
       const showImages = localStorage.getItem('trendingNewsShowImages');
       setTrendingNewsShowImages(showImages === null ? null : showImages !== 'false');
       setTrendingNewsCustomTopics(parseCustomTopics(localStorage.getItem('trendingNewsCustomTopics')));
-      setTrendingNewsSource(localStorage.getItem('trendingNewsSource') === 'hckrnews' ? 'hckrnews' : 'trending');
+      setTrendingNewsSource((localStorage.getItem('trendingNewsSource') || 'trending') as TrendingNewsSource);
       setShowEducationWidget(localStorage.getItem('showEducationPlaylistsWidget') !== 'false');
       setOrbHoverGlow(localStorage.getItem('orbHoverGlow') === 'true');
       setCursorGlowTrail(localStorage.getItem('cursorGlowTrail') === 'true');
@@ -488,6 +494,11 @@ export default function ChatHomepage() {
                       apiEndpoint={trendingNewsEndpoint}
                       topics={newsTopics}
                       source={trendingNewsSource}
+                      headerActions={
+                        <Suspense fallback={null}>
+                          <NewsProviderMenu value={trendingNewsSource} />
+                        </Suspense>
+                      }
                       limit={TRENDING_NEWS_EXPANDED_TOPICS}
                       className="rounded-2xl w-full"
                       style={{

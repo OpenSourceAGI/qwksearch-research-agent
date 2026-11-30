@@ -8,6 +8,7 @@ import {
   Check,
   CircleDollarSign,
   Globe,
+  Maximize2,
   Minus,
   Play,
   Sparkles,
@@ -15,6 +16,14 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import OrbitingCirclesGlobe from "@/components/ui/orbiting-circles-02";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -154,10 +163,13 @@ function Hero() {
         </Reveal>
       </div>
 
-      {/* Search engines QwkSearch queries, orbiting the index. Deliberately
-          outside the max-w-5xl column so the widest ring isn't clipped. */}
-      <Reveal delay={320}>
-        <OrbitingCirclesGlobe className="-mx-4 mt-10 sm:-mx-6 sm:mt-14 lg:-mx-8" />
+      {/* Search engines QwkSearch queries, orbiting the index, beside the demo
+          video: side by side from `lg`, stacked (graphic first) below that. */}
+      <Reveal delay={320} className="mx-auto mt-10 max-w-5xl sm:mt-14">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
+          <OrbitingCirclesGlobe compact />
+          <HeroVideo />
+        </div>
       </Reveal>
 
       <div className="mx-auto max-w-5xl text-center">
@@ -191,60 +203,83 @@ function Hero() {
 }
 
 /**
- * The README's product shot doubling as the demo video's poster. A plain <img>
- * at the source's own aspect ratio (a remote asset the Worker's image
- * optimizer won't proxy); clicking it swaps in the YouTube embed, autoplaying
- * inline in the same frame, so the player isn't loaded until it's wanted.
+ * The README's product shot doubling as the demo video's poster. It sits small
+ * beside the orbit graphic; clicking it opens the YouTube embed in a larger
+ * lightbox. The player is mounted only while the lightbox is open, so nothing
+ * loads until it's wanted, and Radix supplies the focus trap plus the Escape,
+ * backdrop and close-button dismissals. The poster is a plain <img> (a remote
+ * asset the Worker's image optimizer won't proxy).
  */
-function ScreenshotVideo() {
-  const [playing, setPlaying] = React.useState(false);
-
+function HeroVideo() {
   return (
-    <section className="relative px-4 pt-2 pb-6 sm:px-6 lg:px-8">
-      <Reveal className="mx-auto max-w-5xl">
-        <figure>
-          <div className="qs-border-beam relative isolate overflow-hidden rounded-3xl p-px">
-            <div className="bg-card/90 relative z-10 overflow-hidden rounded-[calc(1.5rem-1px)] border backdrop-blur-sm">
-              {playing ? (
-                <div className="relative aspect-video bg-black">
-                  <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO.id}?start=${DEMO_VIDEO.start}&autoplay=1&playsinline=1&rel=0`}
-                    title={DEMO_VIDEO.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    className="absolute inset-0 size-full"
-                  />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setPlaying(true)}
-                  aria-label={`Play video: ${DEMO_VIDEO.title}`}
-                  className="group relative block w-full cursor-pointer focus-visible:outline-none"
-                >
-                  <img
-                    src={APP_SCREENSHOT.src}
-                    alt={APP_SCREENSHOT.alt}
-                    loading="lazy"
-                    className="block w-full"
-                  />
-                  <span className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/15" />
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-14 w-20 items-center justify-center rounded-2xl bg-[#ff0033] shadow-lg transition-transform group-hover:scale-110 group-focus-visible:ring-4 group-focus-visible:ring-white/70 sm:h-16 sm:w-24">
-                      <Play className="size-7 fill-white text-white sm:size-8" />
-                    </span>
+    <figure className="mx-auto w-full max-w-md lg:max-w-none">
+      <Dialog>
+        <div className="qs-border-beam relative isolate overflow-hidden rounded-2xl p-px">
+          <div className="bg-card/90 relative z-10 overflow-hidden rounded-[calc(1rem-1px)] border backdrop-blur-sm">
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                aria-label={`Play video: ${DEMO_VIDEO.title}`}
+                className="group relative block aspect-video w-full cursor-pointer focus-visible:outline-none"
+              >
+                <img
+                  src={APP_SCREENSHOT.src}
+                  alt={APP_SCREENSHOT.alt}
+                  loading="lazy"
+                  className="block size-full object-cover object-left-top"
+                />
+                <span className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/15" />
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="flex h-11 w-16 items-center justify-center rounded-xl bg-[#ff0033] shadow-lg transition-transform group-hover:scale-110 group-focus-visible:ring-4 group-focus-visible:ring-white/70">
+                    <Play className="size-5 fill-white text-white" />
                   </span>
-                </button>
-              )}
-            </div>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-sm"
+                >
+                  <Maximize2 className="size-3" />
+                  Expand
+                </span>
+              </button>
+            </DialogTrigger>
           </div>
-          <figcaption className="text-muted-foreground mt-3 text-center text-xs">
-            {APP_SCREENSHOT.caption}
-          </figcaption>
-        </figure>
-      </Reveal>
-    </section>
+        </div>
+
+        <DialogContent
+          hideCloseButton
+          className="w-[min(72rem,calc(100vw-1.5rem))] max-w-none gap-0 overflow-hidden rounded-2xl border-white/10 bg-black p-0"
+        >
+          <DialogTitle className="sr-only">{DEMO_VIDEO.title}</DialogTitle>
+          <DialogDescription className="sr-only">
+            Product demo video. Press Escape or choose Close to return to the
+            page.
+          </DialogDescription>
+          <div className="relative aspect-video">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO.id}?start=${DEMO_VIDEO.start}&autoplay=1&playsinline=1&rel=0`}
+              title={DEMO_VIDEO.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="absolute inset-0 size-full"
+            />
+          </div>
+          <DialogClose asChild>
+            <button
+              type="button"
+              aria-label="Close video"
+              className="absolute top-2 right-2 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white shadow-lg ring-1 ring-white/20 transition-colors hover:bg-black focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            >
+              <X className="size-5" />
+            </button>
+          </DialogClose>
+        </DialogContent>
+      </Dialog>
+      <figcaption className="text-muted-foreground mt-3 text-center text-xs">
+        {APP_SCREENSHOT.caption}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -735,7 +770,6 @@ export function FeaturesView({
   return (
     <div className="qs-features relative min-h-screen md:pl-20">
       <Hero />
-      <ScreenshotVideo />
       <EngineMarquee />
       <Comparison />
       {showPipeline && <Pipeline />}

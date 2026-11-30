@@ -20,6 +20,7 @@
  */
 import { desc, eq, gt, lt, sql } from "drizzle-orm";
 import type { QueryDB } from "../database";
+import { describeDbError } from "../database/describe-db-error";
 import { apiRateLimitCounters } from "../database/schema";
 import { resolveRateLimitRule, type ApiRateLimitSettings, type RateLimitRule } from "./api-rules";
 import { getApiRateLimitSettings } from "./api-settings";
@@ -131,7 +132,7 @@ export async function checkApiRateLimit(
   if (options.waitUntil && (options.random ?? Math.random)() < 1 / SWEEP_ONE_IN) {
     options.waitUntil(
       sweepExpiredCounters(db, nowSeconds).catch((error) => {
-        console.error("[rate-limit] sweep failed:", error);
+        console.error(`[rate-limit] sweep failed: ${describeDbError(error)}`, error);
       }),
     );
   }
@@ -223,7 +224,7 @@ export async function enforceApiRateLimit(
     if (!decision.allowed) return { limited: rateLimitedResponse(decision), decision };
     return { decorate: (response) => withRateLimitHeaders(response, decision), decision };
   } catch (error) {
-    console.error("[rate-limit] check failed, letting the request through:", error);
+    console.error(`[rate-limit] check failed, letting the request through: ${describeDbError(error)}`, error);
     return null;
   }
 }

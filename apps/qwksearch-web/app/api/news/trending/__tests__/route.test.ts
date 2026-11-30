@@ -671,3 +671,60 @@ describe('GET /api/news/trending — source=hckrnews', () => {
     expect(body.topics).toHaveLength(1)
   })
 })
+
+describe('GET /api/news/trending — source=hckr', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    siteSettings()
+  })
+
+  const top = {
+    source: 'hckr',
+    date: '2026-11-29',
+    topics: [
+      {
+        topic: 'github.com',
+        news_count: 1,
+        articles: [{ title: 'Farewell', url: 'https://github.com/a', points: 1120, comments: 300 }],
+      },
+    ],
+  }
+
+  it('serves the top stories without a News API key and caches them under their own key', async () => {
+    const kv = fakeKV()
+    stubEnv({ KV: kv })
+    upstream(top)
+
+    const first = await GET(request('?source=hckr&limit=15'))
+    expect(first.status).toBe(200)
+    expect((await first.json()).source).toBe('hckr')
+    const [req, opts] = mockHandle.mock.calls[0]
+    expect(new URL((req as Request).url).searchParams.get('source')).toBe('hckr')
+    expect(new URL((req as Request).url).searchParams.get('limit')).toBe('15')
+    expect((opts as { apiKey?: string }).apiKey).toBeUndefined()
+    expect(mockStore).not.toHaveBeenCalled()
+    expect([...kv.store.keys()].some((key) => key.includes(':hckr:15'))).toBe(true)
+
+    const second = await GET(request('?source=hckr&limit=15'))
+    expect(second.headers.get('X-Trending-News-Cache')).toBe('HIT')
+    expect(mockHandle).toHaveBeenCalledTimes(1)
+
+    // A different source is a different entry, not a cache hit.
+    upstream({ ...top, source: 'hckrnews' })
+    const other = await GET(request('?source=hckrnews&limit=15'))
+    expect(other.headers.get('X-Trending-News-Cache')).not.toBe('HIT')
+  })
+
+  it('falls back to the last good copy when hckrnews.com fails', async () => {
+    const kv = fakeKV()
+    stubEnv({ KV: kv })
+    upstream(top)
+    await GET(request('?source=hckr'))
+    for (const key of [...kv.store.keys()]) if (!key.includes('last-good')) kv.store.delete(key)
+
+    upstream({ error: 'Failed to fetch hckr news headlines' }, 502)
+    const res = await GET(request('?source=hckr'))
+    expect(res.status).toBe(200)
+    expect((await res.json()).stale).toBe(true)
+  })
+})
