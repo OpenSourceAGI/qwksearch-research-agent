@@ -19,6 +19,7 @@
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push --config drizzle.d1.config.ts",
     "db:migrate": "wrangler d1 migrations apply qwksearch-new --remote",
+    "db:migrate:d1": "wrangler d1 migrations apply qwksearch-new --remote",
     "db:migrate:local": "wrangler d1 migrations apply qwksearch-new --local",
     "db:migrate:status": "wrangler d1 migrations list qwksearch-new --remote",
     "db:studio": "drizzle-kit studio",

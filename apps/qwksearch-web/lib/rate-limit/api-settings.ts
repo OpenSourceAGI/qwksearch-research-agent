@@ -17,6 +17,7 @@
  */
 import { eq } from "drizzle-orm";
 import type { QueryDB } from "../database";
+import { describeDbError } from "../database/describe-db-error";
 import { apiRateLimitSettings, type ApiRateLimitSettingsRow } from "../database/schema";
 import {
   DEFAULT_API_RATE_LIMIT_SETTINGS,
@@ -57,7 +58,7 @@ export async function readApiRateLimitSettings(db: QueryDB): Promise<ApiRateLimi
     if (!row) return cloneSettings(DEFAULT_API_RATE_LIMIT_SETTINGS);
     return normalizeApiRateLimitSettings(row);
   } catch (error) {
-    console.error("[rate-limit] settings read failed, using defaults:", error);
+    console.error(`[rate-limit] settings read failed, using defaults: ${describeDbError(error)}`, error);
     return cloneSettings(DEFAULT_API_RATE_LIMIT_SETTINGS);
   }
 }
