@@ -1,5 +1,5 @@
 <p align="center">
-    <img width="300px" src="https://i.imgur.com/dwg2IYg.png" />
+    <img width="300px" src="https://i.imgur.com/yZzyCUB.png" />
 </p>
 
 <!-- template-git-repo:badges:start -->
