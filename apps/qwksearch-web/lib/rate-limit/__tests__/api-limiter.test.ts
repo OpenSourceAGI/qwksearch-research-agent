@@ -361,10 +361,16 @@ describe('enforceApiRateLimit', () => {
     expect(second?.limited?.status).toBe(429)
   })
 
-  it('fails open when the counter table is missing', async () => {
+  it('fails open when the counter table is missing, and logs why', async () => {
     const db = drizzle(createClient({ url: ':memory:' })) as unknown as QueryDB
-    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
     expect(await enforceApiRateLimit(db, req('/api/user'))).toBeNull()
+
+    const line = log.mock.calls
+      .map(([first]) => String(first))
+      .find((first) => first.startsWith('[rate-limit] check failed'))
+    expect(line).toMatch(/through: no such table: api_rate_limit_counters .*<- Failed query: insert into/)
+    expect(line).not.toContain('203.0.113.7')
   })
 })
 
