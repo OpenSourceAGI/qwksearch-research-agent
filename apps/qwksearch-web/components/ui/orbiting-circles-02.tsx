@@ -75,8 +75,15 @@ export const DEFAULT_ORBITS: Orbit[] = [
   },
 ];
 
+/** Ring diameters for the compact variant, innermost to outermost. */
+const COMPACT_RING_SIZES = [
+  "size-[11rem] lg:size-[15rem]",
+  "size-[15rem] lg:size-[20rem]",
+  "size-[19rem] lg:size-[25rem]",
+];
+
 /** One orbiting logo; falls back to a lettermark when the favicon 404s. */
-function OrbitLogo({ icon }: { icon: OrbitIcon }) {
+function OrbitLogo({ icon, compact }: { icon: OrbitIcon; compact: boolean }) {
   const [errored, setErrored] = React.useState(false);
   const src = icon.src ?? (icon.domain ? faviconUrl(icon.domain) : undefined);
 
@@ -84,7 +91,10 @@ function OrbitLogo({ icon }: { icon: OrbitIcon }) {
     return (
       <span
         aria-hidden="true"
-        className="text-muted-foreground flex size-6 items-center justify-center text-xs font-semibold md:size-8"
+        className={cn(
+          "text-muted-foreground flex items-center justify-center text-xs font-semibold",
+          compact ? "size-4" : "size-6 md:size-8",
+        )}
       >
         {icon.alt.charAt(0).toUpperCase()}
       </span>
@@ -102,7 +112,7 @@ function OrbitLogo({ icon }: { icon: OrbitIcon }) {
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setErrored(true)}
-      className="size-6 object-contain md:size-8"
+      className={cn("object-contain", compact ? "size-4" : "size-6 md:size-8")}
     />
   );
 }
@@ -112,18 +122,26 @@ export interface OrbitingCirclesGlobeProps {
   orbits?: Orbit[];
   /** Logo pinned to the centre of the globe. Pass `null` for none. */
   centerLogo?: { src: string; alt: string } | null;
+  /**
+   * Scaled-down graphic for sitting beside other content rather than spanning
+   * the page. Rings, icons and globe all shrink together, and the widest ring
+   * fits a half-width column.
+   */
+  compact?: boolean;
   className?: string;
 }
 
 export default function OrbitingCirclesGlobe({
   orbits = DEFAULT_ORBITS,
   centerLogo = { src: "/images/qwksearch-mark.png", alt: "QwkSearch" },
+  compact = false,
   className,
 }: OrbitingCirclesGlobeProps) {
   return (
     <div
       className={cn(
-        "relative flex h-110 w-full justify-center overflow-hidden md:h-160",
+        "relative flex w-full justify-center overflow-hidden",
+        compact ? "h-[11.5rem] lg:h-[14rem]" : "h-110 md:h-160",
         className,
       )}
     >
@@ -150,7 +168,12 @@ export default function OrbitingCirclesGlobe({
       `}</style>
 
       {/* Center particle globe, with the QwkSearch mark at its core. */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 z-10 aspect-square w-75 -translate-x-1/2 translate-y-1/2 md:w-145">
+      <div
+        className={cn(
+          "pointer-events-none absolute bottom-0 left-1/2 z-10 aspect-square -translate-x-1/2 translate-y-1/2",
+          compact ? "w-[7.5rem] lg:w-[10rem]" : "w-75 md:w-145",
+        )}
+      >
         <div className="text-primary/70 h-full w-full">
           <ParticleSphereAnimation />
         </div>
@@ -161,7 +184,10 @@ export default function OrbitingCirclesGlobe({
           <img
             src={centerLogo.src}
             alt={centerLogo.alt}
-            className="absolute top-[30%] left-1/2 w-16 -translate-x-1/2 -translate-y-1/2 drop-shadow-lg md:w-28"
+            className={cn(
+              "absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-lg",
+              compact ? "w-8 lg:w-12" : "w-16 md:w-28",
+            )}
           />
         )}
       </div>
@@ -186,13 +212,18 @@ export default function OrbitingCirclesGlobe({
             key={index}
             className={cn(
               "border-border absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full border",
-              orbit.size,
+              compact
+                ? (COMPACT_RING_SIZES[index] ?? COMPACT_RING_SIZES.at(-1))
+                : orbit.size,
             )}
           >
             {allIcons.map((iconData, iconIndex) => (
               <div
                 key={`${iconData.alt}-${iconIndex}`}
-                className="qs-orbit-arm absolute top-0 left-1/2 -ml-8 flex h-1/2 origin-bottom flex-col items-center justify-start"
+                className={cn(
+                  "qs-orbit-arm absolute top-0 left-1/2 flex h-1/2 origin-bottom flex-col items-center justify-start",
+                  compact ? "-ml-4" : "-ml-8",
+                )}
                 style={
                   {
                     "--start-angle": `${iconData.angle}deg`,
@@ -201,7 +232,10 @@ export default function OrbitingCirclesGlobe({
                 }
               >
                 <div
-                  className="qs-orbit-icon border-border bg-background relative z-10 -mt-8 rounded-full border p-3 sm:p-4"
+                  className={cn(
+                    "qs-orbit-icon border-border bg-background relative z-10 rounded-full border",
+                    compact ? "-mt-4 p-2" : "-mt-8 p-3 sm:p-4",
+                  )}
                   style={
                     {
                       "--counter-offset": `${-iconData.angle}deg`,
@@ -209,7 +243,7 @@ export default function OrbitingCirclesGlobe({
                     } as React.CSSProperties
                   }
                 >
-                  <OrbitLogo icon={iconData} />
+                  <OrbitLogo icon={iconData} compact={compact} />
                 </div>
               </div>
             ))}

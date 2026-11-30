@@ -23,9 +23,14 @@ had never been applied: the `anonymous()` plugin (`lib/auth/index.ts`) puts
 column the live table did not have. Existing users could still sign in, so it
 went unnoticed for a week.
 
-**Run `pnpm db:migrate` as part of every release that adds a migration.** If you
-want this enforced rather than remembered, change the `deploy` script to
-`npm run db:migrate && vinext deploy`.
+The deploy workflow (`.github/workflows/cloudflare-workers-deploy.yml`) runs
+`db:migrate:d1` before `wrangler deploy`, so a migration that fails to apply
+stops the deploy. It calls the script with `--if-present`, and until 2026-11-30
+this app had no `db:migrate:d1` — the step passed in a few milliseconds without
+applying anything. That is how the `/api` rate limiter shipped without its
+tables (`0014_add_api_rate_limit.sql`) and failed open on every request with
+`[rate-limit] check failed`. A manual `vinext deploy` still does not migrate;
+run `pnpm db:migrate` first.
 
 ## One-time bootstrap
 

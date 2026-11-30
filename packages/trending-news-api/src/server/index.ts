@@ -14,8 +14,10 @@
  */
 
 import { HCKRNEWS_SOURCE, getHckrNewsHeadlines, parseHckrNewsLimit } from './hckrnews';
+import { HCKR_SOURCE, getHckrHeadlines, parseHckrLimit } from './hckr';
 
 export * from './hckrnews';
+export * from './hckr';
 
 /** One headline, in the snake_case wire shape the client maps to camelCase. */
 export interface TrendingNewsWireArticle {
@@ -593,6 +595,9 @@ export async function getTopicHeadlines(
  * - `GET /?source=hckrnews` — the Hacker News front page scraped from
  *   hckrnews.com (`?limit=` stories, default 30), each with its article's
  *   preview image prefetched. Needs no News API key.
+ * - `GET /?source=hckr` — the most-upvoted stories on hckrnews.com ("hckr
+ *   news"), parsed with cheerio (`?limit=` stories, default 20, by points).
+ *   No images, no News API key.
  *
  * Always answers with JSON, including for failures, so a widget that only
  * reads `error` never has to parse an HTML error page.
@@ -626,6 +631,22 @@ export async function handleTrendingNewsRequest(
       return jsonResponse(
         {
           error: 'Failed to fetch hckrnews.com headlines',
+          details: e instanceof Error ? e.message : String(e),
+        },
+        502
+      );
+    }
+  }
+
+  if (params.get('source') === HCKR_SOURCE) {
+    try {
+      return jsonResponse(
+        await getHckrHeadlines({ limit: parseHckrLimit(params.get('limit')), fetchImpl })
+      );
+    } catch (e) {
+      return jsonResponse(
+        {
+          error: 'Failed to fetch hckr news headlines',
           details: e instanceof Error ? e.message : String(e),
         },
         502

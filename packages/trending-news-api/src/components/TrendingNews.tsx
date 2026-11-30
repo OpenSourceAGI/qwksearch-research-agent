@@ -30,6 +30,15 @@ type Props = TrendingNewsOptions & {
    * or debugging view turns it on to see *why* it is empty.
    */
   showErrors?: boolean;
+  /**
+   * Controls rendered at the end of the `compact` header, e.g. a settings cog
+   * (a button or a menu trigger). Setting it also makes the card
+   * self-explanatory: while loading, on failure and when empty it stays on the
+   * page and says so, with a Retry button, instead of rendering nothing —
+   * otherwise a source that fails would take its own settings control with it
+   * and leave the reader no way to pick another.
+   */
+  headerActions?: React.ReactNode;
 };
 
 function ChevronIcon({ up }: { up?: boolean }) {
@@ -139,6 +148,22 @@ const styles = {
   article: { fontSize: 13 } as React.CSSProperties,
   articleLink: { color: 'inherit', textDecoration: 'none' } as React.CSSProperties,
   error: { color: '#dc2626', fontSize: 13, fontFamily: 'ui-monospace, monospace' } as React.CSSProperties,
+  headerActions: { display: 'flex', alignItems: 'center', gap: 4 } as React.CSSProperties,
+  status: { fontSize: 12, opacity: 0.7, padding: '6px 0' } as React.CSSProperties,
+  statusError: { fontSize: 12, padding: '6px 0', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } as React.CSSProperties,
+  statusErrorText: { color: '#dc2626', overflowWrap: 'anywhere' } as React.CSSProperties,
+  retryButton: {
+    background: 'transparent',
+    border: '1px solid currentColor',
+    borderRadius: 6,
+    color: 'inherit',
+    cursor: 'pointer',
+    fontSize: 11,
+    opacity: 0.8,
+    padding: '2px 8px',
+  } as React.CSSProperties,
+  skeletonRow: { display: 'flex', gap: 10, overflow: 'hidden' } as React.CSSProperties,
+  skeletonCard: { minWidth: 160, height: 120, borderRadius: 8, background: 'currentColor', opacity: 0.08 } as React.CSSProperties,
 };
 
 /** The most recent thumbnail that actually loaded, shared by every card. */
@@ -194,6 +219,7 @@ function topicMeta(topic: TrendingTopic): string {
 
 function defaultHeading(source: string | undefined): string {
   if (source === 'hckrnews') return 'Hacker News';
+  if (source === 'hckr') return 'hckr news';
   if (source === 'custom_topics') return 'Your Topics';
   return 'Trending';
 }
@@ -249,7 +275,9 @@ function TopicArticleList({ topic, showImages }: { topic: TrendingTopic; showIma
  * Trending news widget. Requires `apiEndpoint` pointing at a deployed
  * instance of the bundled Cloudflare Worker (`worker/index.ts`) — renders
  * nothing when it's not configured, still loading, or errored, so it never
- * disrupts the layout it's dropped into.
+ * disrupts the layout it's dropped into. The exception is a `compact` card
+ * given `headerActions`, which stays visible and shows loading, error and
+ * empty states.
  */
 export function TrendingNews(props: Props) {
   const {
@@ -262,89 +290,137 @@ export function TrendingNews(props: Props) {
     showImages = true,
     heading,
     showErrors,
+    headerActions,
     ...options
   } = props;
-  const { data, loading, error } = useTrendingNews(options);
+  const { data, loading, error, retry } = useTrendingNews(options);
   const [expanded, setExpanded] = useState(false);
 
   if (!options.apiEndpoint) return null;
-  if (loading && !data) return null;
-  if (error) {
-    return showErrors ? (
-      <div role="alert" className={className} style={{ ...styles.compactRoot, ...style, ...styles.error }}>
-        {error.message}
-      </div>
-    ) : null;
-  }
-  if (!data || data.topics.length === 0) {
-    return showErrors && data ? (
-      <div className={className} style={{ ...styles.compactRoot, ...style, opacity: 0.7, fontSize: 13 }}>
-        The endpoint answered with no topics.
-      </div>
-    ) : null;
+
+  // With `headerActions` the card stays put through loading and failure (see
+  // the prop's docs); without them it keeps its old "render nothing" contract.
+  const managed = Boolean(compact && headerActions);
+
+  if (!managed) {
+    if (loading && !data) return null;
+    if (error) {
+      return showErrors ? (
+        <div role="alert" className={className} style={{ ...styles.compactRoot, ...style, ...styles.error }}>
+          {error.message}
+        </div>
+      ) : null;
+    }
+    if (!data || data.topics.length === 0) {
+      return showErrors && data ? (
+        <div className={className} style={{ ...styles.compactRoot, ...style, opacity: 0.7, fontSize: 13 }}>
+          The endpoint answered with no topics.
+        </div>
+      ) : null;
+    }
   }
 
-  const topics = data.topics.slice(0, maxTopics);
+  const topics = data ? data.topics.slice(0, maxTopics) : [];
+
 
   if (compact) {
-    const showExpanded = expandable && expanded;
-    const expandedTopics = showExpanded ? data.topics.slice(0, expandedMaxTopics) : [];
+    const hasTopics = topics.length > 0;
+    const showExpanded = Boolean(expandable && expanded && hasTopics);
+    const expandedTopics = showExpanded && data ? data.topics.slice(0, expandedMaxTopics) : [];
+    const failed = managed && error;
+
+    let body: React.ReactNode;
+    if (failed) {
+      body = (
+        <div role="alert" style={styles.statusError}>
+          <span style={styles.statusErrorText}>Couldn&apos;t load news: {error.message}</span>
+          <button type="button" onClick={retry} style={styles.retryButton}>
+            Retry
+          </button>
+        </div>
+      );
+    } else if (managed && !data) {
+      body = (
+        <div role="status" aria-live="polite" aria-busy="true">
+          <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+            Loading news…
+          </span>
+          <div aria-hidden="true" style={styles.skeletonRow}>
+            <div style={styles.skeletonCard} />
+            <div style={styles.skeletonCard} />
+            <div style={styles.skeletonCard} />
+          </div>
+        </div>
+      );
+    } else if (!hasTopics) {
+      body = <div style={styles.status}>No headlines right now.</div>;
+    } else if (showExpanded) {
+      body = (
+        <div style={styles.expandedList}>
+          {expandedTopics.map((topic, i) => (
+            <TopicArticleList key={`${topic.topic}-${i}`} topic={topic} showImages={showImages} />
+          ))}
+        </div>
+      );
+    } else {
+      // A list whose provider sends no images at all (hckr news) must not
+      // borrow the last image that loaded for a different provider.
+      const anyImages = topics.some((t) => t.articles.some((a) => a.imageUrl));
+      body = (
+        <div style={styles.topicRow}>
+          {topics.map((topic, i) => {
+            const lead = topic.articles[0];
+            // Every headline's image, lead first: if the lead's fails the card
+            // moves on to the next, then to the last one that loaded.
+            const thumbs = showImages && anyImages ? topic.articles.map((a) => a.imageUrl) : [];
+            // A custom topic can come back with nothing — render it as a
+            // plain card rather than an anchor with no href.
+            const Card = lead?.url ? 'a' : 'div';
+            const linkProps = lead?.url
+              ? ({ href: lead.url, target: '_blank', rel: 'noreferrer' } as const)
+              : {};
+            return (
+              <Card key={`${topic.topic}-${i}`} {...linkProps} style={styles.topicCard}>
+                {thumbs.length > 0 && <Thumb sources={thumbs} style={styles.topicThumb} />}
+                <div style={styles.topicCardBody}>
+                  <div style={styles.topicName}>{topic.topic}</div>
+                  {lead ? (
+                    <div style={styles.headline}>{lead.title}</div>
+                  ) : (
+                    <div style={{ ...styles.headline, opacity: 0.5 }}>No headlines right now.</div>
+                  )}
+                  <div style={styles.count}>{topicMeta(topic)}</div>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      );
+    }
 
     return (
       <div className={className} style={{ ...styles.compactRoot, ...style }}>
         <div style={styles.compactHeaderRow}>
           <div style={styles.compactHeader}>
-            {heading ?? defaultHeading(data.source)}
+            {heading ?? defaultHeading(data?.source ?? options.source)}
           </div>
-          {expandable && (
-            <button
-              type="button"
-              onClick={() => setExpanded((e) => !e)}
-              aria-expanded={showExpanded}
-              aria-label={showExpanded ? 'Collapse trending news' : 'Expand trending news'}
-              style={styles.expandToggle}
-            >
-              <ChevronIcon up={showExpanded} />
-            </button>
-          )}
+          <div style={styles.headerActions}>
+            {headerActions}
+            {expandable && hasTopics && !failed && (
+              <button
+                type="button"
+                onClick={() => setExpanded((e) => !e)}
+                aria-expanded={showExpanded}
+                aria-label={showExpanded ? 'Collapse trending news' : 'Expand trending news'}
+                style={styles.expandToggle}
+              >
+                <ChevronIcon up={showExpanded} />
+              </button>
+            )}
+          </div>
         </div>
 
-        {showExpanded ? (
-          <div style={styles.expandedList}>
-            {expandedTopics.map((topic, i) => (
-              <TopicArticleList key={`${topic.topic}-${i}`} topic={topic} showImages={showImages} />
-            ))}
-          </div>
-        ) : (
-          <div style={styles.topicRow}>
-            {topics.map((topic, i) => {
-              const lead = topic.articles[0];
-              // Every headline's image, lead first: if the lead's fails the card
-              // moves on to the next, then to the last one that loaded.
-              const thumbs = showImages ? topic.articles.map((a) => a.imageUrl) : [];
-              // A custom topic can come back with nothing — render it as a
-              // plain card rather than an anchor with no href.
-              const Card = lead?.url ? 'a' : 'div';
-              const linkProps = lead?.url
-                ? ({ href: lead.url, target: '_blank', rel: 'noreferrer' } as const)
-                : {};
-              return (
-                <Card key={`${topic.topic}-${i}`} {...linkProps} style={styles.topicCard}>
-                  {thumbs.length > 0 && <Thumb sources={thumbs} style={styles.topicThumb} />}
-                  <div style={styles.topicCardBody}>
-                    <div style={styles.topicName}>{topic.topic}</div>
-                    {lead ? (
-                      <div style={styles.headline}>{lead.title}</div>
-                    ) : (
-                      <div style={{ ...styles.headline, opacity: 0.5 }}>No headlines right now.</div>
-                    )}
-                    <div style={styles.count}>{topicMeta(topic)}</div>
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-        )}
+        {body}
       </div>
     );
   }

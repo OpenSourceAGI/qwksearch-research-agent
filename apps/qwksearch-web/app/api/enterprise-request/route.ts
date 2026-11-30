@@ -61,12 +61,13 @@ export async function POST(req: NextRequest) {
       if (!config.appEmail) throw new Error("No contact address configured");
 
       const rows = [
-        ["Name", request.name],
+        request.name ? ["Name", request.name] : null,
         ["Email", request.email],
         ["Business type", businessTypeLabel(request.businessType)],
-        ["Team size", teamSizeLabel(request.teamSize)],
+        request.teamSize ? ["Team size", teamSizeLabel(request.teamSize)] : null,
         ["Needs", request.message || "(none given)"],
       ]
+        .filter((row): row is string[] => row !== null)
         .map(
           ([label, value]) =>
             `<tr><th align="left" valign="top">${label}</th><td style="white-space:pre-wrap">${escapeHtml(value)}</td></tr>`,
@@ -76,7 +77,12 @@ export async function POST(req: NextRequest) {
       await env.EMAIL.send({
         from: config.appEmail,
         to: config.appEmail,
-        subject: `Enterprise request from ${request.name} (${businessTypeLabel(request.businessType)}, ${teamSizeLabel(request.teamSize)})`,
+        subject: `Enterprise request from ${request.name || request.email} (${[
+          businessTypeLabel(request.businessType),
+          teamSizeLabel(request.teamSize),
+        ]
+          .filter(Boolean)
+          .join(", ")})`,
         html: `<p>New enterprise &amp; white-label request on ${config.appName}:</p><table cellpadding="4">${rows}</table>`,
       });
     } catch (error) {

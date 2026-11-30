@@ -1,6 +1,13 @@
+/**
+ * The common item shape every news provider returns (see `providers.ts`):
+ * title, link, source domain, points, comments, discussion URL and post time.
+ * `publishedAt` is the post time (ISO 8601); `points`, `comments` and
+ * `discussionUrl` are only set by Hacker News based providers.
+ */
 export type NewsArticle = {
   title: string;
   url?: string;
+  /** Outlet name or domain, e.g. `github.com`. */
   source?: string;
   publishedAt?: string;
   imageUrl?: string;
@@ -19,8 +26,16 @@ export type NewsArticle = {
  *   headlines from The News API (or the caller's `topics`).
  * - `hckrnews` — the Hacker News front page, scraped from hckrnews.com, with
  *   each story's preview image prefetched by the server.
+ * - `hckr` — the most-upvoted Hacker News stories of the last day or so, read
+ *   from hckrnews.com ("hckr news") and parsed with cheerio; no images.
  */
-export type TrendingNewsSource = 'trending' | 'hckrnews';
+export const TRENDING_NEWS_SOURCES = ['trending', 'hckrnews', 'hckr'] as const;
+
+export type TrendingNewsSource = (typeof TRENDING_NEWS_SOURCES)[number];
+
+export function isTrendingNewsSource(value: unknown): value is TrendingNewsSource {
+  return (TRENDING_NEWS_SOURCES as readonly unknown[]).includes(value);
+}
 
 export type TrendingTopic = {
   topic: string;
@@ -55,6 +70,6 @@ export type TrendingNewsOptions = {
   topics?: string[];
   /** Max trending topics to request from the worker (default 25). */
   limit?: number;
-  /** Headline source (default `trending`). `hckrnews` ignores `topic`/`topics`. */
+  /** Headline source (default `trending`). Every source but `trending` ignores `topic`/`topics`. */
   source?: TrendingNewsSource;
 };
