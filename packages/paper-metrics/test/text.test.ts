@@ -17,6 +17,19 @@ describe("sentenceCount", () => {
     ["Word", 1],
     ["", 0],
     ["  ... !!! ", 0],
+    ["Dr. Smith went to the U.S. in May. He met Mr. Jones.", 2],
+    ["In 1999. Then 2000. Yes.", 3],
+    ["Go. Then Bob left.", 2],
+    ["Give it to us. Then go.", 2],
+    ["Pi is 3.14 and v1.2.3 shipped. See example.com. Next.", 3],
+    ["Wait\u2026 then it rang. Fin.", 2],
+    ["Wait\u2026 Then it rang.", 2],
+    ['He said "Stop!" He left.', 2],
+    ['"Stop!" he said. "Go."', 2],
+    ["He left (quickly.) Then slept.", 2],
+    ["Smith et al. (2004) found it. Yes.", 2],
+    ["Call 555-123-4567. Done.", 2],
+    ["Is it 5 p.m. today? Yes.", 2],
   ])("%j has %i sentences", (text, expected) => {
     expect(sentenceCount(text)).toBe(expected)
   })
@@ -31,6 +44,19 @@ describe("sentenceCount", () => {
 
   it("keeps single newlines inside a sentence", () => {
     expect(sentenceCount("This sentence wraps\nonto a second line. Done.")).toBe(2)
+  })
+})
+
+describe("listSentences", () => {
+  it("returns the sentences with abbreviations, decimals, ellipses and quotes intact", () => {
+    expect(
+      listSentences('Dr. Smith measured 3.5 cm... then left. "Why?" she asked. "Stop!" He ran.'),
+    ).toEqual(["Dr. Smith measured 3.5 cm... then left.", '"Why?" she asked.', '"Stop!"', "He ran."])
+  })
+
+  it("keeps short sentences and does not cut long ones", () => {
+    const long = `${"word ".repeat(200).trim()}.`
+    expect(listSentences(`Yes. Fine. ${long}`)).toEqual(["Yes.", "Fine.", long])
   })
 })
 

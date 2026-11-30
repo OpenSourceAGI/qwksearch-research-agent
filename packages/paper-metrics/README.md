@@ -73,6 +73,13 @@ On textstat's sample paragraph, every function above returns textstat 0.7.13's v
 
 ### Sentences
 
+Sentences come from `splitTextToSentences` (`src/text-to-sentences.ts`), a port of the splitter in
+`extract-webpage` (copied rather than imported, because `extract-webpage` depends on this package).
+`sentenceCount`, `getTextMetrics().sentences` and every words-per-sentence formula (Flesch,
+Flesch-Kincaid, Gunning Fog, SMOG, ARI, Coleman-Liau, Linsear Write, Dale-Chall, text standard) share
+that one count. The size limits that merge short sentences and cut long ones are switched off, so
+`Yes.` counts as a sentence of its own.
+
 A sentence ends at `.`, `!`, `?` or `…` followed by whitespace, or at a blank line. It does not
 end at:
 
@@ -80,6 +87,9 @@ end at:
 - titles and Latin abbreviations (`Dr. Smith`, `e.g. this`, `Smith et al. (2004)`);
 - initials (`J. R. R. Tolkien`) and numbered labels (`Fig. 3`, `No. 5`, `pp. 12`);
 - ellipses or other punctuation followed by a lowercase word (`wait... then`, `"Why?" she asked`).
+
+A closing quote or bracket after the end mark still ends the sentence when a new one starts
+(`"Stop!" He left.`), and `…` counts as `...`.
 
 `listSentences`, `listWords` and `listParagraphs` return the pieces themselves.
 

@@ -5,6 +5,7 @@
  * @module paper-metrics
  */
 export { countWordSyllables } from "./syllables.js"
+export { splitTextToSentences, type SplitSentencesOptions } from "./text-to-sentences.js"
 export {
   charCount,
   letterCount,
