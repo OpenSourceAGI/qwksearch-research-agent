@@ -20,9 +20,9 @@ describe('extract_page tool registration', () => {
   });
 
   it('declares the extraction options as inputs', () => {
-    const schema = register().config.inputSchema;
+    const schema = register().config.inputSchema as unknown as { shape: Record<string, unknown> };
 
-    expect(Object.keys(schema).sort()).toEqual(['formatting', 'images', 'links', 'timeout', 'url']);
+    expect(Object.keys(schema.shape).sort()).toEqual(['formatting', 'images', 'links', 'timeout', 'url']);
   });
 });
 

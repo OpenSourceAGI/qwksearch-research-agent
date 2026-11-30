@@ -31,9 +31,9 @@ describe('render_page_with_javascript tool registration', () => {
   });
 
   it('declares the render options as inputs', () => {
-    const schema = register().config.inputSchema;
+    const schema = register().config.inputSchema as unknown as { shape: Record<string, unknown> };
 
-    expect(Object.keys(schema).sort()).toEqual(['timeout', 'url', 'wait', 'waitUntil']);
+    expect(Object.keys(schema.shape).sort()).toEqual(['timeout', 'url', 'wait', 'waitUntil']);
   });
 });
 

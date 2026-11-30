@@ -4,7 +4,7 @@ export type RegisteredTool = {
   name: string;
   config: {
     description: string;
-    inputSchema: Record<string, unknown>;
+    inputSchema: { shape: Record<string, unknown> };
   };
   handler: (args: Record<string, unknown>) => Promise<{
     content: { type: 'text'; text: string }[];

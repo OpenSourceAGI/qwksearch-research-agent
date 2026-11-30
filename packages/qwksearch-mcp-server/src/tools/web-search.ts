@@ -6,7 +6,7 @@ export function registerWebSearchTool(server: McpServer) {
   server.registerTool("web_search", {
     description:
       "Search the web for information on any topic. Returns relevant search results with titles, descriptions, and URLs from 75+ search engines across 10 categories.",
-    inputSchema: {
+    inputSchema: z.object({
       query: z.string().describe("Search query string"),
       category: z
         .enum(["general", "news", "videos", "images", "science", "files", "it", "academic", "torrents", "social", "maps", "shopping"])
@@ -18,7 +18,7 @@ export function registerWebSearchTool(server: McpServer) {
         .optional()
         .default(1)
         .describe("Result page number"),
-    },
+    }),
   }, async ({ query, category, page }) => {
     try {
       const search = getSearchInstance();
