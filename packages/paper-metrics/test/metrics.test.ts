@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest"
 import {
   computeMetrics,
+  countText,
+  fleschReadingEase,
+  gunningFog,
+  sentenceCount,
   getHtmlMetrics,
   getTextMetrics,
   htmlToText,
@@ -9,6 +13,24 @@ import {
   readingMinutes,
 } from "../src/index"
 import { SAMPLE } from "./sample"
+
+describe("sentence count consistency", () => {
+  const text =
+    'Dr. Smith measured 3.5 cm... then left the U.S. in May. "Stop!" He ran home to see the old house again. It was quiet and the garden looked small.'
+
+  it("reports the same count from sentenceCount, countText and getTextMetrics", () => {
+    expect(sentenceCount(text)).toBe(4)
+    expect(countText(text).sentences).toBe(4)
+    expect(getTextMetrics(text).sentences).toBe(4)
+    expect(getHtmlMetrics(`<p>${text}</p>`).sentences).toBe(4)
+  })
+
+  it("feeds the same count into the words-per-sentence formulas", () => {
+    const m = getTextMetrics(text)
+    expect(m.fleschReadingEase).toBe(Math.round(fleschReadingEase(text) * 10) / 10)
+    expect(m.gunningFog).toBe(Math.round(gunningFog(text) * 10) / 10)
+  })
+})
 
 describe("getTextMetrics", () => {
   const m = getTextMetrics(SAMPLE)

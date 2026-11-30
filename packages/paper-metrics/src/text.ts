@@ -2,38 +2,22 @@
  * @fileoverview Splitting text into words, sentences and paragraphs, and the
  * plain counts (words, characters, letters) the readability formulas use.
  *
- * Sentence splitting is the part textstat does crudely (any run of text up to
- * `.`, `!` or `?`); here a sentence ends at terminal punctuation followed by
- * whitespace, or at a blank line, except where that punctuation is plainly
- * not the end of a sentence:
- *
- * - decimals, versions and URLs (`3.5`, `v1.2`, `example.com`) — no space
- *   follows the dot;
- * - titles and Latin abbreviations (`Dr. Smith`, `e.g. this`, `Smith et al.
- *   (2004)`), single-letter initials (`J. R. Tolkien`) and numbered labels
- *   (`Fig. 3`, `No. 5`, `pp. 12`);
- * - ellipses and other punctuation followed by a lowercase word (`wait...
- *   then`, `"Why?" she asked`).
+ * Sentences come from {@link splitTextToSentences} (`text-to-sentences.ts`),
+ * which does not end a sentence at titles and Latin abbreviations (`Dr.
+ * Smith`, `e.g. this`, `U.S.`), initials (`J. R. R. Tolkien`), numbered
+ * labels (`Fig. 3`), decimals, versions and URLs (`3.5`, `example.com`) or
+ * ellipses followed by a lowercase word, and that ends one after a closing
+ * quote (`"Stop!" He left.`). A blank line always ends a sentence.
  *
  * @module text
  */
+import { splitTextToSentences } from "./text-to-sentences.js"
+
 
 /** A word: letters or digits, with inner apostrophes or hyphens (`don't`, `well-balanced`). */
 const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu
 const HAS_WORD = /[\p{L}\p{N}]/u
 
-/** Abbreviations that end with a dot but (almost) never end a sentence. */
-const ABBREVIATIONS = new Set(
-  [
-    "mr", "mrs", "ms", "mx", "dr", "prof", "sr", "jr", "st", "mt", "rev", "fr", "gen", "col", "lt", "sgt", "capt",
-    "gov", "sen", "rep", "hon", "pres", "messrs", "vs", "cf", "viz", "al", "approx", "ca", "dept", "esp", "ibid",
-    "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
-  ].map((a) => a.toLowerCase()),
-)
-/** Labels that end with a dot when a number follows (`Fig. 3`, `No. 5`). */
-const NUMBERED = new Set(["fig", "figs", "eq", "eqs", "no", "nos", "vol", "vols", "pp", "p", "ch", "sec", "art", "op", "ed", "eds", "nr", "pt"])
-
-const BOUNDARY = /[.!?…]+["'”’)\]]*(?=\s)/gu
 const PARAGRAPH_BREAK = /\n[ \t]*\n\s*/
 
 /** The words of `text`, in order. */
@@ -75,40 +59,23 @@ export function paragraphCount(text: string): number {
   return listParagraphs(text).length
 }
 
-/** Whether the punctuation ending at `end` in `text` really ends a sentence. */
-function endsSentence(text: string, start: number, end: number): boolean {
-  const next = text.slice(end).match(/\S/u)?.[0] ?? ""
-  if (!next) return true
-  if (/\p{Ll}/u.test(next)) return false
-  const mark = text.slice(start, end)
-  if (!mark.startsWith(".") || mark.startsWith("..")) return true
-  const token = text.slice(0, start).match(/[\p{L}\p{N}.]+$/u)?.[0] ?? ""
-  const lower = token.toLowerCase()
-  if (ABBREVIATIONS.has(lower)) return false
-  if (/^\p{Lu}$/u.test(token)) return false
-  if (/^(?:\p{Ll}\.)+\p{Ll}$/u.test(token)) return false
-  if (/[\d(\[]/u.test(next) && NUMBERED.has(lower)) return false
-  return true
-}
-
 /**
  * The sentences of `text`. A blank line always ends a sentence, so headings
- * and list items on their own paragraph count as sentences of their own.
+ * and list items on their own paragraph count as sentences of their own;
+ * a single newline does not. Short sentences are kept as they are and long
+ * ones are not cut (the size limits of {@link splitTextToSentences} are off).
  */
 export function listSentences(text: string): string[] {
   const sentences: string[] = []
   for (const paragraph of listParagraphs(text)) {
-    let from = 0
-    for (const match of paragraph.matchAll(BOUNDARY)) {
-      const start = match.index
-      const end = start + match[0].length
-      if (!endsSentence(paragraph, start, end)) continue
-      sentences.push(paragraph.slice(from, end).trim())
-      from = end
+    const flat = paragraph.replace(/\s*\n\s*/g, " ")
+    const parts = splitTextToSentences(flat, { splitOnHtmlTags: false, minSize: 0, maxSize: Infinity })
+    for (const part of parts) {
+      const sentence = part.trim()
+      if (HAS_WORD.test(sentence)) sentences.push(sentence)
     }
-    sentences.push(paragraph.slice(from).trim())
   }
-  return sentences.filter((sentence) => HAS_WORD.test(sentence))
+  return sentences
 }
 
 /**
