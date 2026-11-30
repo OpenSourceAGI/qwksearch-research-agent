@@ -7787,6 +7787,403 @@
           }
         }
       }
+    },
+    "/card-text-submissions": {
+      "post": {
+        "tags": [
+          "Reading tools"
+        ],
+        "summary": "Suggest the full text of a citation card",
+        "description": "Where the \"suggest the full text\" dialog of an `extract-refdoc` citation card with no quoted text posts. Public and CORS-enabled: no account or API key. The suggestion is stored as `pending` for an admin to review at `/admin/card-text`. Each hashed address may send 5 suggestions per hour; a filled hidden `website` field gets a 201 with nothing stored.",
+        "operationId": "submitCardText",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "document": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "description": "The refdoc's source URL or title"
+                  },
+                  "documentTitle": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "reference": {
+                    "type": "string",
+                    "pattern": "^ref-\\d{1,4}$",
+                    "description": "The card's id, e.g. `ref-12`"
+                  },
+                  "referenceLabel": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "description": "Author line and citation of the card"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 50000,
+                    "description": "The full text of the card"
+                  },
+                  "website": {
+                    "type": "string",
+                    "description": "Honeypot: leave empty"
+                  }
+                },
+                "required": [
+                  "document",
+                  "reference",
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Stored for review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "description": "Body larger than 256 KB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/admin/card-text-submissions": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List suggested card texts",
+        "description": "A page of suggestions, newest first, with per-status counts for the review tabs.",
+        "operationId": "listAdminCardTextSubmissions",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "approved",
+                "rejected",
+                "all"
+              ],
+              "default": "pending"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of submissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "submissions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "documentKey": {
+                            "type": "string"
+                          },
+                          "documentTitle": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "referenceKey": {
+                            "type": "string"
+                          },
+                          "referenceLabel": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "submittedText": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "pending",
+                              "approved",
+                              "rejected"
+                            ]
+                          },
+                          "submitterIpHash": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "userId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "description": "SQLite timestamp, `YYYY-MM-DD HH:MM:SS` (UTC)"
+                          },
+                          "reviewedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "reviewedBy": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "matched": {
+                      "type": "integer",
+                      "description": "Submissions matching `status`"
+                    },
+                    "pageCount": {
+                      "type": "integer"
+                    },
+                    "counts": {
+                      "type": "object",
+                      "properties": {
+                        "pending": {
+                          "type": "integer"
+                        },
+                        "approved": {
+                          "type": "integer"
+                        },
+                        "rejected": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Approve, reject or re-open a suggested card text",
+        "operationId": "reviewAdminCardTextSubmission",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "approved",
+                      "rejected"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated submission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "submission": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "documentKey": {
+                          "type": "string"
+                        },
+                        "documentTitle": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "referenceKey": {
+                          "type": "string"
+                        },
+                        "referenceLabel": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "submittedText": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "approved",
+                            "rejected"
+                          ]
+                        },
+                        "submitterIpHash": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "userId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "description": "SQLite timestamp, `YYYY-MM-DD HH:MM:SS` (UTC)"
+                        },
+                        "reviewedAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "reviewedBy": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
     }
   },
   "components": {

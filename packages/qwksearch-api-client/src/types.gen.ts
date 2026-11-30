@@ -4639,3 +4639,197 @@ export type UpdateAdminUserResponses = {
 };
 
 export type UpdateAdminUserResponse = UpdateAdminUserResponses[keyof UpdateAdminUserResponses];
+
+export type SubmitCardTextData = {
+    body: {
+        /**
+         * The refdoc's source URL or title
+         */
+        document: string;
+        documentTitle?: string;
+        /**
+         * The card's id, e.g. `ref-12`
+         */
+        reference: string;
+        /**
+         * Author line and citation of the card
+         */
+        referenceLabel?: string;
+        /**
+         * The full text of the card
+         */
+        text: string;
+        /**
+         * Honeypot: leave empty
+         */
+        website?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/card-text-submissions';
+};
+
+export type SubmitCardTextErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Body larger than 256 KB
+     */
+    413: {
+        error?: string;
+    };
+    /**
+     * Rate limited. Every `/api` route is limited per client IP; wait `Retry-After` seconds.
+     */
+    429: {
+        error?: 'rate_limited';
+        message?: string;
+        retryAfter?: number;
+        limit?: number;
+        windowSeconds?: number;
+    };
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type SubmitCardTextError = SubmitCardTextErrors[keyof SubmitCardTextErrors];
+
+export type SubmitCardTextResponses = {
+    /**
+     * Stored for review
+     */
+    201: {
+        success?: boolean;
+    };
+};
+
+export type SubmitCardTextResponse = SubmitCardTextResponses[keyof SubmitCardTextResponses];
+
+export type ListAdminCardTextSubmissionsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        status?: 'pending' | 'approved' | 'rejected' | 'all';
+        page?: number;
+        limit?: number;
+    };
+    url: '/admin/card-text-submissions';
+};
+
+export type ListAdminCardTextSubmissionsErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+};
+
+export type ListAdminCardTextSubmissionsError = ListAdminCardTextSubmissionsErrors[keyof ListAdminCardTextSubmissionsErrors];
+
+export type ListAdminCardTextSubmissionsResponses = {
+    /**
+     * One page of submissions
+     */
+    200: {
+        submissions?: Array<{
+            id?: number;
+            documentKey?: string;
+            documentTitle?: string | null;
+            referenceKey?: string;
+            referenceLabel?: string | null;
+            submittedText?: string;
+            status?: 'pending' | 'approved' | 'rejected';
+            submitterIpHash?: string | null;
+            userId?: string | null;
+            /**
+             * SQLite timestamp, `YYYY-MM-DD HH:MM:SS` (UTC)
+             */
+            createdAt?: string;
+            reviewedAt?: string | null;
+            reviewedBy?: string | null;
+        }>;
+        page?: number;
+        limit?: number;
+        /**
+         * Submissions matching `status`
+         */
+        matched?: number;
+        pageCount?: number;
+        counts?: {
+            pending?: number;
+            approved?: number;
+            rejected?: number;
+        };
+    };
+};
+
+export type ListAdminCardTextSubmissionsResponse = ListAdminCardTextSubmissionsResponses[keyof ListAdminCardTextSubmissionsResponses];
+
+export type ReviewAdminCardTextSubmissionData = {
+    body: {
+        id: number;
+        status: 'pending' | 'approved' | 'rejected';
+    };
+    path?: never;
+    query?: never;
+    url: '/admin/card-text-submissions';
+};
+
+export type ReviewAdminCardTextSubmissionErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+};
+
+export type ReviewAdminCardTextSubmissionError = ReviewAdminCardTextSubmissionErrors[keyof ReviewAdminCardTextSubmissionErrors];
+
+export type ReviewAdminCardTextSubmissionResponses = {
+    /**
+     * The updated submission
+     */
+    200: {
+        submission?: {
+            id?: number;
+            documentKey?: string;
+            documentTitle?: string | null;
+            referenceKey?: string;
+            referenceLabel?: string | null;
+            submittedText?: string;
+            status?: 'pending' | 'approved' | 'rejected';
+            submitterIpHash?: string | null;
+            userId?: string | null;
+            /**
+             * SQLite timestamp, `YYYY-MM-DD HH:MM:SS` (UTC)
+             */
+            createdAt?: string;
+            reviewedAt?: string | null;
+            reviewedBy?: string | null;
+        };
+    };
+};
+
+export type ReviewAdminCardTextSubmissionResponse = ReviewAdminCardTextSubmissionResponses[keyof ReviewAdminCardTextSubmissionResponses];
