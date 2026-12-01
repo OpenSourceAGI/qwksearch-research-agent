@@ -25,7 +25,7 @@ describe('web_search tool registration', () => {
   it('declares query, category and page inputs', () => {
     const tool = register();
 
-    expect(Object.keys(tool.config.inputSchema).sort()).toEqual(['category', 'page', 'query']);
+    expect(Object.keys(tool.config.inputSchema.shape).sort()).toEqual(['category', 'page', 'query']);
   });
 });
 

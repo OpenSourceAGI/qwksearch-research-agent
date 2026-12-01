@@ -5,7 +5,7 @@ export function registerRenderPageTool(server: McpServer) {
   server.registerTool("render_page_with_javascript", {
     description:
       "Render a web page with full JavaScript execution using Cloudflare Browser Rendering. Use for JavaScript-heavy sites (SPAs, React apps) or pages behind bot protection. Slower but more complete than extract_page.",
-    inputSchema: {
+    inputSchema: z.object({
       url: z.string().describe("URL of the page to render"),
       wait: z.number().optional().default(0).describe("Additional wait time in ms after page load"),
       timeout: z.number().optional().default(30000).describe("Timeout in ms"),
@@ -14,7 +14,7 @@ export function registerRenderPageTool(server: McpServer) {
         .optional()
         .default("networkidle2")
         .describe("When to consider navigation complete"),
-    },
+    }),
   }, async ({ url, wait, timeout, waitUntil }) => {
     const scraperUrl = process.env.SCRAPER_URL || "https://scraper.qwksearch.workers.dev";
     const scraperApiKey = process.env.SCRAPER_API_KEY;

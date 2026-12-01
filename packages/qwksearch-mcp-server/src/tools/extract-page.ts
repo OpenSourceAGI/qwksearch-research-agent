@@ -6,13 +6,13 @@ export function registerExtractPageTool(server: McpServer) {
   server.registerTool("extract_page", {
     description:
       "Extract content from a web page, PDF, or YouTube video. Uses Mozilla Readability and Postlight Mercury algorithms with 100+ custom adapters. Returns structured content with title, author, date, and citation.",
-    inputSchema: {
+    inputSchema: z.object({
       url: z.string().describe("URL of the page to extract"),
       images: z.boolean().optional().default(true).describe("Include images in output"),
       links: z.boolean().optional().default(true).describe("Include links in output"),
       formatting: z.boolean().optional().default(true).describe("Preserve formatting"),
       timeout: z.number().optional().default(10).describe("HTTP request timeout in seconds"),
-    },
+    }),
   }, async ({ url, images, links, formatting, timeout }) => {
     try {
       const result = await extractContent(url, {
