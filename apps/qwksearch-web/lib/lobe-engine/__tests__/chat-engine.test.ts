@@ -224,4 +224,23 @@ describe('LobeChatEngine', () => {
     const events = await collect(makeEngine({ search: backend({}), callLlm }), 'q');
     expect(events.at(-1)).toMatchObject({ type: 'error', data: expect.stringContaining('Authentication failed') });
   });
+  it('emits metadata-only analytics events for token usage and tool calls', async () => {
+    const search = backend({ 'what is rust': [{ title: 'Rust', url: 'https://rust-lang.org', content: 'SECRET PAGE BODY' }] });
+    const { callLlm } = scripted([
+      [{ type: 'text', text: 'Rust[1].' }, { type: 'usage', usage: { inputTokens: 30, outputTokens: 4, totalTokens: 34 } }],
+    ]);
+    const emitter = await makeEngine({ search, callLlm }).searchAndAnswer('what is rust', [], llm, 'balanced', [], 'Be brief.', 'general', false);
+    const analytics: any[] = [];
+    emitter.on('analytics', (event) => analytics.push(event));
+    await new Promise<void>((resolve) => emitter.once('end', () => resolve()));
+
+    expect(analytics.map((e) => e.type)).toEqual(['tool', 'usage']);
+    expect(analytics[0]).toMatchObject({ type: 'tool', success: true });
+    expect(typeof analytics[0].toolName).toBe('string');
+    expect(typeof analytics[0].latencyMs).toBe('number');
+    expect(analytics[1]).toEqual({ type: 'usage', inputTokens: 30, outputTokens: 4, totalTokens: 34 });
+    const serialized = JSON.stringify(analytics);
+    expect(serialized).not.toContain('SECRET PAGE BODY');
+    expect(serialized).not.toContain('what is rust');
+  });
 });

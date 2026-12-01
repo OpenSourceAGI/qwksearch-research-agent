@@ -182,6 +182,7 @@ function describeEnv(env: Env): Record<string, unknown> {
     d1SessionMode: env.D1_SESSION_MODE ?? "(unset)",
     d1SessionDebug: Boolean(env.D1_SESSION_DEBUG),
     turnstileConfigured: Boolean(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY),
+    agentAnalyticsConfigured: Boolean((env as unknown as Record<string, unknown>).AMPLITUDE_AI_API_KEY),
   };
 }
 

@@ -22,8 +22,16 @@ export interface AgentToolCall {
   input: unknown;
 }
 
+/** Token counts for one model call, when the provider reports them. */
+export interface LlmUsage {
+  inputTokens?: number;
+  outputTokens?: number;
+  totalTokens?: number;
+}
+
 export type LlmStreamEvent =
   | { type: "text"; text: string }
+  | { type: "usage"; usage: LlmUsage }
   | ({ type: "tool-call" } & AgentToolCall);
 
 export interface CallLlmParams {
@@ -35,7 +43,7 @@ export interface CallLlmParams {
   temperature?: number;
 }
 
-/** One model call, as a stream of text deltas and finished tool calls. */
+/** One model call, as a stream of text deltas, finished tool calls and a usage report. */
 export type CallLlm = (params: CallLlmParams) => AsyncIterable<LlmStreamEvent>;
 
 /**
@@ -71,6 +79,15 @@ export const streamTextCallLlm: CallLlm = async function* (params) {
         toolName: part.toolName,
         input: part.input,
       };
+    } else if (part.type === "finish") {
+      yield {
+        type: "usage",
+        usage: {
+          inputTokens: part.totalUsage.inputTokens,
+          outputTokens: part.totalUsage.outputTokens,
+          totalTokens: part.totalUsage.totalTokens,
+        },
+      };
     } else if (part.type === "error") {
       throw part.error instanceof Error ? part.error : new Error(String(part.error));
     }
@@ -102,6 +119,8 @@ export interface AgentRunOptions {
   executeTool: (call: AgentToolCall) => Promise<string>;
   /** Receives answer text as it streams. */
   onText: (text: string) => Promise<void> | void;
+  /** Receives each model call's token usage (metadata only). Errors are ignored. */
+  onUsage?: (usage: LlmUsage) => void;
   callLlm?: CallLlm;
   /**
    * Text a tool-calling step writes before its tool calls is a preamble, not
@@ -165,6 +184,12 @@ export async function runAgent(options: AgentRunOptions): Promise<AgentRunResult
             streaming = true;
           }
           if (streaming && calls.length === 0) await flush();
+        } else if (event.type === "usage") {
+          try {
+            options.onUsage?.(event.usage);
+          } catch {
+            // Telemetry must not interrupt the run.
+          }
         } else {
           calls.push({ toolCallId: event.toolCallId, toolName: event.toolName, input: event.input });
         }

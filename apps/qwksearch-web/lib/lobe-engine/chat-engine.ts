@@ -37,6 +37,7 @@ import {
   type MetaSearchAgentType,
   type SearchingEvent,
 } from "chat-agent-toolkit";
+import { emitAgentAnalytics } from "../analytics/agent-events";
 import { runAgent, type AgentToolCall, type CallLlm } from "./agent-runtime";
 import {
   ContextEngine,
@@ -269,11 +270,20 @@ export class LobeChatEngine implements MetaSearchAgentType {
         const { provider, apiName } = route;
         const label = provider.describe?.(apiName, call.input) ?? { query: `${provider.name} · ${apiName}`, category: "tool" };
         emitSearching("running", label.query, label.category);
+        const toolStartedAt = Date.now();
+        let toolSucceeded = false;
         try {
           const output = await provider.invoke(apiName, call.input ?? {});
+          toolSucceeded = output.success;
           return output.success ? output.content : `<error>${escapeXml(output.content || "Tool failed")}</error>`;
         } finally {
           emitSearching("done", label.query, label.category);
+          emitAgentAnalytics(emitter, {
+            type: "tool",
+            toolName: `${provider.name}.${apiName}`,
+            success: toolSucceeded,
+            latencyMs: Date.now() - toolStartedAt,
+          });
         }
       };
 
@@ -355,6 +365,7 @@ export class LobeChatEngine implements MetaSearchAgentType {
           });
           return (await engine.process({ messages: current })).messages;
         },
+        onUsage: (usage) => emitAgentAnalytics(emitter, { type: "usage", ...usage }),
         onText: async (text) => {
           sendSources();
           emitter.emit("data", JSON.stringify({ type: "response", data: text }));
