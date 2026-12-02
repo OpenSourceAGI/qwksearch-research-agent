@@ -1,6 +1,6 @@
 {
   "name": "paper-metrics",
-  "version": "0.1.4",
+  "version": "0.1.6",
   "description": "paper-metrics: text statistics and readability for any text, a dependency-free TypeScript rewrite of textstat — syllables, words, sentences, Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, ARI, Coleman-Liau, Linsear Write, Dale-Chall, text standard, reading time and page stats",
   "type": "module",
   "author": "vtempest",
