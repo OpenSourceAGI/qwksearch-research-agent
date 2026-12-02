@@ -168,7 +168,16 @@ jobs:
       # `--if-present` has to precede the script name: after it, bun stops
       # parsing flags and forwards the rest to the script, so the app's build
       # chain ended up running `cp ... --if-present` and failing.
+      #
+      # `NEXT_PUBLIC_*` values are inlined into the client bundle here, at
+      # build time, so the Amplitude browser key has to be in this step's
+      # environment — setting it only on the Worker is too late. It is a public,
+      # ingestion-scoped key: a repository *variable* is enough, and a secret of
+      # the same name is accepted as a fallback. Unset, the build still passes
+      # and the app logs that analytics is disabled.
       - name: Build app
+        env:
+          NEXT_PUBLIC_AMPLITUDE_API_KEY: ${{ vars.NEXT_PUBLIC_AMPLITUDE_API_KEY || secrets.NEXT_PUBLIC_AMPLITUDE_API_KEY }}
         run: bun run --if-present build
 
       # Migrations run first, and on their own step, so a schema change that

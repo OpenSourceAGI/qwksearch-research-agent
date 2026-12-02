@@ -12,6 +12,7 @@ import { searchSearxng } from "search-web-api/search/public-searxng";
 import { searchTavily, isTavilyConfigured } from "search-web-api/search/tavily";
 
 import { createLobeSearchHandlers } from "@/lib/lobe-engine/handlers";
+import { createChatAnalytics, type ChatAnalytics } from "@/lib/analytics/chat-analytics";
 
 /**
  * The LobeChat chat engine (agent loop + web-browsing tools over the
@@ -141,6 +142,8 @@ const getClientIP = (req: Request): string => {
 export const handleChatRequest = async (req: Request): Promise<Response> => {
   const t0 = Date.now();
   console.log("[POST /api/agent/chat] request received");
+  // Set once the request is accepted; read by the outer catch.
+  let analytics: ChatAnalytics | undefined;
   try {
     // Let the search pipeline resolve uploaded fileIds to extracted content
     // stored in R2 (instead of the local filesystem).
@@ -286,6 +289,18 @@ export const handleChatRequest = async (req: Request): Promise<Response> => {
     console.log(
       `[POST /api/agent/chat] starting searchAndAnswer focusMode=${body.focusMode} optimizationMode=${body.optimizationMode}`,
     );
+    analytics = createChatAnalytics({
+      apiKey: process.env.AMPLITUDE_AI_API_KEY,
+      userId,
+      chatId: effectiveMessage.chatId,
+      messageId: humanMessageId,
+      history: body.history,
+      providerId: body.chatModel.providerId,
+      modelKey: body.chatModel.key,
+      focusMode: body.focusMode,
+      engine: useLegacyEngine() ? "meta-search" : "lobe",
+    });
+    analytics.begin();
     const stream = await handler.searchAndAnswer(
       effectiveMessage.content,
       history,
@@ -311,6 +326,7 @@ export const handleChatRequest = async (req: Request): Promise<Response> => {
     // an unhandled EventEmitter "error") and its listeners detach on the first
     // terminal event to avoid accumulating on the emitter.
     handleEmitterEvents(stream, writer, encoder, effectiveMessage.chatId, userId, db);
+    analytics.observe(stream);
 
     // --- Persist chat session and human message (authenticated users only) ---
     console.log(
@@ -356,6 +372,7 @@ export const handleChatRequest = async (req: Request): Promise<Response> => {
       );
     }
 
+    analytics?.fail(err);
     console.error("[POST /api/agent/chat] unhandled error:", err);
     const detail = err instanceof Error ? err.message : String(err);
     return Response.json(

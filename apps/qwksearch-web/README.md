@@ -98,6 +98,14 @@ Upgrades go through the Stripe Payment Links in `SubscriptionPlans` (`lib/config
 | `STRIPE_WEBHOOK_SECRET` | Verifying Stripe webhooks. Point the endpoint at `https://<your host>/api/auth/stripe/webhook` with `checkout.session.completed` and `customer.subscription.created`/`updated`/`deleted`. | [dashboard.stripe.com/webhooks](https://dashboard.stripe.com/webhooks) → the endpoint's signing secret. |
 | `STRIPE_PRICE_ID_PRO` / `STRIPE_PRICE_ID_TEAM` | Optional. Matches subscriptions to plans by price ID. Unset, they are matched by monthly amount. | The price on each product in the Stripe dashboard. |
 
+### Analytics (Amplitude)
+
+| Variable | Enables | Where to get it |
+| --- | --- | --- |
+| `NEXT_PUBLIC_AMPLITUDE_API_KEY` | Browser analytics: autocapture, Session Replay and the `Viewed Home Page` / `User Identified` events. **Build-time:** it is inlined into the client bundle, so set it where `bun run build` runs (CI: a repository variable of the same name — see `.github/workflows/cloudflare-workers-deploy.yml`). Unset, analytics stays off and the console says so. | Amplitude → Settings → Projects → your project → API Key. The key is public and ingestion-scoped. |
+| `NEXT_PUBLIC_AMPLITUDE_REPLAY_SAMPLE_RATE` | Optional. Share of sessions Session Replay records, 0–1; defaults to `0.1`. | Your own choice. |
+| `AMPLITUDE_AI_API_KEY` | Server-side Agent Analytics for `POST /api/agent/chat`: session, user message, AI response (model, latency, tokens), tool calls and errors, sent over `fetch` from the Worker. Metadata only — message text is never sent. Unset, it is off and chat is unaffected. Set it as a Worker secret. | The same Amplitude project API key. |
+
 ### Model and search providers
 
 At least one model provider is needed for the agent to answer.

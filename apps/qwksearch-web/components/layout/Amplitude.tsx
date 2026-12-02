@@ -4,7 +4,7 @@
 // interacts — the Analytics project API key is public and ingestion-scoped, so
 // it ships in the client bundle by design (see the `NEXT_PUBLIC_` note below).
 import { useEffect, useRef } from 'react';
-import { initAll, reset, setUserId, track } from '@amplitude/unified';
+import * as amplitude from '@amplitude/unified';
 import { authClient } from '@/lib/auth/client';
 import { traceSsr } from '@/lib/debug/ssr-trace';
 
@@ -28,18 +28,16 @@ function initAmplitude(): Promise<boolean> {
   // instrumented while sending nothing.
   const key = process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY;
   if (!key) {
-    console.error(
-      '[amplitude] NEXT_PUBLIC_AMPLITUDE_API_KEY is not set — no events will be sent',
-    );
+    console.warn('Amplitude API key missing — analytics disabled');
     initPromise = Promise.resolve(false);
     return initPromise;
   }
   traceSsr('amplitude:init');
   // The key is the positional first argument: `initAll({ apiKey, ... })`
   // compiles, runs, and initializes nothing.
-  initPromise = initAll(key, {
-    serverZone: 'US',
+  initPromise = amplitude.initAll(key, {
     analytics: { autocapture: true },
+    serverZone: 'US',
     sessionReplay: {
       sampleRate: replaySampleRate(),
       // `medium` masks every input field (search queries, emails, API keys
@@ -97,12 +95,12 @@ export function Amplitude() {
       if (userId) {
         // Switching straight from one account to another starts a fresh
         // device ID so the two accounts' events don't share one.
-        if (previous) reset();
-        setUserId(userId);
-        track('User Identified');
+        if (previous) amplitude.reset();
+        amplitude.setUserId(userId);
+        amplitude.track('User Identified');
       } else if (previous) {
         // Logout: clears the User ID and rotates the device ID.
-        reset();
+        amplitude.reset();
       }
       identifiedRef.current = userId;
     });

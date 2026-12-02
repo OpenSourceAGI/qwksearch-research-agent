@@ -191,6 +191,52 @@ describe('isToolsUnsupportedError', () => {
   });
 });
 
+describe('runAgent usage reporting', () => {
+  it('hands each call\'s token usage to onUsage and keeps it out of the answer', async () => {
+    const { callLlm } = scripted([
+      [{ type: 'tool-call', toolCallId: 't1', toolName: 'search', input: {} }, { type: 'usage', usage: { inputTokens: 10, outputTokens: 2, totalTokens: 12 } }],
+      [{ type: 'text', text: 'Done' }, { type: 'usage', usage: { inputTokens: 20, outputTokens: 5, totalTokens: 25 } }],
+    ]);
+    const onUsage = vi.fn();
+
+    const result = await runAgent({
+      llm,
+      messages: [{ role: 'user', content: 'q' }],
+      tools,
+      maxSteps: 4,
+      buildContext: passthrough,
+      executeTool: vi.fn().mockResolvedValue('ok'),
+      onText: vi.fn(),
+      onUsage,
+      callLlm,
+    });
+
+    expect(result.text).toBe('Done');
+    expect(result.toolCalls).toBe(1);
+    expect(onUsage.mock.calls.map((c) => c[0])).toEqual([
+      { inputTokens: 10, outputTokens: 2, totalTokens: 12 },
+      { inputTokens: 20, outputTokens: 5, totalTokens: 25 },
+    ]);
+  });
+
+  it('does not let a throwing onUsage stop the run', async () => {
+    const { callLlm } = scripted([[{ type: 'text', text: 'Hi' }, { type: 'usage', usage: { totalTokens: 1 } }]]);
+    const result = await runAgent({
+      llm,
+      messages: [{ role: 'user', content: 'q' }],
+      maxSteps: 2,
+      buildContext: passthrough,
+      executeTool: vi.fn(),
+      onText: vi.fn(),
+      onUsage: () => {
+        throw new Error('telemetry down');
+      },
+      callLlm,
+    });
+    expect(result.text).toBe('Hi');
+  });
+});
+
 describe('splitInstructions', () => {
   it('moves system messages to instructions, since AI SDK 7 rejects them in messages', () => {
     const { instructions, messages } = splitInstructions([
