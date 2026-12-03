@@ -30,7 +30,7 @@ a DOM `Document`, an HTML or Markdown **string**, or an `ArrayBuffer`/`Buffer`/
 | You want | Call |
 | --- | --- |
 | URL/DOM/buffer → cited article | `extractContent(urlOrDoc, options)` |
-| Just the raw HTML of a page | `scrapeURL(url, { timeout, maxRedirects, checkBotDetection, changeReferer, userAgentIndex, proxy, checkRobotsAllowed })` |
+| Just the raw HTML of a page | `scrapeURL(url, { timeout, maxRedirects, checkBotDetection, changeReferer, userAgentIndex, proxy, checkRobotsAllowed, blockPrivateAddresses })` |
 | A JS-heavy page via a third party | `scrapeJINA(url)` |
 | Site-specific extraction rules | `fetchScrapingRules(url)` |
 | Content + citation from HTML you already have | `extractContentAndCite(documentOrHTML, options)` |

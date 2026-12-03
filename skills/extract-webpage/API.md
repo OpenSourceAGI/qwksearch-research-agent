@@ -37,11 +37,14 @@ Gunning Fog, SMOG, ARI, Coleman-Liau, Linsear Write, Dale-Chall, text standard).
 
 | Export | Signature |
 | --- | --- |
-| `scrapeURL` | `(url, { timeout = 5, maxRedirects = 3, checkBotDetection = true, changeReferer = true, userAgentIndex = 0, proxy, checkRobotsAllowed = false }) => Promise<string \| object>` |
+| `scrapeURL` | `(url, { timeout = 5, maxRedirects = 3, checkBotDetection = true, changeReferer = true, userAgentIndex = 0, proxy, checkRobotsAllowed = false, blockPrivateAddresses = false }) => Promise<string \| object>` |
 | `scrapeJINA` | `(url) => Promise<string>` — r.jina.ai fallback |
 | `fetchScrapingRules` | `(url) => Promise<rules>` — per-site extraction rules |
+| `assertPublicHttpUrl` / `SsrfBlockedError` | SSRF helpers used when `blockPrivateAddresses: true` |
 
 `userAgentIndex`: `0` = Googlebot, `1` = default Chrome.
+
+`blockPrivateAddresses`: opt-in SSRF guard for user-submitted URLs (http/https only; reject private/reserved addresses; re-check redirects). Off by default so localhost Docker proxies keep working.
 
 ## Content extraction
 
