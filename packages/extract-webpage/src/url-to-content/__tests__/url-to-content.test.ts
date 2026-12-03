@@ -66,6 +66,8 @@ describe("extractContent", () => {
 
       expect(mockScrapeURL).toHaveBeenCalledWith("https://example.com/article", {
         proxy: null,
+        blockPrivateAddresses: false,
+        timeout: 5,
       });
       expect(mockExtractContentAndCite).toHaveBeenCalledWith(
         mockHtml,
@@ -176,6 +178,8 @@ describe("extractContent", () => {
 
       expect(mockScrapeURL).toHaveBeenCalledWith("https://example.com/article", {
         proxy: "https://proxy.example.com",
+        blockPrivateAddresses: false,
+        timeout: 15,
       });
       expect(mockExtractContentAndCite).toHaveBeenCalledWith(
         mockHtml,
