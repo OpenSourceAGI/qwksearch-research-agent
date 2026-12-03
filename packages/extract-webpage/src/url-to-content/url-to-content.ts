@@ -18,9 +18,16 @@ async function convertPDFToHTML(url: string, options: any) {
   return await pdfConverter(url, options);
 }
 
-async function isUrlPDF(url: string) {
+async function isUrlPDF(
+  url: string,
+  options: { blockPrivateAddresses?: boolean } = {},
+) {
   try {
-    const buffer = await grab(url, { responseType: "arraybuffer", timeout: 5 });
+    const buffer = await grab(url, {
+      responseType: "arraybuffer",
+      timeout: 5,
+      blockPrivateAddresses: options.blockPrivateAddresses,
+    });
     if (!buffer || buffer.byteLength < 5) return false;
     const chunk = new Uint8Array(buffer);
     return chunk[0] === 0x25 && chunk[1] === 0x50 && chunk[2] === 0x44 && chunk[3] === 0x46 && chunk[4] === 0x2d;
@@ -42,6 +49,11 @@ export interface ExtractContentOptions {
   useThirdPartyBackup?: boolean;
   /** Preferred transcript languages when extracting YouTube videos. */
   languages?: string[];
+  /**
+   * When true, reject non-http(s) and private/reserved addresses (SSRF guard).
+   * Enable for user-submitted URLs. Default false preserves localhost proxies.
+   */
+  blockPrivateAddresses?: boolean;
 }
 
 export interface ExtractedArticle {
@@ -180,6 +192,7 @@ export async function extractContent(
     proxy = null,
     citeFormatMonthFull = false,
     citeFormatAuthorFull = true,
+    blockPrivateAddresses = false,
   } = options;
   let response: ExtractedArticle = {};
 
@@ -235,7 +248,9 @@ export async function extractContent(
       console.log("[extractContent] rewrote google doc url", { url });
     }
 
-    isPdf = url.endsWith(".pdf") || (await isUrlPDF(url));
+    isPdf =
+      url.endsWith(".pdf") ||
+      (await isUrlPDF(url, { blockPrivateAddresses }));
     let youtubeID = getURLYoutubeVideo(url);
     console.log("[extractContent] branch detection", {
       isPdf,
@@ -269,6 +284,8 @@ export async function extractContent(
       try {
         const html = await scrapeURL(url, {
           proxy,
+          blockPrivateAddresses,
+          timeout,
         });
         console.log("[extractContent] scrapeURL returned", {
           url,
