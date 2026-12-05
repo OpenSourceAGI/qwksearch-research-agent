@@ -29,7 +29,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   AnchorLink,
   AuroraBackdrop,
-  CountUp,
   Marquee,
   Pill,
   Reveal,
@@ -45,7 +44,6 @@ import {
   FEATURE_TABS,
   PIPELINE,
   PROJECT_BADGES,
-  STATS,
   faviconUrl,
   type ComparisonStatus,
 } from "@/components/features/data";
@@ -177,25 +175,6 @@ function Hero() {
             stays clickable. */}
         <Reveal delay={380} className="relative z-20 mx-auto mt-8 max-w-3xl">
           <BadgeWall />
-        </Reveal>
-
-        <Reveal delay={400}>
-          <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border sm:grid-cols-3 lg:grid-cols-5">
-            {STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="bg-card/60 px-4 py-6 backdrop-blur-sm transition-colors hover:bg-card"
-              >
-                <dt className="text-3xl font-bold tracking-tight tabular-nums">
-                  <CountUp value={stat.value} />
-                  {stat.suffix}
-                </dt>
-                <dd className="text-muted-foreground mt-1 text-xs tracking-wide uppercase">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </Reveal>
       </div>
     </section>
