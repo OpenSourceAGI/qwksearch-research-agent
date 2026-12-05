@@ -48,15 +48,6 @@ export type FeatureTab = {
   features: Feature[];
 };
 
-/** Headline numbers, all drawn from what the monorepo actually ships. */
-export const STATS: { value: number; suffix?: string; label: string }[] = [
-  { value: 100, suffix: "+", label: "Sites searched" },
-  { value: 13, label: "Search categories" },
-  { value: 10, suffix: "+", label: "LLM providers" },
-  { value: 4, label: "Ways to run it" },
-  { value: 20, suffix: "+", label: "Open packages" },
-];
-
 /** Real engine names from `packages/search-web-api/src/sources`. */
 export const ENGINE_NAMES = [
   "Google",
