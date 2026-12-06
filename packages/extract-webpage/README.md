@@ -66,6 +66,7 @@ Try it in the browser: the live demo for this package and [extract-pdf](../extra
 3. **Puppeteer rendering**: NodeJS server renders with Puppeteer DOM to get all HTML loaded by secondary in-page API requests after the initial page load, including user login and cookie storage.
 4. **Cloudflare bypass**: A webpage proxy that requests through Chromium (Puppeteer) to bypass Cloudflare anti-bot using cookie id JavaScript method.
 5. **Usage**: `http://localhost:3000/?url=https://example.org`
+6. **SSRF guard (opt-in)**: Pass `blockPrivateAddresses: true` to `scrapeURL`, `grab`, or `extractContent` when scraping **user-submitted** links. This allows only `http`/`https`, resolves the host, rejects loopback / link-local / RFC1918 / ULA / other reserved ranges (including IPv4-mapped IPv6), and re-checks each redirect hop (`redirect: "manual"`). **Off by default** so intentional internal scraping (localhost Docker proxies) keeps working. Treat URLs as trusted unless you enable this option.
 
 ---
 
@@ -125,23 +126,27 @@ Additional tokenization utilities:
 
 ```ts
 import {
-  urlToContent,
-  urlToHtml,
+  extractContent,
+  scrapeURL,
   htmlToContent,
-  htmlToCite,
+  extractCite,
   seektopicKeyphrases,
-  searchWeb,
   suggestCompleteWord,
 } from "extract-webpage";
 
 // Fetch and extract content from a URL
-const content = await urlToContent("https://example.com/article");
+const content = await extractContent("https://example.com/article");
+
+// User-submitted URLs: enable the SSRF guard
+await scrapeURL(userUrl, { blockPrivateAddresses: true });
+// or: await extractContent(userUrl, { blockPrivateAddresses: true });
 
 // Extract keyphrases and top sentences
-const { keyphrases, sentences } = seektopicKeyphrases(content.text);
-
-// Search the web
-const results = await searchWeb("AI research agents");
+const { keyphrases, sentences } = seektopicKeyphrases(content.html || "");
 ```
+
+### Security note (SSRF)
+
+`scrapeURL` / `grab` fetch the URL you pass. If that URL comes from an end user, enable `blockPrivateAddresses: true` so private and reserved destinations cannot be reached (including via redirects). Without the option, the package assumes the caller trusts the URL — for example a local crawler proxy at `http://localhost:3000`. See the root [SECURITY.md](../../SECURITY.md).
 
 <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" /> Please star this repo for updates! 🌟

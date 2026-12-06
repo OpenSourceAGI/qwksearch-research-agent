@@ -48,6 +48,26 @@ After receiving a report, maintainers will aim to:
 Response timelines are targets, not guarantees. Complexity, maintainer
 availability, and downstream dependency coordination can affect resolution time.
 
+## Trusted URL assumption (`extract-webpage`)
+
+`extract-webpage`'s `scrapeURL` / `grab` helpers fetch caller-supplied URLs.
+By default they do **not** block private or reserved destinations, because some
+deployments intentionally scrape through localhost Docker / Puppeteer proxies.
+
+Applications that pass **user-submitted** links MUST opt in to the SSRF guard:
+
+```ts
+await scrapeURL(userUrl, { blockPrivateAddresses: true });
+// or
+await extractContent(userUrl, { blockPrivateAddresses: true });
+```
+
+When enabled, only `http`/`https` are allowed; the host is DNS-resolved; loopback,
+link-local (`169.254.0.0/16`), RFC1918, IPv6 ULA/link-local/loopback, and
+IPv4-mapped private addresses are rejected; and each redirect target is
+re-validated. Credit: Zachariah Mithani (AploSec) reported the missing guard;
+a CVE was requested by the reporter (no CVE assigned in-tree).
+
 ## Scope
 
 Examples of in-scope reports include:
