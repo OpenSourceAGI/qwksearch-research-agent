@@ -57,10 +57,25 @@ export function extractApiKey(request: Request): string | null {
   return null;
 }
 
+export interface ApiKeyValidation {
+  valid: boolean;
+  user?: any;
+  reason?: string;
+  /**
+   * Scopes attached to a connect grant key. A personal `user.api_key` or the
+   * master key has full access (`undefined` scopes = unrestricted).
+   */
+  scopes?: string[];
+  /** Partner origin the grant was issued for, when applicable. */
+  grantClientOrigin?: string;
+  grantId?: string;
+}
+
 /**
- * Validates an API key against database users and environment master key.
+ * Validates an API key against connect grants, database users, and the
+ * environment master key.
  */
-export async function validateApiKey(apiKey: string): Promise<{ valid: boolean; user?: any; reason?: string }> {
+export async function validateApiKey(apiKey: string): Promise<ApiKeyValidation> {
   if (!apiKey || typeof apiKey !== "string") {
     return { valid: false, reason: "missing_key" };
   }
@@ -84,6 +99,32 @@ export async function validateApiKey(apiKey: string): Promise<{ valid: boolean; 
   }
 
   try {
+    // Partner-scoped connect grants (`qwk_c_…`) before the personal key table.
+    const { findConnectGrantByKey, isConnectGrantKey } = await import("./connect-grants");
+    if (isConnectGrantKey(trimmed)) {
+      const grant = await findConnectGrantByKey(trimmed);
+      if (!grant) return { valid: false, reason: "invalid_key" };
+      const db = getDB();
+      const [u] = await db
+        .select({
+          id: userTable.id,
+          name: userTable.name,
+          email: userTable.email,
+          apiKey: userTable.apiKey,
+        })
+        .from(userTable)
+        .where(eq(userTable.id, grant.userId))
+        .limit(1);
+      if (!u) return { valid: false, reason: "invalid_key" };
+      return {
+        valid: true,
+        user: u,
+        scopes: grant.scopes,
+        grantClientOrigin: grant.clientOrigin,
+        grantId: grant.id,
+      };
+    }
+
     const db = getDB();
     const [u] = await db
       .select({

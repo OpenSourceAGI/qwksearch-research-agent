@@ -53,6 +53,10 @@ export const listFooterLinks: FooterLink[] = [
     icon: "MessageCircle",
   },
   { url: "/#downloads", text: "Downloads", icon: "Download" },
+  // Opens the collapsed enterprise conversion box on the homepage /features
+  // stack (see `lib/enterprise-signup-section.ts`); ChatHomepage intercepts
+  // the click the same way it does for Downloads.
+  { url: "/#enterprise", text: "Enterprise", icon: "Building2" },
   { url: "/terms", text: "Terms", icon: "FileText" },
   { url: "/privacy", text: "Privacy", icon: "Lock" },
   { url: "https://rights.institute/ethics", text: "Ethics", icon: "Bot" },

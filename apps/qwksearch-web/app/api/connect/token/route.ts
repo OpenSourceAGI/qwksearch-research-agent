@@ -3,12 +3,13 @@
  *
  * Called server-to-server by the partner site with the code it was redirected
  * with, the same `redirect_uri`, and its PKCE `code_verifier`. Answers with
- * the user's API key, profile, plan and upgrade link. Accepts JSON or a form
- * body, with OAuth's snake_case field names.
+ * a scoped API key (when granted), profile, plan, upgrade link and `scope`.
+ * Accepts JSON or a form body, with OAuth's snake_case field names.
  */
 import { NextResponse } from "next/server";
-import { connectSecret, redeemConnectCode } from "@/lib/auth/connect";
+import { connectSecret, redeemConnectCode, resolveConnectClient } from "@/lib/auth/connect";
 import { loadConnectAccount } from "@/lib/auth/connect-account";
+import { formatConnectScopes, parseConnectScopes } from "@/lib/auth/connect-scopes";
 
 const noStore = { "Cache-Control": "no-store" };
 
@@ -39,18 +40,32 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: result.error }, { status: 400, headers: noStore });
   }
 
-  const account = await loadConnectAccount(result.uid);
+  const client = resolveConnectClient(
+    typeof body.redirect_uri === "string" ? body.redirect_uri : null,
+  );
+  if (!client) {
+    return NextResponse.json({ error: "invalid_grant" }, { status: 400, headers: noStore });
+  }
+
+  const scopes = parseConnectScopes(result.scope);
+  const account = await loadConnectAccount(result.uid, {
+    scopes,
+    clientOrigin: client.origin,
+    mintGrant: true,
+  });
   if (!account) {
     return NextResponse.json({ error: "invalid_grant" }, { status: 400, headers: noStore });
   }
 
   return NextResponse.json(
     {
-      token_type: "api_key",
+      token_type: account.apiKey ? "api_key" : "none",
       api_key: account.apiKey,
+      scope: formatConnectScopes(account.scopes),
       user: account.user,
       plan: account.plan,
       upgrade_url: account.upgradeUrl,
+      credentials: account.credentials,
     },
     { headers: noStore },
   );

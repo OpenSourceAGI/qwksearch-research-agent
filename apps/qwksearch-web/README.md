@@ -80,12 +80,14 @@ Cloudflare dashboard survive each deploy.
 
 | Variable | Enables | Where to get it |
 | --- | --- | --- |
-| `BETTER_AUTH_SECRET` | Session signing. Without it nobody stays signed in. | Generate one: `openssl rand -base64 32`. See [better-auth installation](https://www.better-auth.com/docs/installation). |
-| `BETTER_AUTH_TRUSTED_ORIGINS` | Extra comma-separated origins allowed to make authenticated requests. The apex domain, its subdomains and `http://localhost:3000` are trusted already. | Your own preview or custom-domain hosts. |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | "Sign in with Google". | [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → APIs & Services → Credentials → Create Credentials → OAuth client ID. |
-| `AUTH_DISCORD_ID` / `AUTH_DISCORD_SECRET` | "Sign in with Discord". | [discord.com/developers/applications](https://discord.com/developers/applications) → your app → OAuth2 → General Information. |
-| `AUTH_LINKEDIN_ID` / `AUTH_LINKEDIN_SECRET` | "Sign in with LinkedIn". | [linkedin.com/developers](https://www.linkedin.com/developers/) → your app → Auth. |
-| `AUTH_RESEND_KEY` | Verification and magic-link email. | [resend.com/api-keys](https://resend.com/api-keys) |
+| `BETTER_AUTH_SECRET` | Session signing **and** "Sign in with QwkSearch" code HMAC. Without it nobody stays signed in and `/connect` cannot issue codes. | Generate one: `openssl rand -base64 32`. See [better-auth installation](https://www.better-auth.com/docs/installation). |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | Extra comma-separated origins allowed to make authenticated requests. Also added to the dynamic OAuth `baseURL` host allowlist. The apex domain, its subdomains and `localhost` are trusted already. | Your own preview or custom-domain hosts. |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | "Sign in with Google". Authorize redirect URI `{origin}/api/auth/callback/google` for every host you serve (apex, `beta.`, localhost). | [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → APIs & Services → Credentials → Create Credentials → OAuth client ID. |
+| `AUTH_DISCORD_ID` / `AUTH_DISCORD_SECRET` | "Sign in with Discord". Redirect: `{origin}/api/auth/callback/discord`. | [discord.com/developers/applications](https://discord.com/developers/applications) → your app → OAuth2 → General Information. |
+| `AUTH_LINKEDIN_ID` / `AUTH_LINKEDIN_SECRET` | "Sign in with LinkedIn". Redirect: `{origin}/api/auth/callback/linkedin`. | [linkedin.com/developers](https://www.linkedin.com/developers/) → your app → Auth. |
+| `AUTH_RESEND_KEY` | Magic-link email via [Resend](https://resend.com/api-keys) when the Cloudflare `EMAIL` binding is unavailable (local Node, or binding misconfigured). Production prefers the `EMAIL` binding in `wrangler.jsonc`. | [resend.com/api-keys](https://resend.com/api-keys) |
+| `QWKSEARCH_CONNECT_ORIGINS` | Extra partner origins allowed as `redirect_uri` for "Sign in with QwkSearch" (`/connect`). Defaults already include debate-ai.com, ebate.app, autoinvestment.broker, and localhost. | Comma-separated origins, e.g. `https://partner.example`. |
+| `QWKSEARCH_CONNECT_SECRET` | Optional HMAC secret for connect authorization codes. Falls back to `BETTER_AUTH_SECRET`. | Same as `BETTER_AUTH_SECRET` unless you want them separated. |
 | `ADMIN_EMAILS` (legacy `ADMIN_EMAIL` is merged in) | `/admin` and the admin API routes, for the comma-separated addresses listed. Unset, nobody has admin access. | Your own addresses. |
 
 ### Billing
@@ -198,18 +200,26 @@ bunx wrangler kv namespace create KV          # paste the id into wrangler.jsonc
 bun run db:migrate                            # apply drizzle/ to the remote D1
 ```
 
-Then the secrets — only `BETTER_AUTH_SECRET` is needed for a usable deploy:
+Then the secrets — only `BETTER_AUTH_SECRET` is needed for a usable deploy
+(sessions + "Sign in with QwkSearch" codes). Add Google (and friends) for
+social login:
 
 ```bash
 for NAME in BETTER_AUTH_SECRET GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET \
-            AUTH_RESEND_KEY OPENROUTER_API_KEY TAVILY_API_KEY; do
+            AUTH_RESEND_KEY OPENROUTER_API_KEY TAVILY_API_KEY \
+            QWKSEARCH_CONNECT_ORIGINS; do
   bunx wrangler secret put "$NAME"
 done
 ```
 
+In Google Cloud Console, authorize `{origin}/api/auth/callback/google` for
+every host you serve. Partner embeds: see
+[`docs/auth/login-with-qwksearch.md`](./docs/auth/login-with-qwksearch.md).
+
 Also enable [Email Routing](https://developers.cloudflare.com/email-routing/)
 on the zone and verify the `send_email` destination in
-[`wrangler.jsonc`](./wrangler.jsonc), or outbound mail fails.
+[`wrangler.jsonc`](./wrangler.jsonc), or set `AUTH_RESEND_KEY` — otherwise
+outbound magic-link mail fails.
 
 Ship it:
 
