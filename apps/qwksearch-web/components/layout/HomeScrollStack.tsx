@@ -7,6 +7,10 @@ import { ChevronDown } from 'lucide-react';
 import { useChat, useMainView } from 'research-agent-ui';
 
 import { isHomeLandingState } from '@/lib/home-landing';
+import {
+  OPEN_ENTERPRISE_EVENT,
+  isEnterpriseSignupHash,
+} from '@/lib/enterprise-signup-section';
 import { cn } from '@/lib/utils';
 import { traceSsr } from '@/lib/debug/ssr-trace';
 import '@/lib/debug/marks/home-workspace-mount-begin';
@@ -229,6 +233,28 @@ export function HomeScrollStack() {
 
   // The cue only ever points at the slab, so it lives and dies with it.
   const showCue = showFeatures;
+
+  // Footer "Enterprise" (and a direct `#enterprise` visit) need the features
+  // slab mounted before ClosingCta can expand and scroll into view.
+  React.useEffect(() => {
+    if (!showFeatures) return;
+
+    const ensureFeatures = () => {
+      loadFeatures();
+    };
+    const onHashChange = () => {
+      if (isEnterpriseSignupHash()) ensureFeatures();
+    };
+
+    if (isEnterpriseSignupHash()) ensureFeatures();
+
+    window.addEventListener(OPEN_ENTERPRISE_EVENT, ensureFeatures);
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener(OPEN_ENTERPRISE_EVENT, ensureFeatures);
+      window.removeEventListener('hashchange', onHashChange);
+    };
+  }, [showFeatures, loadFeatures]);
 
   traceSsr('home:stack:render:resolved', { showFeatures, showingFeatures });
 

@@ -41,6 +41,12 @@ describe('listFooterLinks', () => {
       expect(link.text.length).toBeGreaterThan(0)
     }
   })
+
+  it('includes an Enterprise link that targets the homepage conversion box', () => {
+    const enterprise = listFooterLinks.find((link) => link.text === 'Enterprise')
+    expect(enterprise?.url).toBe('/#enterprise')
+    expect(enterprise?.icon).toBe('Building2')
+  })
 })
 
 describe('SubscriptionPlans', () => {

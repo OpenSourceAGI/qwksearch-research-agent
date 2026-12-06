@@ -49,6 +49,12 @@ import {
 } from "@/components/features/data";
 import { EnterpriseSignupForm } from "@/components/features/EnterpriseSignupForm";
 import { config, listFooterLinks, type FooterLink } from "@/lib/config/site";
+import {
+  ENTERPRISE_SECTION_ID,
+  OPEN_ENTERPRISE_EVENT,
+  isEnterpriseSignupHash,
+  openEnterpriseSignup,
+} from "@/lib/enterprise-signup-section";
 import { useSiteFooterVisible } from "@/lib/hooks/useSiteFooter";
 import { cn } from "@/lib/utils";
 
@@ -558,61 +564,100 @@ function FeatureExplorer() {
  * The page's one conversion box: the free start and the enterprise &
  * white-label sign-up together, closing the page right above the footer.
  *
- * Without `showSignup` it is only the closing statement — no buttons and no
- * contact form. The homepage renders it that way: the reader is already in the
- * research agent, so "Start researching" leads nowhere new, and the sales form
- * stays on /features and /enterprise.
+ * Collapsed by default. The footer "Enterprise" CTA (and any `#enterprise`
+ * deep link) expands it and scrolls it into view. Without `showSignup` it is
+ * only the closing statement — no contact form.
  */
 function ClosingCta({ showSignup = true }: { showSignup?: boolean }) {
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const reveal = () => {
+      setOpen(true);
+      // Wait a frame so the expanded markup is in the layout before scrolling.
+      window.requestAnimationFrame(() => {
+        sectionRef.current?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "start",
+        });
+      });
+    };
+
+    const onHashOrEvent = () => {
+      if (isEnterpriseSignupHash()) reveal();
+    };
+
+    if (isEnterpriseSignupHash()) reveal();
+
+    window.addEventListener("hashchange", onHashOrEvent);
+    window.addEventListener(OPEN_ENTERPRISE_EVENT, reveal);
+    return () => {
+      window.removeEventListener("hashchange", onHashOrEvent);
+      window.removeEventListener(OPEN_ENTERPRISE_EVENT, reveal);
+    };
+  }, []);
+
   return (
-    <section className="relative px-4 pt-10 pb-28 sm:px-6 lg:px-8">
-      <Reveal className="mx-auto max-w-6xl">
-        <div className="qs-border-beam relative isolate overflow-hidden rounded-3xl p-px">
-          <div className="bg-card/90 relative z-10 rounded-[calc(1.5rem-1px)] border px-6 py-12 backdrop-blur-sm sm:px-10 lg:py-14">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-500/10 to-transparent"
-            />
-            <div
-              className={cn(
-                "relative grid gap-10",
-                showSignup &&
-                  "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14",
-              )}
-            >
+    <section
+      id={ENTERPRISE_SECTION_ID}
+      ref={sectionRef}
+      aria-hidden={!open}
+      className={cn(
+        "scroll-mt-28",
+        open ? "relative px-4 pt-10 pb-28 sm:px-6 lg:px-8" : "h-0 overflow-hidden",
+      )}
+    >
+      {open && (
+        <Reveal className="mx-auto max-w-6xl">
+          <div className="qs-border-beam relative isolate overflow-hidden rounded-3xl p-px">
+            <div className="bg-card/90 relative z-10 rounded-[calc(1.5rem-1px)] border px-6 py-12 backdrop-blur-sm sm:px-10 lg:py-14">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-500/10 to-transparent"
+              />
               <div
                 className={cn(
-                  "flex flex-col justify-center text-center",
-                  showSignup && "lg:text-left",
+                  "relative grid gap-10",
+                  showSignup &&
+                    "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14",
                 )}
               >
-                <Pill className={cn("mx-auto mb-5 w-fit", showSignup && "lg:mx-0")}>
-                  <Building2 className="size-3.5" />
-                  Enterprise & white-label
-                </Pill>
-                <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-                  Reimagine the Internet as a Self-Organizing Mind Map
-                </h2>
-                <p className="text-muted-foreground mt-4 leading-relaxed text-pretty">
-                  No setup, no key required. Bring your own model when you want
-                  more control, or self-host the whole stack.
-                </p>
-                {showSignup && (
-                  <>
+                <div
+                  className={cn(
+                    "flex flex-col justify-center text-center",
+                    showSignup && "lg:text-left",
+                  )}
+                >
+                  <Pill
+                    className={cn("mx-auto mb-5 w-fit", showSignup && "lg:mx-0")}
+                  >
+                    <Building2 className="size-3.5" />
+                    Enterprise & white-label
+                  </Pill>
+                  <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+                    Reimagine the Internet as a Self-Organizing Mind Map
+                  </h2>
+                  <p className="text-muted-foreground mt-4 leading-relaxed text-pretty">
+                    No setup, no key required. Bring your own model when you want
+                    more control, or self-host the whole stack.
+                  </p>
+                  {showSignup && (
                     <p className="text-muted-foreground mt-3 leading-relaxed text-pretty">
-                      Tell us about your business and we'll create a custom
+                      Tell us about your business and we&apos;ll create a custom
                       solution tailored to your needs.
                     </p>
-                   
-                  </>
-                )}
-              </div>
+                  )}
+                </div>
 
-              {showSignup && <EnterpriseSignupForm />}
+                {showSignup && <EnterpriseSignupForm />}
+              </div>
             </div>
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      )}
     </section>
   );
 }
@@ -630,6 +675,7 @@ const FOOTER_SECTIONS: { title: string; links: FooterLink[] }[] = [
       { url: "/", text: "Research agent" },
       { url: "/workspace", text: "REASON editor" },
       { url: "/#downloads", text: "Downloads" },
+      { url: `/#${ENTERPRISE_SECTION_ID}`, text: "Enterprise" },
     ],
   },
   {
@@ -680,24 +726,39 @@ function SiteFooter() {
                 {section.title}
               </h3>
               <ul className="mt-4 space-y-2.5">
-                {section.links.map((link) => (
-                  <li key={link.text}>
-                    <Link
-                      href={link.url}
-                      target={
-                        link.url.startsWith("http") ? "_blank" : undefined
-                      }
-                      rel={
-                        link.url.startsWith("http")
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
-                      className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-                    >
-                      {link.text}
-                    </Link>
-                  </li>
-                ))}
+                {section.links.map((link) => {
+                  const opensEnterprise =
+                    link.url === `/#${ENTERPRISE_SECTION_ID}` ||
+                    link.url === `#${ENTERPRISE_SECTION_ID}`;
+                  return (
+                    <li key={link.text}>
+                      {opensEnterprise ? (
+                        <button
+                          type="button"
+                          onClick={openEnterpriseSignup}
+                          className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+                        >
+                          {link.text}
+                        </button>
+                      ) : (
+                        <Link
+                          href={link.url}
+                          target={
+                            link.url.startsWith("http") ? "_blank" : undefined
+                          }
+                          rel={
+                            link.url.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+                        >
+                          {link.text}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

@@ -6401,6 +6401,7 @@
           "Sign-in"
         ],
         "summary": "Describe a pending \"Sign in with QwkSearch\" request",
+        "description": "Returns the partner, signed-in user (if any), requested scopes for the consent checkboxes, and which credentials the user can share.",
         "operationId": "describeConnectRequest",
         "security": [
           {},
@@ -6417,6 +6418,14 @@
               "format": "uri"
             },
             "required": true
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "description": "Space-delimited scopes (profile, plan, research, chat_history, credentials:qwksearch, credentials:google_drive, credentials:notebooklm). Omit for the default full set.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6615,8 +6624,8 @@
         "tags": [
           "Sign-in"
         ],
-        "summary": "Exchange a sign-in code for the user's API key",
-        "description": "Server-to-server, called by the partner with the code, the same `redirect_uri` and its PKCE `code_verifier`. Accepts JSON or a form body.",
+        "summary": "Exchange a sign-in code for a scoped API key",
+        "description": "Server-to-server, called by the partner with the code, the same `redirect_uri` and its PKCE `code_verifier`. Returns a partner-scoped `qwk_c_…` key when the user granted API access, plus `scope`, profile, plan, and credential availability. Accepts JSON or a form body.",
         "operationId": "exchangeConnectCode",
         "security": [],
         "requestBody": {
