@@ -103,6 +103,7 @@ describe('connect codes', () => {
     expect(await redeemConnectCode({ code, redirectUri: REDIRECT, codeVerifier: VERIFIER }, SECRET)).toEqual({
       ok: true,
       uid: 'u1',
+      scope: undefined,
     })
     expect(
       await redeemConnectCode({ code, redirectUri: 'https://debate-ai.com/other', codeVerifier: VERIFIER }, SECRET),
@@ -113,6 +114,19 @@ describe('connect codes', () => {
     expect(await redeemConnectCode({ code, redirectUri: REDIRECT }, SECRET)).toEqual({
       ok: false,
       error: 'invalid_request',
+    })
+  })
+
+  it('round-trips approved scopes on the code', async () => {
+    const challenge = await pkceChallenge(VERIFIER)
+    const code = await signConnectCode(
+      { uid: 'u1', redirectUri: REDIRECT, challenge, scope: 'profile research' },
+      SECRET,
+    )
+    expect(await redeemConnectCode({ code, redirectUri: REDIRECT, codeVerifier: VERIFIER }, SECRET)).toEqual({
+      ok: true,
+      uid: 'u1',
+      scope: 'profile research',
     })
   })
 })

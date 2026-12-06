@@ -705,3 +705,33 @@ export const cardTextSubmissions = sqliteTable(
 );
 
 export type CardTextSubmissionRow = typeof cardTextSubmissions.$inferSelect;
+
+/**
+ * Partner-scoped API keys from "Sign in with QwkSearch". Each row is one
+ * consent approval: a hashed key bound to a client origin and a space-
+ * delimited scope string. Soft-revoked via `revokedAt`.
+ */
+export const connectGrant = sqliteTable(
+  "connect_grant",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id),
+    clientOrigin: text("client_origin").notNull(),
+    /** Space-delimited ConnectScopeId list. */
+    scopes: text("scopes").notNull(),
+    keyHash: text("key_hash").notNull().unique(),
+    keyPrefix: text("key_prefix").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
+    lastUsedAt: integer("last_used_at", { mode: "timestamp" }),
+    revokedAt: integer("revoked_at", { mode: "timestamp" }),
+  },
+  (table) => [
+    index("connect_grant_user_id_idx").on(table.userId),
+    index("connect_grant_key_hash_idx").on(table.keyHash),
+  ],
+);
+
+export type ConnectGrantRow = typeof connectGrant.$inferSelect;

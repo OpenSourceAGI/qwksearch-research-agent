@@ -46,6 +46,23 @@ describe("auth configuration", () => {
     );
   });
 
+  it("uses a dynamic baseURL allowlist so OAuth callbacks match the request host", async () => {
+    vi.resetModules();
+    const { initAuth } = await import("../index");
+    await initAuth();
+    const { baseURL } = betterAuthMock.mock.calls.at(-1)![0];
+    expect(baseURL).toEqual(
+      expect.objectContaining({
+        allowedHosts: expect.arrayContaining([
+          "qwksearch.com",
+          "*.qwksearch.com",
+          "localhost:*",
+        ]),
+        fallback: "http://localhost:3000",
+      }),
+    );
+  });
+
   describe("trustedOrigins", () => {
     const resolveOrigins = async (requestUrl: string) => {
       // initAuth memoizes its instance at module scope, so the config has to be

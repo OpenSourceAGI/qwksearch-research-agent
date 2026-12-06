@@ -326,16 +326,26 @@ const authClient = createQwkSearchConnectAuthClient({
 The flow, from your server's side:
 
 1. Make a PKCE verifier, keep it (an httpOnly cookie), and redirect to
-   `https://qwksearch.com/connect?redirect_uri=<your callback>&state=<random>&code_challenge=<S256>&code_challenge_method=S256`.
-2. QwkSearch signs the user in if needed and asks them to allow the link, then
-   redirects to `redirect_uri?code=…&state=…` (or `?error=access_denied`).
-3. `POST /api/connect/token` with `{ code, redirect_uri, code_verifier }` →
-   `{ api_key, user, plan, upgrade_url }`.
-4. `GET /api/connect/me` with the key as `X-API-Key` refreshes the profile and
-   plan later — e.g. after the user follows `upgrade_url` to upgrade.
+   `https://qwksearch.com/connect?redirect_uri=<your callback>&state=<random>&code_challenge=<S256>&code_challenge_method=S256&scope=profile+plan+research+chat_history+credentials:qwksearch`.
+2. QwkSearch signs the user in if needed and shows a consent screen with
+   checkboxes for each requested scope (profile, plan, research, chat history,
+   and which credentials — especially the QwkSearch API key). The user can
+   uncheck optional scopes, then Allow / Cancel.
+3. On Allow, QwkSearch redirects to `redirect_uri?code=…&state=…` (or
+   `?error=access_denied`).
+4. `POST /api/connect/token` with `{ code, redirect_uri, code_verifier }` →
+   `{ api_key, scope, user, plan, upgrade_url, credentials }`. `api_key` is a
+   partner-scoped grant (`qwk_c_…`) limited to the approved scopes; it is
+   `null` when the user did not grant API access.
+5. `GET /api/connect/me` with the key as `X-API-Key` refreshes the profile,
+   plan and `scope` later — e.g. after the user follows `upgrade_url`.
 
 `redirect_uri` must be on QwkSearch's allowlist (debate-ai.com, ebate.app and localhost
 by default; more via the `QWKSEARCH_CONNECT_ORIGINS` env var on qwksearch-web).
+
+Omit `scope` to keep the previous default (profile + plan + research + chat
+history + API key). Full partner guide: see `docs/auth/login-with-qwksearch.md`
+in qwksearch-web (and the Project store doc `login-with-qwksearch.md`).
 
 ## Configuration
 
