@@ -182,17 +182,34 @@ export default function ChatHomepage() {
   const [orbHoverGlow, setOrbHoverGlow] = useState(false);
   // Off by default; enabled via the "Cursor Glow Trail" setting.
   const [cursorGlowTrail, setCursorGlowTrail] = useState(false);
-  const footerLinks = researchAgentUIConfig.footerLinks.map((link) =>
-    link.url === '/#downloads'
-      ? {
-          ...link,
-          onClick: () => {
-            setDownloadsRequested(true);
-            setDownloadsOpen(true);
-          },
-        }
-      : link,
-  );
+  const footerLinks = researchAgentUIConfig.footerLinks.map((link) => {
+    if (link.url === '/#downloads') {
+      return {
+        ...link,
+        onClick: () => {
+          setDownloadsRequested(true);
+          setDownloadsOpen(true);
+        },
+      };
+    }
+    // Homepage compact footer: expand the collapsed enterprise conversion box
+    // under the features stack and scroll to it. The host listens for this
+    // event (and the `#enterprise` hash) in HomeScrollStack / ClosingCta.
+    if (link.url === '/#enterprise') {
+      return {
+        ...link,
+        onClick: () => {
+          const { pathname, search } = window.location;
+          const next = `${pathname}${search}#enterprise`;
+          if (`${pathname}${search}${window.location.hash}` !== next) {
+            window.history.replaceState(null, '', next);
+          }
+          window.dispatchEvent(new CustomEvent('qwksearch:open-enterprise'));
+        },
+      };
+    }
+    return link;
+  });
   // The host app serves trending news itself (`/api/news/trending` by default,
   // so the News API key stays on the server); the setting only has to be filled
   // in to point the widget at a different deployment.
