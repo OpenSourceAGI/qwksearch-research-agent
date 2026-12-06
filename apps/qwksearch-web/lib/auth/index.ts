@@ -109,8 +109,56 @@ async function authBuilder() {
 
   const stripePlugin = createStripePlugin();
 
+  // Canonical public origin used as the dynamic-baseURL fallback when the
+  // request host is missing or not allowlisted (SSR, background jobs).
+  const fallbackBaseUrl = config.baseUrl || "http://localhost:3000";
+  let fallbackHost = "localhost:3000";
+  try {
+    fallbackHost = new URL(fallbackBaseUrl).host;
+  } catch {
+    /* keep default */
+  }
+
+  // Extra hosts from BETTER_AUTH_TRUSTED_ORIGINS (origins → hosts).
+  const extraHosts = (process.env.BETTER_AUTH_TRUSTED_ORIGINS?.split(",") ?? [])
+    .map((value) => {
+      const origin = normalizeTrustedOrigin(value);
+      if (!origin) return undefined;
+      try {
+        return new URL(origin.includes("://") ? origin : `https://${origin}`).host;
+      } catch {
+        return origin.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+      }
+    })
+    .filter((host): host is string => Boolean(host));
+
+  const authSecret = process.env.BETTER_AUTH_SECRET;
+  if (!authSecret) {
+    console.warn(
+      "[auth] BETTER_AUTH_SECRET is not set. Sessions will not survive Worker restarts and connect codes cannot be signed.",
+    );
+  }
+
   return betterAuth({
-    baseURL: config.baseUrl || "http://localhost:3000",
+    // Dynamic base URL (better-auth ≥1.7): OAuth redirect_uri and cookies are
+    // built from the request Host, so apex / beta / preview / localhost each
+    // get a matching callback instead of always using NEXT_PUBLIC_BASE_URL.
+    // Without this, signing in on qwksearch.com while baseURL pointed at
+    // beta.qwksearch.com sent Google back to the wrong host.
+    baseURL: {
+      allowedHosts: [
+        "qwksearch.com",
+        "www.qwksearch.com",
+        "*.qwksearch.com",
+        "localhost:*",
+        "127.0.0.1:*",
+        fallbackHost,
+        ...extraHosts,
+      ],
+      protocol: "auto",
+      fallback: fallbackBaseUrl,
+    },
+    ...(authSecret ? { secret: authSecret } : {}),
     // Resolved per request so the origin the app is actually being served from
     // is always trusted. The static list can only ever name hosts known at
     // build time, so any other one (a *.workers.dev deploy, a preview URL, a
@@ -194,20 +242,43 @@ async function authBuilder() {
       anonymous(),
       magicLink({
         sendMagicLink: async ({ email, url }) => {
+          const subject = `Sign in to ${config.appName}`;
+          const html = `<p>Click the link below to sign in to ${config.appName}:</p><p><a href="${url}">Sign in</a></p><p>This link expires in 5 minutes.</p>`;
+          const from = config.appEmail || "noreply@example.com";
+
           try {
+            // Prefer the Cloudflare Email Workers binding when present.
             const ctx = getCloudflareContext();
             const env = ctx.env as Env;
-
-            if (!env.EMAIL) {
-              throw new Error("EMAIL binding not configured");
+            if (env?.EMAIL?.send) {
+              await env.EMAIL.send({ from, to: email, subject, html });
+              return;
             }
+          } catch (error) {
+            // Fall through to Resend when the binding is missing (local Node)
+            // or send failed; Resend is the documented AUTH_RESEND_KEY path.
+            console.warn("[auth] EMAIL binding unavailable, trying Resend:", error);
+          }
 
-            await env.EMAIL.send({
-              from: config.appEmail || "noreply@example.com",
-              to: email,
-              subject: `Sign in to ${config.appName}`,
-              html: `<p>Click the link below to sign in to ${config.appName}:</p><p><a href="${url}">Sign in</a></p><p>This link expires in 5 minutes.</p>`,
+          const resendKey = process.env.AUTH_RESEND_KEY;
+          if (!resendKey) {
+            console.error("[auth] Magic link send failed: no EMAIL binding and AUTH_RESEND_KEY unset");
+            throw new Error("EMAIL binding not configured");
+          }
+
+          try {
+            const res = await fetch("https://api.resend.com/emails", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${resendKey}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ from, to: email, subject, html }),
             });
+            if (!res.ok) {
+              const body = await res.text().catch(() => "");
+              throw new Error(`Resend ${res.status}: ${body.slice(0, 200)}`);
+            }
           } catch (error) {
             console.error("[auth] Magic link send failed:", error);
             throw error;
