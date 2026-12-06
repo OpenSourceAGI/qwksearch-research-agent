@@ -177,7 +177,7 @@ function readClientBookmark(request: Request): string | null {
  * saved, and they are a small fraction of traffic (page renders read the
  * session through the ordinary bookmarked path and are unaffected).
  */
-const PRIMARY_ONLY_PATH_PREFIXES = ["/api/auth/"];
+const PRIMARY_ONLY_PATH_PREFIXES = ["/api/auth/", "/api/connect/"];
 
 /** Whether this request is one that must not read from a lagging replica. */
 function requiresPrimary(request: Request): boolean {

@@ -38,7 +38,9 @@ comes from. The ones that matter first:
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google sign-in and Google Docs import/export |
 | `AUTH_DISCORD_ID` / `AUTH_DISCORD_SECRET` | Discord sign-in |
 | `AUTH_LINKEDIN_ID` / `AUTH_LINKEDIN_SECRET` | LinkedIn sign-in |
-| `AUTH_RESEND_KEY` | Transactional email |
+| `AUTH_RESEND_KEY` | Magic-link email via Resend (fallback when the Cloudflare `EMAIL` binding is missing) |
+| `QWKSEARCH_CONNECT_ORIGINS` | Extra partner origins for "Sign in with QwkSearch" |
+| `QWKSEARCH_CONNECT_SECRET` | Optional connect-code HMAC (defaults to `BETTER_AUTH_SECRET`) |
 | `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, `NVIDIA_API_KEY`, … | Default LLM providers |
 | `TAVILY_API_KEY` | Optional search provider |
 | `THE_NEWS_API_KEY` | Optional — the homepage trending-news widget ([thenewsapi.com](https://www.thenewsapi.com/)) |

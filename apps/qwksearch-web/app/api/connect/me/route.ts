@@ -7,6 +7,7 @@
 import { NextResponse } from "next/server";
 import { validateApiKey } from "@/lib/auth/api-key";
 import { loadConnectAccount } from "@/lib/auth/connect-account";
+import { formatConnectScopes, parseConnectScopes } from "@/lib/auth/connect-scopes";
 
 const noStore = { "Cache-Control": "no-store" };
 
@@ -25,13 +26,22 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "invalid_api_key" }, { status: 401, headers: noStore });
   }
 
-  const account = await loadConnectAccount(result.user.id);
+  const scopes = result.scopes ? parseConnectScopes(result.scopes.join(" ")) : parseConnectScopes(null);
+  const account = await loadConnectAccount(result.user.id, {
+    scopes,
+    mintGrant: false,
+  });
   if (!account) {
     return NextResponse.json({ error: "invalid_api_key" }, { status: 401, headers: noStore });
   }
-  const { apiKey: _omit, ...summary } = account;
   return NextResponse.json(
-    { user: summary.user, plan: summary.plan, upgrade_url: summary.upgradeUrl },
+    {
+      user: account.user,
+      plan: account.plan,
+      upgrade_url: account.upgradeUrl,
+      scope: formatConnectScopes(account.scopes),
+      credentials: account.credentials,
+    },
     { headers: noStore },
   );
 }

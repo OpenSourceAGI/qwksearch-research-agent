@@ -7,13 +7,16 @@
  * what a handful of first-party partner sites need:
  *
  *   1. The partner's server makes a PKCE verifier, keeps it (a cookie), and
- *      sends the browser to `/connect?redirect_uri=…&state=…&code_challenge=…`.
+ *      sends the browser to
+ *      `/connect?redirect_uri=…&state=…&code_challenge=…&scope=…`.
  *   2. `/connect` signs the visitor in to QwkSearch if they aren't already and
- *      asks them to approve the link.
+ *      asks them to approve the link — with checkboxes for each requested scope
+ *      (profile, research, chat history, which credentials / API key access).
  *   3. Approving POSTs to `/api/connect/authorize`, which redirects back to
  *      `redirect_uri?code=…&state=…`.
  *   4. The partner's server POSTs the code and the verifier to
- *      `/api/connect/token` and receives the user's API key, profile and plan.
+ *      `/api/connect/token` and receives a scoped API key (when granted),
+ *      profile, plan and the `scope` string.
  *
  * Partners are not registered in the database: a redirect URI is accepted
  * when its origin is on the allowlist below (plus `QWKSEARCH_CONNECT_ORIGINS`).
@@ -165,6 +168,11 @@ export interface ConnectCodePayload {
   redirectUri: string;
   /** PKCE S256 challenge the token request must satisfy. */
   challenge: string;
+  /**
+   * Space-delimited scopes the user approved. Older codes (pre-scopes) omit
+   * this field; redeemers treat a missing value as the default full set.
+   */
+  scope?: string;
   /** Expiry, seconds since the epoch. */
   exp: number;
 }
@@ -209,6 +217,7 @@ export async function verifyConnectCode(
   ) {
     return null;
   }
+  if (payload.scope !== undefined && typeof payload.scope !== "string") return null;
   if (payload.exp < Math.floor(now / 1000)) return null;
   return payload;
 }
@@ -219,13 +228,17 @@ export type ConnectExchangeError =
 
 /**
  * Checks a token request against its code: signature, expiry, the redirect
- * URI it was issued for, and the PKCE verifier. Returns the user id on success.
+ * URI it was issued for, and the PKCE verifier. Returns the user id and the
+ * approved scope string on success.
  */
 export async function redeemConnectCode(
   input: { code?: unknown; redirectUri?: unknown; codeVerifier?: unknown },
   secret: string,
   now: number = Date.now(),
-): Promise<{ ok: true; uid: string } | { ok: false; error: ConnectExchangeError }> {
+): Promise<
+  | { ok: true; uid: string; scope?: string }
+  | { ok: false; error: ConnectExchangeError }
+> {
   const { code, redirectUri, codeVerifier } = input;
   if (typeof code !== "string" || typeof redirectUri !== "string" || !isValidPkceValue(codeVerifier as string)) {
     return { ok: false, error: "invalid_request" };
@@ -235,7 +248,7 @@ export async function redeemConnectCode(
   if ((await pkceChallenge(codeVerifier as string)) !== payload.challenge) {
     return { ok: false, error: "invalid_grant" };
   }
-  return { ok: true, uid: payload.uid };
+  return { ok: true, uid: payload.uid, scope: payload.scope };
 }
 
 /** The signing secret: the same one better-auth signs its cookies with. */
