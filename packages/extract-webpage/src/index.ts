@@ -13,6 +13,11 @@ export * from "./tokenize/text-to-sentences";
 export * from "./tokenize/text-to-chunks";
 export * from "./url-to-content/url-to-content";
 export * from "./url-to-content/url-to-html";
+export {
+  assertPublicHttpUrl,
+  isPrivateOrReservedIp,
+  SsrfBlockedError,
+} from "./utils/ssrf-guard";
 // Citation extraction moved to the extract-cite package; re-exported so
 // existing `import { extractCite } from "extract-webpage"` callers keep working.
 export { convertURLToDomain, isURLValid } from "extract-cite";

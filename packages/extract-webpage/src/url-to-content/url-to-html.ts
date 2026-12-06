@@ -8,7 +8,8 @@ import {
   convertMarkdownToFormattedHTML,
   removeMarkdownNavigation,
 } from "../html-to-content/html-utils";
-import grab from "../utils/grab";
+import grab, { SsrfBlockedError } from "../utils/grab";
+import { assertPublicHttpUrl } from "../utils/ssrf-guard";
 
 /**
  * ### Tardigrade the Web Crawler
@@ -45,9 +46,13 @@ import grab from "../utils/grab";
  * @param {number} options.userAgentIndex default=0 - index of [google bot, default chrome]
  * @param {string} options.proxy default=false - use proxy url
  * @param {boolean} options.checkRobotsAllowed default=false - check robots.txt rules
+ * @param {boolean} options.blockPrivateAddresses default=false - when true, reject non-http(s)
+ *   schemes and URLs that resolve to private/reserved addresses (SSRF guard). Enable this when
+ *   scraping user-submitted links. Left off by default so localhost Docker proxies keep working.
  * @returns {Promise<string>} -  HTML, JSON, arraybuffer, or error object
  * @category Extract
  * @example await scrapeURL("https://hckrnews.com", {timeout: 5, userAgentIndex: 1})
+ * @example await scrapeURL(userUrl, { blockPrivateAddresses: true })
  * @author [vtempest (2025)](https://github.com/vtempest)
  */
 export async function scrapeURL(url, options = {}) {
@@ -61,7 +66,16 @@ export async function scrapeURL(url, options = {}) {
     proxy = null,
     useProxyAsBackup = true,
     checkRobotsAllowed = false,
+    blockPrivateAddresses = false,
   } = options;
+
+  const targetUrl = url;
+
+  // Validate the *target* URL before proxy rewrite / remote fallbacks so a
+  // blocked address cannot be fetched via JINA, Cloudflare, or a local proxy.
+  if (blockPrivateAddresses) {
+    await assertPublicHttpUrl(targetUrl);
+  }
 
   if (checkRobotsAllowed) {
     const rules = await fetchScrapingRules(url);
@@ -95,18 +109,47 @@ export async function scrapeURL(url, options = {}) {
     "accept-language": "en-US,en;q=0.9",
   };
 
+  // Do not forward scrapeURL control flags as fetch/grab inputs.
+  delete headers.blockPrivateAddresses;
+  delete headers.maxRedirects;
+  delete headers.checkBotDetection;
+  delete headers.changeReferer;
+  delete headers.userAgentIndex;
+  delete headers.proxy;
+  delete headers.useProxyAsBackup;
+  delete headers.checkRobotsAllowed;
+  delete headers.timeout;
+
   if (changeReferer) headers["Referer"] = "https://www.google.com/";
+
+  // When a local proxy is used, the fetch host may intentionally be private
+  // (e.g. http://localhost:3000/?url=...). Target SSRF checks already ran above;
+  // only re-check redirects in grab when fetching the target URL directly.
+  const grabSsrfOptions =
+    blockPrivateAddresses && !proxy
+      ? { blockPrivateAddresses: true, maxRedirects }
+      : {};
 
   let html;
   try {
-    html = await grab(url, { ...headers, responseType: "text" });
+    html = await grab(url, {
+      ...headers,
+      responseType: "text",
+      ...grabSsrfOptions,
+    });
 
     // Check if grab returned an error object instead of HTML
     if (typeof html !== "string" || html.length === 0) {
       throw new Error("grab-url returned invalid data");
     }
   } catch (e) {
-    const err = e as Error & { cause?: unknown; status?: number };
+    if (e instanceof SsrfBlockedError) {
+      throw e;
+    }
+    const err = e as Error & { cause?: unknown; status?: number; code?: string };
+    if (err?.code === "SSRF_BLOCKED" || err?.name === "SsrfBlockedError") {
+      throw e;
+    }
     console.error("[scrapeURL] initial fetch failed, trying Cloudflare Puppeteer fallback", {
       url,
       message: err?.message,
@@ -116,21 +159,21 @@ export async function scrapeURL(url, options = {}) {
 
     // Try Cloudflare Puppeteer scraper first (handles JS and bot detection)
     try {
-      html = await scrapeCloudflare(url, { proxy });
-      console.log("[scrapeURL] Cloudflare scraper succeeded", { url });
+      html = await scrapeCloudflare(targetUrl, { proxy });
+      console.log("[scrapeURL] Cloudflare scraper succeeded", { url: targetUrl });
     } catch (cfErr) {
       console.error("[scrapeURL] Cloudflare scraper failed, trying JINA fallback", {
-        url,
+        url: targetUrl,
         error: cfErr,
       });
 
       // Try JINA as final fallback
       try {
-        html = await scrapeJINA(url);
-        console.log("[scrapeURL] JINA fallback succeeded", { url });
+        html = await scrapeJINA(targetUrl);
+        console.log("[scrapeURL] JINA fallback succeeded", { url: targetUrl });
       } catch (jinaErr) {
         console.error("[scrapeURL] All scraping methods failed", {
-          url,
+          url: targetUrl,
           error: jinaErr,
         });
         throw new Error(`All scraping methods failed: ${err?.message || String(e)}`);
