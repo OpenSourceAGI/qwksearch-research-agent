@@ -32,7 +32,12 @@ The QwkSearch add-ons sit beside LobeHub's chat engine, which they never replace
 default**:
 
 - **Article reader panel**: links clicked in a chat answer open beside the chat as a cleaned-up
-  article with its citation, Q&A and follow-up questions (`/api/doc/article`, `/api/agent/article-*`).
+  article with its citation, Q&A, follow-up questions, and a Questions / Outline sidebar
+  (`/api/doc/article`, `/api/agent/article-*`).
+- **Homepage widgets**: compact orbit hero above the composer and a Lobe-styled trending-news
+  card below it (`trending-news-api` + `quantum-sphere-loading-icon`), fed by
+  `/api/news/trending`.
+- **Library sidebar**: starred articles accordion in the Home sidebar; opens the article panel.
 - **Docs** (`/docs`, in the sidebar): QwkSearch's REASON editor with its files / favorites / recent
   sidebar, from `react-reason-editor` and `react-reason-editor-sidebar`. It loads lazily and only
   in the browser, styled by its own Tailwind sheet (`src/features/QwkSearch/Docs/reason-docs.css`).

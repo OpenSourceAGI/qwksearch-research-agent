@@ -1,7 +1,8 @@
 /**
  * @module defaultDocuments
- * @description Provides the seed document list used to pre-populate the editor
- * in a fresh environment with example content, folders, and nested notes.
+ * @description Seed document list for a fresh editor: a single QwkSearch user
+ * guide. Hosts that persist notes (localStorage / sync) keep whatever the user
+ * creates after this; first-time sessions only see this guide.
  */
 import type { Document } from "./DocumentTree";
 
@@ -28,25 +29,41 @@ function bullets(items: string[]): string {
 }
 
 /**
- * Initial set of example documents shown to first-time users.
- * Includes a welcome guide, two folder nodes (Projects, Research), and
- * several child notes that show off headings, lists, checklists, tables,
- * quotes and code blocks.
+ * The only document shipped with a fresh QwkSearch / REASON sidebar: a general
+ * user guide for the project. Edit it, replace it, or delete it when you start
+ * your own notes.
  */
 export const defaultDocuments: Document[] = [
   {
     id: "1",
-    title: "Welcome to REASON",
+    title: "QwkSearch User Guide",
     content: [
-      "<h1>Welcome to REASON</h1>",
-      "<p>A research notebook for nested documents, rich formatting and AI-assisted writing. Everything in this sidebar is a sample — edit it, rearrange it, or delete it when you are ready to start your own.</p>",
+      "<h1>QwkSearch User Guide</h1>",
+      "<p>QwkSearch is an open-source research agent: it searches many engines at once, extracts the full text of the top results, answers with clickable citations, and turns what you find into documents in this editor (REASON).</p>",
       "<h2>Quick start</h2>",
       tasks([
-        ["Open <strong>Competitor Review</strong> in the Research folder to see a finished note", false],
-        ["Create a note with the <strong>New Note</strong> button", false],
-        ["Right-click a note to add a child note, rename it or tag it", false],
-        ["Drag a note onto another one to nest it", false],
-        ["Type <code>/</code> on an empty line to insert a table, checklist or code block", false],
+        ["Ask a research question on the chat/search home — full sentences work better than keywords", false],
+        ["Open a citation to read the source in the reader (articles, PDFs, and YouTube transcripts)", false],
+        ["Follow up under the answer, or ask about a single open article", false],
+        ["Save quotes while reading; they land in this document's quote list", false],
+        ["Use <strong>New Note</strong> here to start your own writing; nest notes by dragging", false],
+      ]),
+      "<h2>What you can do</h2>",
+      bullets([
+        "<strong>Multi-engine search</strong> — 100+ sites across categories, merged and ranked",
+        "<strong>Full-text grounding</strong> — answers cite extracted page text, not snippets",
+        "<strong>Any model</strong> — Claude, GPT, Gemini, Grok, Llama, DeepSeek, or your own OpenAI-compatible endpoint",
+        "<strong>Reader &amp; extraction</strong> — clean HTML from URLs, PDFs, uploads, and YouTube",
+        "<strong>REASON editor</strong> — nested docs, outline, tabs, AI rewrite, export to Docs / Word / Markdown / HTML",
+        "<strong>Apps &amp; integrations</strong> — browser extension, desktop app, VS Code, MCP server, and REST API",
+      ]),
+      "<h2>This sidebar</h2>",
+      bullets([
+        "<strong>Nested documents</strong> — folders and notes as deep as you need",
+        "<strong>Outline view</strong> — jump to any heading in the open note",
+        "<strong>Full-text search</strong> — titles, content, and tags (<code>Ctrl / ⌘ + K</code>)",
+        "<strong>Tabs and split view</strong> — work on two notes side by side",
+        "<strong>Local first</strong> — notes stay in this browser until you turn on sync",
       ]),
       "<h2>Keyboard shortcuts</h2>",
       table(
@@ -55,220 +72,27 @@ export const defaultDocuments: Document[] = [
           ["Search all notes", "Ctrl / ⌘ + K"],
           ["Bold · Italic · Underline", "Ctrl / ⌘ + B · I · U"],
           ["Checklist", "Ctrl / ⌘ + Shift + 9"],
+          ["Slash menu (insert block)", "/ on an empty line"],
           ["Undo · Redo", "Ctrl / ⌘ + Z · Shift + Z"],
         ],
       ),
-      "<h2>What's in the box</h2>",
-      bullets([
-        "<strong>Nested documents</strong> — folders and notes as deep as you need",
-        "<strong>Outline view</strong> — every heading in the current note, one click away",
-        "<strong>Full-text search</strong> across titles, content and tags",
-        "<strong>Tabs and split view</strong> to work on two notes side by side",
-        "<strong>Local first</strong> — notes are saved in this browser until you turn on sync",
-      ]),
-      "<blockquote><p><strong>Tip:</strong> on mobile, tap the menu icon to open the file tree.</p></blockquote>",
+      "<h2>Where to go next</h2>",
+      table(
+        ["If you want to", "Try"],
+        [
+          ["Tune which engines run", "Settings → Search"],
+          ["Use your own model keys", "Settings → Providers"],
+          ["Call QwkSearch from code", "qwksearch-api-client / the REST API"],
+          ["Hand tools to another assistant", "the MCP server"],
+          ["Run your own instance", "self-host on Cloudflare Workers or locally"],
+        ],
+      ),
+      "<blockquote><p><strong>Tip:</strong> this is the only starter note. Delete or rename it whenever you like — your real work starts with <strong>New Note</strong>.</p></blockquote>",
+      '<p>Docs and live app: <a href="https://qwksearch.com">qwksearch.com</a> · source: <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent">OpenSourceAGI/qwksearch-research-agent</a></p>',
     ].join(""),
     parentId: null,
     children: [],
     isExpanded: true,
     tags: ["guide"],
-  },
-  {
-    id: "2",
-    title: "Projects",
-    content: "",
-    parentId: null,
-    children: [],
-    isExpanded: true,
-    isFolder: true,
-    tags: [],
-  },
-  {
-    id: "3",
-    title: "Website Redesign",
-    content: [
-      "<h1>Website Redesign</h1>",
-      "<p>Project brief for the Q3 refresh of the marketing site. <strong>Owner:</strong> Design team · <strong>Status:</strong> In progress</p>",
-      "<h2>Goals</h2>",
-      "<ol><li><p>Cut time-to-first-content on the home page below one second</p></li><li><p>Rebuild every page mobile-first</p></li><li><p>Meet WCAG 2.2 AA across the site</p></li></ol>",
-      "<h2>Timeline</h2>",
-      table(
-        ["Phase", "Owner", "Due", "Status"],
-        [
-          ["Discovery &amp; audit", "Maya", "Jul 12", "✅ Done"],
-          ["Wireframes", "Jordan", "Jul 26", "✅ Done"],
-          ["Visual design", "Maya", "Aug 16", "🟡 In progress"],
-          ["Build &amp; QA", "Sam", "Sep 6", "⚪ Not started"],
-          ["Launch", "Everyone", "Sep 13", "⚪ Not started"],
-        ],
-      ),
-      "<h2>Launch checklist</h2>",
-      tasks([
-        ["Audit current pages and traffic", true],
-        ["Approve the new navigation", true],
-        ["Finish component library in Figma", false],
-        ["Run an accessibility pass with a screen reader", false],
-        ["Set up redirects for retired URLs", false],
-      ]),
-      "<h2>Open questions</h2>",
-      bullets([
-        "Do we keep the blog on the same domain?",
-        "Who signs off on the final copy?",
-      ]),
-    ].join(""),
-    parentId: "2",
-    children: [],
-    isExpanded: false,
-    tags: ["design", "web"],
-  },
-  {
-    id: "4",
-    title: "API Integration",
-    content: [
-      "<h1>API Integration</h1>",
-      "<p>Notes on connecting the documents service to the new REST API. All requests need a bearer token in the <code>Authorization</code> header.</p>",
-      "<h2>Endpoints</h2>",
-      table(
-        ["Method", "Path", "Purpose"],
-        [
-          ["GET", "/api/documents", "List the current user's documents"],
-          ["POST", "/api/documents", "Create a document"],
-          ["PUT", "/api/documents/:id", "Replace a document's title and content"],
-          ["DELETE", "/api/documents/:id", "Move a document to the trash"],
-        ],
-      ),
-      "<h2>Example request</h2>",
-      '<pre><code class="language-bash">curl -X POST https://example.com/api/documents \\\n  -H "Authorization: Bearer $TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"title": "Meeting Notes", "content": "&lt;p&gt;Hello&lt;/p&gt;"}\'</code></pre>',
-      "<h2>Gotchas</h2>",
-      bullets([
-        "Rate limit is <strong>60 requests per minute</strong>; back off on <code>429</code>",
-        "Timestamps are ISO 8601 in UTC",
-        "<code>PUT</code> replaces the whole document — send every field",
-      ]),
-      "<h2>To do</h2>",
-      tasks([
-        ["Generate a client from the OpenAPI spec", true],
-        ["Handle token refresh", false],
-        ["Add retries with exponential backoff", false],
-      ]),
-    ].join(""),
-    parentId: "2",
-    children: [],
-    isExpanded: false,
-    tags: ["development", "api"],
-  },
-  {
-    id: "5",
-    title: "Research",
-    content: "",
-    parentId: null,
-    children: [],
-    isExpanded: true,
-    isFolder: true,
-    tags: [],
-  },
-  {
-    id: "6",
-    title: "Market Analysis",
-    content: [
-      "<h1>Market Analysis</h1>",
-      "<p>Research findings on the note-taking and knowledge-management market. <em>Figures below are sample data for illustration.</em></p>",
-      "<h2>Summary</h2>",
-      "<p>Demand is shifting from single-purpose note apps toward <strong>connected workspaces</strong> that combine notes, research and AI assistance. Users increasingly expect their notes to work offline and sync everywhere.</p>",
-      "<h2>Segments</h2>",
-      table(
-        ["Segment", "Who", "What they need"],
-        [
-          ["Students", "Undergrad and grad researchers", "Citations, PDF import, low price"],
-          ["Knowledge workers", "PMs, analysts, consultants", "Templates, sharing, search"],
-          ["Developers", "Engineers and technical writers", "Markdown, code blocks, local files"],
-          ["Teams", "Small companies and agencies", "Permissions, real-time collaboration"],
-        ],
-      ),
-      "<h2>Key insights</h2>",
-      "<ol><li><p><strong>AI is table stakes.</strong> Summaries and rewriting are expected, not a premium add-on.</p></li><li><p><strong>Cloud plus local.</strong> Users want cloud sync but distrust lock-in; export matters.</p></li><li><p><strong>Mobile is for capture.</strong> Most long-form writing still happens on desktop.</p></li></ol>",
-      "<blockquote><p>“I don't need another app. I need the notes I already have to be findable.” — interview participant</p></blockquote>",
-      "<h2>Next steps</h2>",
-      tasks([
-        ["Interview five more students", false],
-        ["Size the team segment", false],
-      ]),
-    ].join(""),
-    parentId: "5",
-    children: [],
-    isExpanded: false,
-    tags: ["research", "business"],
-  },
-  {
-    id: "7",
-    title: "Competitor Review",
-    content: [
-      "<h1>Competitor Review</h1>",
-      "<p>Analysis of competitor products: where each one is strong, where it falls short, and what that means for us.</p>",
-      "<h2>Top Competitors</h2>",
-      bullets([
-        "<strong>Notion</strong> — Versatile but complex. Databases, wikis and docs in one workspace; new users face a steep blank page.",
-        "<strong>Obsidian</strong> — Great for developers. Plain Markdown files on disk, a huge plugin ecosystem, and a graph view of linked notes.",
-        "<strong>Roam Research</strong> — Powerful linking. Pioneered bidirectional links and block references around a daily-notes workflow.",
-      ]),
-      "<h2>Side by side</h2>",
-      table(
-        ["", "Notion", "Obsidian", "Roam Research"],
-        [
-          ["Best for", "Teams and wikis", "Personal knowledge bases", "Networked thinking"],
-          ["Storage", "Cloud", "Local Markdown files", "Cloud"],
-          ["Collaboration", "Real-time, built in", "Paid sync, limited sharing", "Shared graphs"],
-          ["Learning curve", "Medium", "High", "High"],
-          ["Pricing model", "Free tier + paid plans", "Free for personal use + paid add-ons", "Subscription"],
-        ],
-      ),
-      "<h2>Where we can win</h2>",
-      bullets([
-        "Research built in: search the web and pull <mark>cited sources</mark> straight into a note",
-        "Nested documents that feel as simple as folders",
-        "AI writing help that works on the note you already have open",
-      ]),
-      "<h2>Risks</h2>",
-      bullets([
-        "Notion's templates and integrations are hard to match",
-        "Obsidian users value owning their files — we need a clean export",
-      ]),
-      "<h2>Next steps</h2>",
-      tasks([
-        ["Sign up for each product and record the onboarding flow", true],
-        ["Compare import options from each competitor", false],
-        ["Share findings with the product team", false],
-      ]),
-    ].join(""),
-    parentId: "5",
-    children: [],
-    isExpanded: false,
-    tags: ["research", "competition"],
-  },
-  {
-    id: "8",
-    title: "Meeting Notes",
-    content: [
-      "<h1>Meeting Notes</h1>",
-      "<p><strong>Weekly team sync</strong> · Attendees: Maya, Jordan, Sam, Priya</p>",
-      "<h2>Agenda</h2>",
-      "<ol><li><p>Website redesign status</p></li><li><p>API integration blockers</p></li><li><p>Competitor review readout</p></li></ol>",
-      "<h2>Decisions</h2>",
-      bullets([
-        "Visual design review moves to Thursday",
-        "We ship the API client before the token-refresh work",
-      ]),
-      "<h2>Action items</h2>",
-      tasks([
-        ["<strong>Jordan</strong> — review open PRs by end of day", false],
-        ["<strong>Priya</strong> — update the API documentation", false],
-        ["<strong>Sam</strong> — schedule next sprint planning", true],
-        ["<strong>Maya</strong> — share the competitor review with the team", false],
-      ]),
-    ].join(""),
-    parentId: null,
-    children: [],
-    isExpanded: false,
-    tags: ["meetings"],
   },
 ];

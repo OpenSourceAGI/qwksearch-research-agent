@@ -9750,22 +9750,21 @@ paths:
                     - type: "null"
                 tool_choice:
                   anyOf:
-                    - anyOf:
-                        - type: string
-                          enum:
-                            - auto
-                            - required
-                            - none
-                        - type: object
-                          properties:
-                            name:
-                              type: string
-                            type:
-                              type: string
-                              const: function
-                          required:
-                            - name
-                            - type
+                    - type: string
+                      enum:
+                        - auto
+                        - required
+                        - none
+                    - type: object
+                      properties:
+                        name:
+                          type: string
+                        type:
+                          type: string
+                          const: function
+                      required:
+                        - name
+                        - type
                     - type: "null"
                 tools:
                   anyOf:

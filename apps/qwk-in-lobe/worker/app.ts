@@ -29,6 +29,9 @@ export const createApp = () => {
   const qwksearch = (c: Context) =>
     import('./routes/qwksearch').then(({ qwksearchApp }) => qwksearchApp.fetch(c.req.raw));
   app.all('/api/doc/*', qwksearch);
+  app.get('/api/news/*', qwksearch);
+  app.all('/api/search/engines', qwksearch);
+  app.all('/api/search/engines/*', qwksearch);
   app.post('/api/agent/article-qa', qwksearch);
   app.post('/api/agent/article-followups', qwksearch);
 

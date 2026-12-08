@@ -44,6 +44,11 @@ export type SearchTimeRange = 'day' | 'month' | 'week' | 'year';
 export interface UserSearchOverrides {
   /** Fan-out order. The first `maxCategories` of these actually run. */
   categories?: SearchCategory[];
+  /**
+   * Restrict the fan-out to these search-web-api engine names. Unset means
+   * auto-pick engines for each category.
+   */
+  enabledEngines?: string[];
   /** UI language / region tag handed to the engines as `lang`. */
   language?: string;
   /** Most categories fanned out per query — the request budget for one search. */
@@ -72,12 +77,14 @@ export interface UserSearchOverrides {
  */
 export interface SearchEffectiveSettings extends Omit<
   Required<UserSearchOverrides>,
-  'resultLimit' | 'timeRange'
+  'enabledEngines' | 'resultLimit' | 'timeRange'
 > {
   configured: {
     apiKey: boolean;
     endpoint: boolean;
   };
+  /** `null` means auto-pick engines per category. */
+  enabledEngines: null | string[];
   resultLimit: null | number;
   timeRange: null | SearchTimeRange;
 }
