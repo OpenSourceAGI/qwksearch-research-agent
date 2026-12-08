@@ -45,6 +45,8 @@
  */
 import { type SearchParams } from '@lobechat/types';
 
+import { SEARCH_ENGINE_NAMES } from './engineCatalog';
+
 /**
  * SearXNG category names the fan-out endpoint understands.
  *
@@ -79,6 +81,11 @@ export interface SearchSettings {
   apiKey?: string;
   /** Categories to search when the caller names none, in fan-out order. */
   categories: SearchCategory[];
+  /**
+   * Restrict the fan-out to these engine adapters when set. Unset / empty means
+   * auto-pick engines for each category (legacy QwkSearch default).
+   */
+  enabledEngines?: string[];
   /** Base URL of the fan-out endpoint. Environment-only. */
   endpoint: string;
   /** UI language / region tag handed to the engines as `lang`. */
@@ -100,6 +107,7 @@ export type UserSearchOverrides = Partial<
   Pick<
     SearchSettings,
     | 'categories'
+    | 'enabledEngines'
     | 'language'
     | 'maxCategories'
     | 'publicInstances'
@@ -238,6 +246,28 @@ export const normalizeTimeRange = (value: unknown): SearchTimeRange | undefined 
   return SEARCH_TIME_RANGES.includes(raw as SearchTimeRange) ? (raw as SearchTimeRange) : undefined;
 };
 
+const KNOWN_ENGINES = new Set<string>(SEARCH_ENGINE_NAMES);
+
+/**
+ * Keep only known engine adapter names, deduplicated, in the order given.
+ * An empty list after filtering means "no override" (auto engine selection).
+ */
+export const normalizeEnabledEngines = (value: unknown): string[] | undefined => {
+  const entries = list(value);
+  if (!entries) return undefined;
+
+  const seen = new Set<string>();
+  const engines: string[] = [];
+  for (const entry of entries) {
+    const name = entry.toLowerCase();
+    if (!KNOWN_ENGINES.has(name) || seen.has(name)) continue;
+    seen.add(name);
+    engines.push(name);
+  }
+
+  return engines.length > 0 ? engines : undefined;
+};
+
 /**
  * Validate a language tag's shape and canonicalize its case (`EN-us` → `en-US`)
  * so two spellings of one language do not read as two settings. Region
@@ -308,6 +338,7 @@ export const normalizeSearchOverrides = (
 ): UserSearchOverrides =>
   defined({
     categories: normalizeSearchCategories(overrides.categories),
+    enabledEngines: normalizeEnabledEngines(overrides.enabledEngines),
     language: normalizeSearchLanguage(overrides.language),
     maxCategories: integer(overrides.maxCategories, 1, MAX_MAX_CATEGORIES),
     publicInstances: boolish(overrides.publicInstances),
@@ -392,12 +423,14 @@ export const redactSearchSettings = (
  */
 export interface SearchSettingsSummary extends Omit<
   Required<UserSearchOverrides>,
-  'resultLimit' | 'timeRange'
+  'enabledEngines' | 'resultLimit' | 'timeRange'
 > {
   configured: {
     apiKey: boolean;
     endpoint: boolean;
   };
+  /** `null` means auto-pick engines per category. */
+  enabledEngines: null | string[];
   resultLimit: null | number;
   timeRange: null | SearchTimeRange;
 }
@@ -413,6 +446,7 @@ export const searchSettingsForClient = (settings: SearchSettings): SearchSetting
       // if an operator blanks it.
       endpoint: !!redacted.endpoint,
     },
+    enabledEngines: redacted.enabledEngines?.length ? redacted.enabledEngines : null,
     language: redacted.language,
     maxCategories: redacted.maxCategories,
     publicInstances: redacted.publicInstances,

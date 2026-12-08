@@ -180,6 +180,7 @@ export const DEFAULT_SIDEBAR_ITEMS: string[] = [
   'tasks',
   'resource',
   'docs',
+  'library',
   'recents',
   'project',
   'private',
@@ -192,9 +193,9 @@ export const DEFAULT_SIDEBAR_ITEMS: string[] = [
 ];
 
 /** Items that must stay contiguous in the sidebar list (accordion block).
- * `private` sits above `agent` so workspace users see their personal items
- * first, with the workspace-shared agents right below. */
-export const SIDEBAR_ACCORDION_KEYS = new Set(['recents', 'project', 'private', 'agent']);
+ * `library` is QwkSearch starred articles; `private` sits above `agent` so
+ * workspace users see their personal items first, with shared agents below. */
+export const SIDEBAR_ACCORDION_KEYS = new Set(['library', 'recents', 'project', 'private', 'agent']);
 
 const DEFAULT_BOTTOM_KEYS = new Set(
   DEFAULT_SIDEBAR_ITEMS.slice(DEFAULT_SIDEBAR_ITEMS.indexOf(SIDEBAR_SPACER_ID) + 1),

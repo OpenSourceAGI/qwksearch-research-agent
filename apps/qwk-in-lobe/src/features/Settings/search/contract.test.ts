@@ -85,7 +85,7 @@ describe('client types cover the server contract', () => {
     ]);
   });
 
-  it('names exactly the seven fields the server accepts as overrides', () => {
+  it('names exactly the eight fields the server accepts as overrides', () => {
     // Every key of the summary except `configured` is an editable field, by the
     // server's own `Required<UserSearchOverrides> & { configured }` shape.
     const summary = routeBody({}).effective;
@@ -93,6 +93,7 @@ describe('client types cover the server contract', () => {
 
     expect(editable.sort()).toEqual([
       'categories',
+      'enabledEngines',
       'language',
       'maxCategories',
       'publicInstances',
@@ -114,11 +115,13 @@ describe('client types cover the server contract', () => {
     );
   });
 
-  it('serializes the two optional fields as null rather than omitting them', () => {
-    // "No recency filter" and "no result cap" are values in force, not unset
-    // ones, so the pane must be able to tell them from an absent key.
+  it('serializes the optional fields as null rather than omitting them', () => {
+    // "No recency filter", "no result cap", and "auto engines" are values in
+    // force, not unset ones, so the pane must be able to tell them from an
+    // absent key.
     const { effective } = routeBody({});
 
+    expect(effective.enabledEngines).toBeNull();
     expect(effective.resultLimit).toBeNull();
     expect(effective.timeRange).toBeNull();
   });

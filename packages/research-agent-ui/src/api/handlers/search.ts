@@ -49,6 +49,10 @@ export function createSearchHandler(deps: SearchDeps = {}) {
     const safesearch = searchParams.get("safesearch") === "true";
     const recency = searchParams.get("recency") || undefined;
     const publicInstances = searchParams.get("publicInstances") === "true";
+    const engines = (searchParams.get("engines") || "")
+      .split(",")
+      .map((name) => name.trim())
+      .filter(Boolean);
 
     if (!query) {
       return Response.json({ error: "Query parameter is required" }, { status: 400 });
@@ -59,6 +63,7 @@ export function createSearchHandler(deps: SearchDeps = {}) {
     try {
       let results = await searchWeb(query, {
         category: cat,
+        engines: engines.length ? engines : undefined,
         recency,
         safesearch,
         maxRetries: 6,
@@ -77,6 +82,7 @@ export function createSearchHandler(deps: SearchDeps = {}) {
       if (!hasResults) {
         results = await searchWeb(query, {
           category: cat,
+          engines: engines.length ? engines : undefined,
           recency,
           safesearch,
           maxRetries: 6,

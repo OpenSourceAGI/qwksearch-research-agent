@@ -571,5 +571,6 @@
   "visibilityConfirm.publish.itemLoaded": "改回私人后对方已加载的内容无法收回",
   "visibilityConfirm.publish.itemReversible": "之后可以在同一菜单里改回私人",
   "visibilityConfirm.publish.itemVisible": "工作区所有成员会立即可以看到",
-  "zoom": "缩放"
+  "zoom": "缩放",
+  "tab.qwkLibrary": "收藏库"
 }
