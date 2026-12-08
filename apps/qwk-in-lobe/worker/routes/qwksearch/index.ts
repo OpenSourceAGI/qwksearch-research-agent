@@ -9,6 +9,7 @@
  * - `/api/doc/extraction-settings`   the Extraction settings pane
  * - `/api/doc/search-settings`       the Search & Sources settings pane
  * - `/api/news/trending`             homepage trending-news widget
+ * - `/api/search/engines*`           Search Sources catalog + enabled set
  *
  * `worker/app.ts` imports this module lazily, on the first request to one of
  * these paths, so none of it (the extractors in particular) is evaluated at
@@ -22,6 +23,7 @@ import { getServerFeatureFlagsValue } from '@/config/featureFlags';
 import { articleApp } from './article';
 import { articleAiApp } from './articleAi';
 import { documentsApp } from './documents';
+import { enginesApp } from './engines';
 import { extractionSettingsApp } from './extractionSettings';
 import { favoritesApp } from './favorites';
 import { newsApp } from './news';
@@ -41,5 +43,6 @@ qwksearchApp.route('/', favoritesApp);
 qwksearchApp.route('/', extractionSettingsApp);
 qwksearchApp.route('/', searchSettingsApp);
 qwksearchApp.route('/', newsApp);
+qwksearchApp.route('/', enginesApp);
 
 export default qwksearchApp;
