@@ -5,6 +5,7 @@ import "@/leotabs/extension/background.js"
 import { setupContextMenu } from "@/background/context-menu"
 import { setupAllowCORS } from "@/background/allow-cors"
 import { setupChatHandoff } from "@/background/chat-handoff"
+import { handleReadingXpMessage } from "@/background/reading-xp"
 import { scrapeURLViaOffscreen } from "@/background/offscreen-scraper"
 import { handleInstalled } from "@/lib/welcome"
 import { getOpenInTab, openFullPage, OPEN_IN_TAB_KEY } from "@/lib/extension-settings"
@@ -21,6 +22,9 @@ export default defineBackground(() => {
 
   // Listen for messages from sidepanel and content scripts
   chrome.runtime.onMessage.addListener(function (request, sender, sendResponse) {
+    // Reading-mode XP (session + chrome.storage.local awards).
+    if (handleReadingXpMessage(request, sendResponse)) return true
+
     const { type, url } = request
     // LeoTabs messages carry `action` instead and are answered by its own listener.
     if (!type) return
