@@ -194,5 +194,21 @@
   "settingsHero.desc.service-model": "选择用于回答、总结和命名对话的模型。",
   "settingsHero.desc.stats": "看看你是如何使用 QwkSearch 的。",
   "settingsHero.desc.storage": "导出、导入或清除 QwkSearch 存储的数据。",
-  "settingsHero.eyebrow": "QwkSearch 设置"
+  "settingsHero.eyebrow": "QwkSearch 设置",
+  "article.outline.empty": "这篇文章没有标题。",
+  "article.outline.label": "本页目录",
+  "article.sidebar.label": "文章侧栏",
+  "article.sidebar.outline": "大纲",
+  "article.sidebar.questions": "提问",
+  "home.trending.empty": "暂时没有热门新闻。",
+  "home.trending.error": "无法加载热门新闻。",
+  "home.trending.loading": "正在加载热门新闻…",
+  "home.trending.refresh": "刷新热门新闻",
+  "home.trending.retry": "重试",
+  "home.trending.title": "热门",
+  "library.empty": "在阅读器中收藏文章后会出现在这里。",
+  "library.error": "无法加载收藏库。",
+  "library.loading": "正在加载收藏库…",
+  "library.refresh": "刷新收藏库",
+  "library.title": "收藏库"
 }

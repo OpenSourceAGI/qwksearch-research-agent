@@ -26,6 +26,7 @@ vi.mock('./extractionSettings', () => ({
 vi.mock('./searchSettings', () => ({
   searchSettingsApp: stub('search', 'get', '/api/doc/search-settings'),
 }));
+vi.mock('./news', () => ({ newsApp: stub('news', 'get', '/api/news/trending') }));
 
 const { qwksearchApp } = await import('./index');
 
@@ -44,6 +45,7 @@ describe('qwksearchApp', () => {
     ['/api/doc/favorites', 'GET', 'favorites'],
     ['/api/doc/extraction-settings', 'GET', 'extraction'],
     ['/api/doc/search-settings', 'GET', 'search'],
+    ['/api/news/trending', 'GET', 'news'],
   ])('routes %s to the %s handlers', async (path, method, expected) => {
     const res = await call(path, method);
     expect(res.status).toBe(200);
@@ -55,5 +57,6 @@ describe('qwksearchApp', () => {
     expect((await call('/api/doc/article?url=x')).status).toBe(404);
     expect((await call('/api/doc/documents')).status).toBe(404);
     expect((await call('/api/agent/article-qa', 'POST')).status).toBe(404);
+    expect((await call('/api/news/trending')).status).toBe(404);
   });
 });

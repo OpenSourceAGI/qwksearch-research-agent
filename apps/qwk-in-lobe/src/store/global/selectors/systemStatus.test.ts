@@ -225,6 +225,7 @@ describe('systemStatusSelectors', () => {
         status: { sidebarItems: stored },
       });
       expect(systemStatusSelectors.sidebarItems(null)(s)).toEqual([
+        'library',
         'private',
         'agent',
         'recents',
@@ -243,6 +244,7 @@ describe('systemStatusSelectors', () => {
     it('should preserve a canonically-positioned spacer', () => {
       const stored = [
         'pages',
+        'library',
         'project',
         'recents',
         'private',
@@ -283,6 +285,7 @@ describe('systemStatusSelectors', () => {
       expect(systemStatusSelectors.sidebarItems(null)(s)).toEqual([
         'tasks',
         'pages',
+        'library',
         'recents',
         'project',
         'private',
@@ -308,6 +311,7 @@ describe('systemStatusSelectors', () => {
       expect(items).toContain('community');
       expect(items).toContain('resource');
       expect(items).toContain('memory');
+      expect(items).toContain('library');
       // accordion block is flush against the spacer, in stored order
       expect(items[spacerIdx - 3]).toBe('agent');
       expect(items[spacerIdx - 2]).toBe('recents');
@@ -331,6 +335,7 @@ describe('systemStatusSelectors', () => {
         'tasks',
         'resource',
         'docs',
+        'library',
         'private',
         'agent',
         'recents',
@@ -354,6 +359,7 @@ describe('systemStatusSelectors', () => {
         'tasks',
         'resource',
         'docs',
+        'library',
         'private',
         'recents',
         'project',

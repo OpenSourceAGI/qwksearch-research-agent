@@ -194,5 +194,21 @@
   "settingsHero.desc.service-model": "Pick the models that answer, summarize and name your chats.",
   "settingsHero.desc.stats": "A look at how you have been using QwkSearch.",
   "settingsHero.desc.storage": "Export, import or clear the data stored by QwkSearch.",
-  "settingsHero.eyebrow": "QwkSearch settings"
+  "settingsHero.eyebrow": "QwkSearch settings",
+  "article.outline.empty": "No headings in this article.",
+  "article.outline.label": "On this page",
+  "article.sidebar.label": "Article sidebar",
+  "article.sidebar.outline": "Outline",
+  "article.sidebar.questions": "Questions",
+  "home.trending.empty": "No trending stories right now.",
+  "home.trending.error": "Could not load trending news.",
+  "home.trending.loading": "Loading trending news…",
+  "home.trending.refresh": "Refresh trending news",
+  "home.trending.retry": "Retry",
+  "home.trending.title": "Trending",
+  "library.empty": "Star an article in the reader to save it here.",
+  "library.error": "Could not load your library.",
+  "library.loading": "Loading library…",
+  "library.refresh": "Refresh library",
+  "library.title": "Library"
 }
