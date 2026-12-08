@@ -11,11 +11,14 @@ declare global {
 }
 
 import { extractContentAndCite } from "../../../packages/extract-webpage/src/html-to-content/html-to-content";
+import { setupReadingXpForArticle } from "./reading-xp-ui";
+
+let disposeReadingXp: (() => void) | null = null;
 
 export function setupReadModeView() {
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "activateReadingMode") {
-      toggleReadingMode();
+      void toggleReadingMode();
       sendResponse({ success: true });
     }
   });
@@ -57,7 +60,7 @@ export async function toggleReadingMode() {
     return;
   }
 
-  const { title, author_short, author_cite, date, source, html } = article;
+  const { title, author_short, author_cite, date, source, html, metrics } = article;
 
   const cite = author_cite;
 
@@ -89,7 +92,7 @@ export async function toggleReadingMode() {
 
   overlay.innerHTML = `
     <div style="display:flex;flex-direction:row;height:100vh;overflow:hidden;background:linear-gradient(120deg,#f8fafc 0%,#e2e8f0 100%)">
-      <div id="reading-mode-controls" style="width:110px;min-width:90px;max-width:140px;overflow-y:auto;color:#000;background:linear-gradient(to bottom,#f1f5f9,#e2e8f0);padding:20px;box-shadow:2px 0 8px rgba(0,0,0,0.05);border-right:1px solid #e2e8f0"></div>
+      <div id="reading-mode-controls" style="width:168px;min-width:148px;max-width:200px;overflow-y:auto;color:#000;background:linear-gradient(to bottom,#f1f5f9,#e2e8f0);padding:16px 12px;box-shadow:2px 0 8px rgba(0,0,0,0.05);border-right:1px solid #e2e8f0"></div>
       <div id="readability-content" style="flex:1;overflow-y:auto;padding:60px 0;background:transparent">
         <div style="max-width:48rem;margin:40px 15vw;font-family:Georgia,serif;font-size:1.125rem;line-height:1.75;background:rgba(255,255,255,0.9);border-radius:1rem;box-shadow:0 8px 32px rgba(60,72,88,0.1);padding:3rem 2.5rem;border:1px solid #e2e8f0">
           <div contenteditable style="color:#6b7280;margin-bottom:1rem;font-size:0.875rem;letter-spacing:0.05em;font-style:italic">
@@ -113,13 +116,30 @@ export async function toggleReadingMode() {
   document.body.appendChild(overlay);
 
   document.getElementById("close-reading-overlay")!.onclick = () => {
+    disposeReadingXp?.();
+    disposeReadingXp = null;
     overlay.remove();
   };
 
   // Add text selection handler for markup
-  document
-    .getElementById("readability-content")
-    ?.addEventListener("mouseup", handleTextSelection);
+  const scrollRoot = document.getElementById("readability-content");
+  scrollRoot?.addEventListener("mouseup", handleTextSelection);
+
+  const controls = document.getElementById("reading-mode-controls");
+  if (controls && scrollRoot && metrics) {
+    disposeReadingXp?.();
+    disposeReadingXp = null;
+    void setupReadingXpForArticle({
+      overlay,
+      controls,
+      scrollRoot,
+      url,
+      title: title || document.title || url,
+      metrics,
+    }).then((dispose) => {
+      disposeReadingXp = dispose;
+    });
+  }
 
   document.body.setAttribute("style", "");
   document.documentElement.setAttribute("style", "");
