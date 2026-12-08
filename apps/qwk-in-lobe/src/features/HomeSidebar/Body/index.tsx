@@ -24,6 +24,8 @@ import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 import { isModifierClick } from '@/utils/navigation';
 
+import LibrarySection from '@/features/QwkSearch/Library';
+
 import Agent from './Agent';
 import { openCustomizeSidebarModal } from './CustomizeSidebarModal';
 import Private from './Private';
@@ -33,6 +35,7 @@ import { useSyncWorkspaceSidebarPreference } from './useSyncWorkspaceSidebarPref
 export enum GroupKey {
   Agent = 'agent',
   Community = 'community',
+  Library = 'library',
   Pages = 'pages',
   Private = 'private',
   Project = 'project',
@@ -41,6 +44,7 @@ export enum GroupKey {
 }
 
 const ACCORDION_KEYS = new Set<string>([
+  GroupKey.Library,
   GroupKey.Project,
   GroupKey.Recents,
   GroupKey.Agent,
@@ -53,6 +57,7 @@ const HEADER_KEYS = new Set<string>(['home', 'search']);
 
 const accordionComponents: Record<string, (key: string) => ReactElement> = {
   [GroupKey.Agent]: (key) => <Agent itemKey={key} key={key} />,
+  [GroupKey.Library]: (key) => <LibrarySection itemKey={key} key={key} />,
   [GroupKey.Private]: (key) => <Private itemKey={key} key={key} />,
   [GroupKey.Project]: (key) => <Project itemKey={key} key={key} />,
   [GroupKey.Recents]: (key) => <Recents itemKey={key} key={key} />,

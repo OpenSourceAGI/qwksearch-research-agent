@@ -615,6 +615,7 @@ export default {
   'tab.memory': 'Memory',
   'tab.pages': 'Pages',
   'tab.qwkDocs': 'Docs',
+  'tab.qwkLibrary': 'Library',
   'tab.resource': 'Resources',
   'tab.search': 'Search',
   'tab.setting': 'Settings',

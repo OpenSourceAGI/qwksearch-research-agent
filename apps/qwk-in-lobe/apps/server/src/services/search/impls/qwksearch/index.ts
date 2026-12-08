@@ -172,6 +172,11 @@ export class QwkSearchImpl implements SearchServiceImpl {
     // rather than spelling out the default in every request.
     if (settings.safeSearch) url.searchParams.set('safesearch', 'true');
     if (settings.publicInstances) url.searchParams.set('publicInstances', 'true');
+    // Prefer the user's Search Sources picks when set; upstream may ignore this
+    // until the fan-out handler forwards `engines` into searchWeb.
+    if (settings.enabledEngines?.length) {
+      url.searchParams.set('engines', settings.enabledEngines.join(','));
+    }
 
     return url;
   }

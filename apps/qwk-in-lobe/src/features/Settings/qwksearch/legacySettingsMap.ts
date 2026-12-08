@@ -149,14 +149,15 @@ export const LEGACY_SETTINGS_SECTIONS: readonly LegacySection[] = [
     engineFeatures: ['search'],
     engineTabs: [SettingsTabs.Search],
     gaps: [
-      'The engine pane selects *categories*; the legacy pane selects *individual engines within a category*, listed from GET /api/search/engines with favicons and descriptions. No per-engine override exists in UserSearchOverrides.',
-      'No engine equivalent for the live health check: GET /api/search/engines/status and POST /api/search/engines/test run a probe query per engine and disable the ones that fail.',
+      'Live health probe (POST /api/search/engines/test) is not ported — enabling/disabling engines persists, but there is no probe-and-disable-broken button yet.',
+      'Upstream fan-out must honor the `engines` query param for restrictions to take effect end-to-end; QwkSearchImpl already forwards enabledEngines when set.',
     ],
     key: 'searchEngines',
     legacyComponent: 'apps/qwksearch-web/components/Settings/Sections/SearchEngines.tsx',
     name: 'Search Sources',
     status: 'partial',
-    stores: 'Worker A: /api/search/engines, /api/search/engines/status, /api/search/engines/test',
+    stores:
+      'Lobe Worker: GET /api/search/engines (catalog), GET/POST /api/search/engines/status → UserSearchOverrides.enabledEngines',
   },
   {
     engineFeatures: ['search', 'extraction'],

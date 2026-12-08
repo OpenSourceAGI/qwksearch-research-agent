@@ -90,6 +90,26 @@ describe('ArticlePanel', () => {
     expect(screen.getByText('article.wordCount')).toBeTruthy();
     expect(screen.getByText('article.via.scraper')).toBeTruthy();
     expect(screen.getByTestId('markdown').textContent).toContain('# Extracted body');
+    expect(screen.getByRole('tab', { name: 'article.sidebar.questions' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'article.sidebar.outline' })).toBeTruthy();
+  });
+
+  it('shows the outline rail when the Outline tab is selected', () => {
+    resetStore({
+      article: {
+        content: '# Extracted body\n\n## Second heading\n',
+        title: 'A headline',
+        url: 'https://example.com/a',
+      },
+      url: 'https://example.com/a',
+    });
+
+    render(<ArticlePanel />);
+    fireEvent.click(screen.getByRole('tab', { name: 'article.sidebar.outline' }));
+
+    expect(screen.getByRole('navigation', { name: 'article.outline.label' })).toBeTruthy();
+    expect(screen.getByText('Extracted body')).toBeTruthy();
+    expect(screen.getByText('Second heading')).toBeTruthy();
   });
 
   it('renders stored questions, answers and follow-up suggestions', () => {

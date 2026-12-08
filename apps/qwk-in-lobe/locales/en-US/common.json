@@ -571,5 +571,6 @@
   "visibilityConfirm.publish.itemLoaded": "After switching back, content others have already loaded can’t be pulled back",
   "visibilityConfirm.publish.itemReversible": "You can switch it back to private later from the same menu",
   "visibilityConfirm.publish.itemVisible": "All workspace members will see this immediately",
-  "zoom": "Zoom"
+  "zoom": "Zoom",
+  "tab.qwkLibrary": "Library"
 }

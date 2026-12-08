@@ -377,6 +377,7 @@ describe('searchSettingsForClient', () => {
     expect(Object.keys(summary).toSorted()).toEqual([
       'categories',
       'configured',
+      'enabledEngines',
       'language',
       'maxCategories',
       'publicInstances',
@@ -386,13 +387,15 @@ describe('searchSettingsForClient', () => {
     ]);
   });
 
-  it('serializes the two optional fields as null, not as absent', () => {
+  it('serializes the optional fields as null, not as absent', () => {
     // Absent means "inherit" everywhere else in this seam; "no recency filter"
-    // is a value in force.
+    // / auto engines are values in force.
+    expect(summary.enabledEngines).toBeNull();
     expect(summary.resultLimit).toBeNull();
     expect(summary.timeRange).toBeNull();
     // `undefined` would have been dropped by the route's own JSON encoding.
     expect(JSON.stringify(summary)).toContain('"timeRange":null');
+    expect(JSON.stringify(summary)).toContain('"enabledEngines":null');
   });
 
   it('reports what is actually in force when it is set', () => {

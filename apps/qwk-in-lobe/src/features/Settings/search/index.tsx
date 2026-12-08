@@ -1,9 +1,11 @@
 'use client';
 
+import { Flexbox } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
 import SettingHeader from '@/features/Settings/features/SettingHeader';
 
+import SearchEnginesPanel from './engines/SearchEnginesPanel';
 import SearchForm from './features/SearchForm';
 
 interface PageProps {
@@ -19,6 +21,9 @@ const Page = ({ showSettingHeader = true }: PageProps) => {
         <SettingHeader description={t('search.description')} title={t('search.title')} />
       )}
       <SearchForm />
+      <Flexbox paddingBlock={8}>
+        <SearchEnginesPanel />
+      </Flexbox>
     </>
   );
 };

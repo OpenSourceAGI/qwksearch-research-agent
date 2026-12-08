@@ -18,6 +18,9 @@ import { authSelectors } from '@/store/user/slices/auth/selectors';
 
 import { isAcceptancePortalView } from './acceptancePortalView';
 import { isHomeMinimalLayout } from './CustomizeModal/config';
+import QwkHomeWidgets from '@/features/QwkSearch/HomeWidgets/QwkHomeWidgets';
+import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
+
 import HomeHeader from './HomeHeader';
 import HomeModeContent from './HomeModeContent';
 import HomePortrait from './HomePortrait';
@@ -298,6 +301,7 @@ const styles = createStaticStyles(({ css }) => ({
 
 const Home = memo(() => {
   const isLogin = useUserStore(authSelectors.isLogin);
+  const enableQwkSearch = useServerConfigStore((s) => featureFlagsSelectors(s).enableQwkSearch);
   const showHomeRail = useGlobalStore(systemStatusSelectors.showHomeRail);
   const showHomePortrait = useGlobalStore(systemStatusSelectors.showHomePortrait);
   const hiddenWidgets = useGlobalStore(systemStatusSelectors.hiddenHomeWidgets);
@@ -390,6 +394,11 @@ const Home = memo(() => {
         gap={24}
       >
         <Flexbox className={styles.inputArea} gap={12}>
+          {enableQwkSearch && (
+            <Suspense fallback={null}>
+              <QwkHomeWidgets />
+            </Suspense>
+          )}
           <InputArea
             showNewModelShortcuts
             inputValue={inputValue}
@@ -398,6 +407,11 @@ const Home = memo(() => {
             onModeChange={setMode}
           />
         </Flexbox>
+        {enableQwkSearch && (
+          <Suspense fallback={null}>
+            <QwkHomeWidgets variant={'news'} />
+          </Suspense>
+        )}
         <HomeModeContent
           inlineRail={railCollapsed && isLogin}
           mode={mode}
