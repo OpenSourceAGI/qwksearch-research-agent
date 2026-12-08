@@ -1,0 +1,9 @@
+---
+description: Remind agents to load the matching package skill before editing libraries
+globs: packages/**
+alwaysApply: false
+---
+
+Before editing a workspace package, read `.agents/skills/<name>/SKILL.md` (and
+`API.md` when present). Update that skill in the same PR when public behaviour
+changes. Per-package agent notes: `docs/agents/packages/<name>/AGENTS.md`.
