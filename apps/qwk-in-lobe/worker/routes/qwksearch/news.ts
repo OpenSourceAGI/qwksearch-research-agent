@@ -1,33 +1,21 @@
 /**
  * Trending news for the QwkSearch homepage widget (`GET /api/news/trending`).
  *
- * Uses `trending-news-api/server` when a News API key is configured; otherwise
- * proxies to qwksearch.com so the widget still works on a fresh deploy. The
- * `hckrnews` / `hckr` sources never need a key and are served locally.
+ * Proxies to qwksearch.com so the Worker never bundles `trending-news-api/server`
+ * (and its cheerio dependency) into the Cloudflare isolate. The React widget
+ * still uses `trending-news-api` on the client against this same-origin path.
  */
 import { Hono } from 'hono';
-import { handleTrendingNewsRequest } from 'trending-news-api/server';
 
 export const newsApp = new Hono();
 
-const QWKSEARCH_NEWS_FALLBACK = 'https://qwksearch.com/api/news/trending';
-
-const newsApiKey = () =>
-  process.env.THENEWSAPI_KEY || process.env.NEWS_API_KEY || process.env.THE_NEWS_API_KEY;
+const QWKSEARCH_NEWS_UPSTREAM = 'https://qwksearch.com/api/news/trending';
 
 newsApp.get('/api/news/trending', async (c) => {
   const url = new URL(c.req.url);
-  const source = url.searchParams.get('source');
-  const apiKey = newsApiKey();
-
-  // Keyless Hacker News sources always run in-process.
-  if (source === 'hckrnews' || source === 'hckr' || apiKey) {
-    return handleTrendingNewsRequest(c.req.raw, { apiKey });
-  }
-
-  // No News API key → proxy the Wikipedia+News daily list from qwksearch.com.
-  const upstream = new URL(QWKSEARCH_NEWS_FALLBACK);
+  const upstream = new URL(QWKSEARCH_NEWS_UPSTREAM);
   upstream.search = url.search;
+
   try {
     const response = await fetch(upstream.toString(), {
       headers: { Accept: 'application/json' },
