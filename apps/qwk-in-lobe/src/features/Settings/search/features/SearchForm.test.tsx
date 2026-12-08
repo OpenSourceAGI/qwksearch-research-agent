@@ -37,6 +37,7 @@ const response = (
   effective: {
     categories: ['general'],
     configured: { apiKey: false, endpoint: true },
+    enabledEngines: null,
     language: 'en-US',
     maxCategories: 3,
     publicInstances: false,
