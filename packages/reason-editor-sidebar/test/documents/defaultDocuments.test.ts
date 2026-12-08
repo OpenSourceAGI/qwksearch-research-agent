@@ -5,6 +5,13 @@ const parse = (html: string) =>
   new DOMParser().parseFromString(html, "text/html").body;
 
 describe("defaultDocuments", () => {
+  it("ships a single top-level user guide and no sample folders", () => {
+    expect(defaultDocuments).toHaveLength(1);
+    expect(defaultDocuments[0].title).toBe("QwkSearch User Guide");
+    expect(defaultDocuments[0].parentId).toBeNull();
+    expect(defaultDocuments.some((doc) => doc.isFolder)).toBe(false);
+  });
+
   it("gives every document a unique id", () => {
     const ids = defaultDocuments.map((doc) => doc.id);
     expect(new Set(ids).size).toBe(ids.length);
