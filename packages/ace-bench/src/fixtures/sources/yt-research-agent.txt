@@ -1,0 +1,1 @@
+A research agent searches, extracts articles, cites sources and drafts an outline. The extraction benchmark ensures regressions in title author date or body text are caught before release. Fixture mode keeps continuous integration deterministic.

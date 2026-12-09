@@ -1,0 +1,47 @@
+---
+title: ACE-BENCH
+description: Article & Cite Extraction Benchmark — Vitest fixtures for webpage, PDF and YouTube extraction plus QwkSearch cite search.
+icon: FlaskConical
+---
+
+**ACE-BENCH** (Article & Cite Extraction Benchmark) is the Vitest suite that
+guards extraction quality for the packages behind [extract.js.org](/docs).
+
+It lives in `packages/ace-bench` and ships **50 fixtures**:
+
+| Kind | Count | What it checks |
+| --- | --- | --- |
+| Web articles | 20 | Title, author, date, source, body text (boilerplate stripped) |
+| PDF papers | 10 | Citation metadata and abstract / section text from PDF-like HTML |
+| YouTube | 10 | Transcript content wrapped as a citable article |
+| Cite search | 10 | Resolving a bibliographic query through QwkSearch `agentSearch` |
+
+## Why a dedicated package
+
+Unit tests inside `extract-webpage` / `extract-cite` cover algorithms. ACE-BENCH
+covers **end-to-end expectations on realistic URLs**: the strings researchers
+actually need in a citation and the article body. Soft substring matchers tolerate
+harmless formatting drift without weakening the assertions that matter.
+
+## Run it
+
+```bash
+cd packages/ace-bench
+bun run test          # fixture-backed, deterministic CI
+bun run test:live     # live URLs + QwkSearch API
+```
+
+Root `bun run test` includes the package via the Vitest project registry.
+
+## Modes
+
+- **Fixture mode (default)** — reads HTML / transcript snapshots under
+  `src/fixtures/sources/` and returns catalogued mock search hits. No network.
+- **Live mode** — set `ACE_BENCH_LIVE=1`. Extraction calls `extractContent(url)`;
+  cite-search calls QwkSearch `agentSearch`. See [Live API](/docs/ace-bench/live-api).
+
+## Next
+
+- [Fixture catalog](/docs/ace-bench/fixtures) — schema and how to add cases
+- [Live QwkSearch cite search](/docs/ace-bench/live-api) — env vars and hooks
+- Package README: `packages/ace-bench/README.md`
