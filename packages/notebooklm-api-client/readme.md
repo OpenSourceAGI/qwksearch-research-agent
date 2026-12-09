@@ -92,7 +92,9 @@ Auth cookies are stored in the container's Durable Object storage and injected o
 Dedicated Workers project name: **`notebooklm-api-demo`**
 (`wrangler.jsonc`). Expected URL: `https://notebooklm-api-demo.<account>.workers.dev`.
 
-1. Set secrets:
+**Docs:** [Fumadocs site](./site) · Help Docs [`/docs/notebooklm`](https://qwksearch.com/docs/notebooklm) · live [admin panel](https://notebooklm-api-demo.vtempest.workers.dev/admin)
+
+1. Set secrets (same names for Cursor / `.dev.vars` — see `.dev.vars.example`):
    ```bash
    bunx wrangler secret put API_TOKEN
    bunx wrangler secret put GOOGLE_EMAIL

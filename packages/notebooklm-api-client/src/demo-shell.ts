@@ -1,13 +1,19 @@
 /**
  * Workers-only demo surface for `notebooklm-api-demo`.
  *
- * The production entry (`src/index.ts`) needs a Cloudflare Container
- * (NotebookRunner) plus Browser Rendering. Until Containers can be
- * provisioned for this Worker, this shell documents the API and
- * validates Bearer auth so the dedicated `*.workers.dev` instance is live.
- *
- * Full deploy: `bunx wrangler deploy` (builds Dockerfile + binds BROWSER).
+ * Full product entry: `src/index.ts` (Container + Browser).
+ * This shell keeps a dedicated `*.workers.dev` URL live with GET info,
+ * `/admin` login UI, and `/docs` pointers until Containers can be attached.
  */
+
+import {
+  DOCS_ADMIN_GUIDE,
+  DOCS_DEPLOY,
+  DOCS_HELP,
+  LIVE_ORIGIN,
+  adminPageHtml,
+  docsPageHtml,
+} from "./ui-pages";
 
 export interface Env {
   API_TOKEN?: string;
@@ -35,6 +41,16 @@ function json(data: unknown, status = 200): Response {
   });
 }
 
+function html(body: string, status = 200): Response {
+  return new Response(body, {
+    status,
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "access-control-allow-origin": "*",
+    },
+  });
+}
+
 function info(env: Env) {
   return {
     service: "notebooklm-api-demo",
@@ -42,7 +58,15 @@ function info(env: Env) {
     mode: "workers-shell",
     status: "live",
     note:
-      "This dedicated Worker is up. Container-backed actions (list/create/ask/summarize/delete) and Puppeteer login need the NotebookRunner container + BROWSER binding from `wrangler deploy` with Docker. See package readme.",
+      "Workers shell is live. Full Container + Browser needs `bunx wrangler deploy` (Docker). Admin: /admin. Fumadocs: " +
+      DOCS_HELP,
+    admin: `${LIVE_ORIGIN}/admin`,
+    docs: {
+      fumadocs: DOCS_HELP,
+      admin_login_guide: DOCS_ADMIN_GUIDE,
+      deploy_secrets: DOCS_DEPLOY,
+      local_path: "/docs",
+    },
     auth: {
       required: true,
       header: "Authorization: Bearer <API_TOKEN>",
@@ -56,7 +80,7 @@ function info(env: Env) {
       GOOGLE_EMAIL: "secret (login)",
       GOOGLE_PASSWORD: "secret (login)",
     },
-    docs: "https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/notebooklm-api-client",
+    secret_names: ["API_TOKEN", "GOOGLE_EMAIL", "GOOGLE_PASSWORD"],
   };
 }
 
@@ -66,8 +90,16 @@ export default {
       return new Response(null, { headers: CORS });
     }
 
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+
     if (request.method === "GET") {
-      return json(info(env));
+      if (path === "/admin") return html(adminPageHtml());
+      if (path === "/docs" || path === "/docs/index") return html(docsPageHtml());
+      if (path === "/" || path === "/api" || path === "/health") {
+        return json(info(env));
+      }
+      return json({ error: "Not found", paths: ["/", "/admin", "/docs"] }, 404);
     }
 
     if (request.method !== "POST") {
@@ -79,7 +111,7 @@ export default {
         {
           error: "API_TOKEN secret not set",
           detail:
-            "Set with: bunx wrangler secret put API_TOKEN -c wrangler.jsonc",
+            "bunx wrangler secret put API_TOKEN  (see /docs → deploy guide)",
         },
         503,
       );
@@ -113,8 +145,10 @@ export default {
         error: "Container not provisioned on this demo instance",
         action: body.action,
         detail:
-          "notebooklm-api-demo is currently the Workers shell. Redeploy with `bunx wrangler deploy` from packages/notebooklm-api-client (Docker required) to attach NotebookRunner + BROWSER and enable this action.",
+          "notebooklm-api-demo is the Workers shell. Redeploy with `bunx wrangler deploy` (Docker) to attach NotebookRunner + BROWSER. Admin UI: /admin. Guide: " +
+          DOCS_ADMIN_GUIDE,
         mode: "workers-shell",
+        docs: DOCS_HELP,
       },
       501,
     );

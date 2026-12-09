@@ -41,9 +41,13 @@
       "tag": "v1",
       "new_sqlite_classes": ["NotebookRunner"]
     }
-  ]
-  // Secrets (set after first deploy; never commit):
+  ],
+  // Validated on deploy / wrangler types. Set with:
   //   bunx wrangler secret put API_TOKEN
   //   bunx wrangler secret put GOOGLE_EMAIL
   //   bunx wrangler secret put GOOGLE_PASSWORD
+  // Same names for Cursor env secrets and .dev.vars (see .dev.vars.example).
+  "secrets": {
+    "required": ["API_TOKEN", "GOOGLE_EMAIL", "GOOGLE_PASSWORD"]
+  }
 }

@@ -43,6 +43,10 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      # Wrangler auth (either token OR global key+email). Account id scopes the deploy.
+      # Worker runtime secrets (API_TOKEN, GOOGLE_EMAIL, GOOGLE_PASSWORD) must already
+      # exist on the Worker — wrangler.jsonc lists them under secrets.required.
+      # Set once: bunx wrangler secret put API_TOKEN|GOOGLE_EMAIL|GOOGLE_PASSWORD
       - name: Deploy Worker with Wrangler
         env:
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}

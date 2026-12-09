@@ -1,0 +1,52 @@
+---
+title: "Deploy & secrets"
+description: "Wrangler bindings, required secret names for Cloudflare / Cursor / GitHub Actions, and CI."
+icon: "Rocket"
+---
+
+Dedicated Workers project name: **`notebooklm-api-demo`**.
+
+Expected URL: `https://notebooklm-api-demo.<account>.workers.dev`  
+Live account subdomain: [notebooklm-api-demo.vtempest.workers.dev](https://notebooklm-api-demo.vtempest.workers.dev)
+
+## Bindings (wrangler.jsonc)
+
+| Binding | Kind | Purpose |
+| --- | --- | --- |
+| `NOTEBOOK_RUNNER` | Durable Object / Container | Python `notebooklm-py` sandbox (`NotebookRunner`) |
+| `BROWSER` | Browser Rendering | Puppeteer Google login |
+| `API_TOKEN` | secret | Bearer auth for every `POST` |
+| `GOOGLE_EMAIL` | secret | Google account for login |
+| `GOOGLE_PASSWORD` | secret | Google password for login |
+
+Declared in `packages/notebooklm-api-client/wrangler.jsonc` with `secrets.required` so deploy fails closed if secrets are missing.
+
+Workers-only shell (no Container/Browser): `wrangler.demo-shell.jsonc` — documents the API and hosts `/admin` UI; actions return `501` until a full deploy.
+
+## Secret names (use the same everywhere)
+
+| Name | Cloudflare Worker secret | GitHub Actions | Cursor Cloud / env |
+| --- | --- | --- | --- |
+| `API_TOKEN` | `wrangler secret put API_TOKEN` | set on Worker (not usually a repo secret) | optional app secret `API_TOKEN` |
+| `GOOGLE_EMAIL` | `wrangler secret put GOOGLE_EMAIL` | same | optional `GOOGLE_EMAIL` |
+| `GOOGLE_PASSWORD` | `wrangler secret put GOOGLE_PASSWORD` | same | optional `GOOGLE_PASSWORD` |
+| `CLOUDFLARE_API_TOKEN` | — | Actions secret for Wrangler | env for local/agent `wrangler deploy` |
+| `CLOUDFLARE_API_KEY` + `CLOUDFLARE_EMAIL` | — | alternate Global Key auth (existing deploy workflows) | — |
+| `CLOUDFLARE_ACCOUNT_ID` | — | Actions secret | — |
+
+Local templates: `packages/notebooklm-api-client/.dev.vars.example` (copy to `.dev.vars`, never commit).
+
+## Deploy
+
+```bash
+cd packages/notebooklm-api-client
+bun install
+# Docker required for the container image
+bunx wrangler deploy
+```
+
+CI: `.github/workflows/notebooklm-api-demo-deploy.yml` runs on pushes to `master` that touch the package (uses the same `CLOUDFLARE_*` secrets as the apps Workers deploy workflow).
+
+## Admin login after deploy
+
+Follow [Admin login](/docs/notebooklm/admin-login).

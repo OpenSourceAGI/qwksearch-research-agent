@@ -1,0 +1,8 @@
+{
+  "title": "NotebookLM",
+  "pages": [
+    "index",
+    "admin-login",
+    "deploy"
+  ]
+}

@@ -13,5 +13,9 @@
     "enabled": true,
     "head_sampling_rate": 1,
     "logs": { "enabled": true, "invocation_logs": true, "persist": true }
+  },
+  // Shell only needs Bearer auth; Google secrets apply after full deploy.
+  "secrets": {
+    "required": ["API_TOKEN"]
   }
 }

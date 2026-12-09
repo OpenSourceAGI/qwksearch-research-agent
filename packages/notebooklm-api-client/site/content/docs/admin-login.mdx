@@ -1,0 +1,81 @@
+---
+title: "Admin login"
+description: "Step-by-step: connect NotebookLM with Google via the demo admin panel (and 2FA)."
+icon: "LogIn"
+---
+
+The demo Worker stores a Google session for the Python container. You do **not** paste cookies by hand — the Worker drives Google sign-in with Cloudflare Browser Rendering, using secrets `GOOGLE_EMAIL` and `GOOGLE_PASSWORD`.
+
+## Before you start
+
+1. Deploy the **full** Worker (`bunx wrangler deploy` from `packages/notebooklm-api-client`) so `BROWSER` and `NOTEBOOK_RUNNER` are bound. The Workers-only shell returns `501` for `login` until then — see [Deploy & secrets](/docs/deploy).
+2. Set secrets (values never go in git):
+
+```bash
+cd packages/notebooklm-api-client
+bunx wrangler secret put API_TOKEN
+bunx wrangler secret put GOOGLE_EMAIL
+bunx wrangler secret put GOOGLE_PASSWORD
+```
+
+3. Open the admin panel: [https://notebooklm-api-demo.vtempest.workers.dev/admin](https://notebooklm-api-demo.vtempest.workers.dev/admin)
+
+## Steps
+
+<Steps>
+<Step>
+
+### Open the admin panel
+
+Go to **`/admin`** on the demo Worker. You need the same **API token** you set as `API_TOKEN` (Bearer secret). Paste it into the **API token** field — it stays in the browser for this session only and is sent as `Authorization: Bearer …`.
+
+</Step>
+<Step>
+
+### Start login
+
+Click **Log in to NotebookLM**. The Worker launches a headless browser, opens NotebookLM / Google, and types the email and password from Worker secrets.
+
+If Google only asks for password (no 2FA), wait for a success response: `Login complete, auth stored for container`.
+
+</Step>
+<Step>
+
+### Handle 2FA when prompted
+
+If the response says 2FA is required (or login fails at a code screen), open your authenticator / SMS, copy the code, paste it into **Security code**, and click **Submit 2FA code**. That sends `{"action":"login","securityCode":"…"}`.
+
+</Step>
+<Step>
+
+### Confirm the session
+
+Call **List notebooks** on the same page (or `POST` with `{"action":"list"}`). A JSON notebook list means the container has the stored auth. Re-run login whenever Google sessions expire.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| `401 Unauthorized` | Wrong API token — must match `API_TOKEN` exactly. |
+| `501` / Container not provisioned | Still on the Workers shell. Full `wrangler deploy` with Docker. |
+| Login fails at password | Google showed CAPTCHA or device prompt; only email → password → optional TOTP is automated. |
+| Actions fail after idle | Container sleeps after 5 minutes; cold start is normal. Re-login if auth expired. |
+
+## Curl equivalent
+
+```bash
+# First pass
+curl -X POST https://notebooklm-api-demo.vtempest.workers.dev \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -H "content-type: application/json" \
+  -d '{"action":"login"}'
+
+# 2FA
+curl -X POST https://notebooklm-api-demo.vtempest.workers.dev \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -H "content-type: application/json" \
+  -d '{"action":"login","securityCode":"123456"}'
+```

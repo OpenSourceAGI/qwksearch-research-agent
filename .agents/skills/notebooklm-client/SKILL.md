@@ -76,6 +76,8 @@ container action shells out to the `notebooklm-py` CLI. `NotebookRunner` sets
 | First request after idle is slow | The container sleeps after 5 minutes and cold-starts. Expected; keep a warm ping if it matters. |
 | Concurrent users see each other's notebooks | `idFromName("default")` pins everything to one container and one Google account. Derive the name per user to isolate them. |
 | Need a dedicated demo Worker | Deploy with committed `wrangler.jsonc` (`name`: `notebooklm-api-demo`). Workers-only shell: `wrangler.demo-shell.jsonc` (no Container/Browser). |
-| Container / Browser missing on the live demo | Shell mode returns GET service info and POST `501` for actions. Full `bunx wrangler deploy` (Docker) attaches `NOTEBOOK_RUNNER` + `BROWSER`. |
+| Container / Browser missing on the live demo | Shell mode returns GET service info, `/admin` UI, `/docs` links; POST actions return `501`. Full `bunx wrangler deploy` (Docker) attaches `NOTEBOOK_RUNNER` + `BROWSER`. |
+| How do users log in? | Open `/admin` on the Worker (or follow Help Docs [Admin login](https://qwksearch.com/docs/notebooklm/admin-login)). Secrets: `API_TOKEN`, `GOOGLE_EMAIL`, `GOOGLE_PASSWORD`. |
+| Fumadocs pages | Package `site/` + `qwksearch-help-docs` `/docs/notebooklm` (overview, admin-login, deploy). |
 | `wrangler dev` fails to start the container | Cloudflare Containers builds the image locally — Docker must be running. |
 | Credentials in plain env | `GOOGLE_PASSWORD` and `API_TOKEN` must be `wrangler secret`s, never committed vars. |
