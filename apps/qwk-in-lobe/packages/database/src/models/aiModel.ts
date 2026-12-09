@@ -1,4 +1,5 @@
 import { and, asc, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
+import { chunk } from 'es-toolkit/compat';
 import type {
   AiModelConfig,
   AiModelReasoningConfig,
@@ -15,6 +16,71 @@ import type { LobeChatDatabase } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 const IMAGE_MODEL_SUFFIX = ':image';
+
+/**
+ * Postgres caps bind parameters at 65535. Each upserted row can bind ~22
+ * columns, so a single INSERT of a large OpenRouter catalog (~500–2000+
+ * models) can blow the limit and/or time out on guest sync. Chunk so params
+ * stay well under ~30k: 500 rows × 22 ≈ 11k.
+ */
+export const AI_MODEL_UPSERT_BATCH_SIZE = 500;
+
+const stableJson = (value: unknown) => JSON.stringify(value ?? null);
+
+/**
+ * True when writing `incoming` would not change provider-synced columns on
+ * `existing` (displayName fill of a NULL slot included). Used to skip a full
+ * catalog rewrite on repeat page loads.
+ */
+const isSameProviderSyncPayload = (
+  existing: AiModelSelectItem,
+  incoming: typeof aiModels.$inferInsert,
+): boolean => {
+  if (
+    incoming.displayName != null &&
+    incoming.displayName !== '' &&
+    (existing.displayName == null || existing.displayName === '')
+  ) {
+    return false;
+  }
+
+  if (
+    incoming.abilities !== undefined &&
+    stableJson(existing.abilities) !== stableJson(incoming.abilities)
+  ) {
+    return false;
+  }
+  if (
+    incoming.contextWindowTokens !== undefined &&
+    existing.contextWindowTokens !== incoming.contextWindowTokens
+  ) {
+    return false;
+  }
+  if (incoming.description !== undefined && existing.description !== incoming.description) {
+    return false;
+  }
+  if (
+    incoming.parameters !== undefined &&
+    stableJson(existing.parameters) !== stableJson(incoming.parameters)
+  ) {
+    return false;
+  }
+  if (incoming.pricing !== undefined && stableJson(existing.pricing) !== stableJson(incoming.pricing)) {
+    return false;
+  }
+  if (incoming.releasedAt !== undefined && existing.releasedAt !== incoming.releasedAt) {
+    return false;
+  }
+  if (incoming.type !== undefined && existing.type !== incoming.type) {
+    return false;
+  }
+  // source uses COALESCE(existing, incoming) — only a write when existing is null
+  if (incoming.source !== undefined && existing.source == null) {
+    return false;
+  }
+
+  return true;
+};
 
 export class AiModelModel {
   private userId: string;
@@ -413,73 +479,97 @@ export class AiModelModel {
       return record;
     });
 
-    return this.db
-      .insert(aiModels)
-      .values(records)
-      .onConflictDoUpdate({
-        set: {
-          // User-editable fields: keep existing DB value; only fill when NULL
-          displayName: sql`COALESCE(ai_models.display_name, excluded.display_name)`,
-          // Provider-sourced fields: allow remote data to update remote/custom/new models
-          // For custom models, users can add a model ID before the provider supports it;
-          // when the provider later adds that model, we should fill in pricing/abilities/etc.
-          // Only builtin models are fully protected from remote updates.
-          // Only update if excluded value is not NULL (meaning it was explicitly provided and valid)
-          // Note: empty objects {} may come from schema defaults when field was omitted in payload
-          abilities: sql`CASE
+    // Skip a full rewrite when every incoming row already matches DB payload.
+    const existingRows = await this.db
+      .select()
+      .from(aiModels)
+      .where(and(eq(aiModels.providerId, providerId), this.scopeWhere()));
+    const existingById = new Map(existingRows.map((row) => [row.id, row]));
+    const allUnchanged = records.every((record) => {
+      const prev = existingById.get(record.id);
+      return prev ? isSameProviderSyncPayload(prev, record) : false;
+    });
+    if (allUnchanged) {
+      return records.map((record) => existingById.get(record.id)!);
+    }
+
+    const conflictUpdate = {
+      // User-editable fields: keep existing DB value; only fill when NULL
+      displayName: sql`COALESCE(ai_models.display_name, excluded.display_name)`,
+      // Provider-sourced fields: allow remote data to update remote/custom/new models
+      // For custom models, users can add a model ID before the provider supports it;
+      // when the provider later adds that model, we should fill in pricing/abilities/etc.
+      // Only builtin models are fully protected from remote updates.
+      // Only update if excluded value is not NULL (meaning it was explicitly provided and valid)
+      // Note: empty objects {} may come from schema defaults when field was omitted in payload
+      abilities: sql`CASE
             WHEN (ai_models.source = 'remote' OR ai_models.source = 'custom' OR ai_models.source IS NULL)
               AND excluded.abilities IS NOT NULL
               AND excluded.abilities != '{}'::jsonb
             THEN excluded.abilities
             ELSE ai_models.abilities
           END`,
-          contextWindowTokens: sql`CASE
+      contextWindowTokens: sql`CASE
             WHEN (ai_models.source = 'remote' OR ai_models.source = 'custom' OR ai_models.source IS NULL) AND excluded.context_window_tokens IS NOT NULL
             THEN excluded.context_window_tokens
             ELSE ai_models.context_window_tokens
           END`,
-          description: sql`CASE
+      description: sql`CASE
             WHEN (ai_models.source = 'remote' OR ai_models.source = 'custom' OR ai_models.source IS NULL) AND excluded.description IS NOT NULL
             THEN excluded.description
             ELSE ai_models.description
           END`,
-          parameters: sql`CASE
+      parameters: sql`CASE
             WHEN (ai_models.source = 'remote' OR ai_models.source = 'custom' OR ai_models.source IS NULL)
               AND excluded.parameters IS NOT NULL
               AND excluded.parameters != '{}'::jsonb
             THEN excluded.parameters
             ELSE ai_models.parameters
           END`,
-          pricing: sql`CASE
+      pricing: sql`CASE
             WHEN (ai_models.source = 'remote' OR ai_models.source = 'custom' OR ai_models.source IS NULL) AND excluded.pricing IS NOT NULL
             THEN excluded.pricing
             ELSE ai_models.pricing
           END`,
-          releasedAt: sql`CASE
+      releasedAt: sql`CASE
             WHEN (ai_models.source = 'remote' OR ai_models.source = 'custom' OR ai_models.source IS NULL) AND excluded.released_at IS NOT NULL
             THEN excluded.released_at
             ELSE ai_models.released_at
           END`,
-          type: sql`CASE
+      type: sql`CASE
             WHEN (ai_models.source = 'remote' OR ai_models.source = 'custom' OR ai_models.source IS NULL) AND excluded.type IS NOT NULL AND excluded.type != 'chat'
             THEN excluded.type
             WHEN ai_models.source = 'builtin' AND excluded.type IS NOT NULL
             THEN COALESCE(ai_models.type, excluded.type)
             ELSE ai_models.type
           END`,
-          // source marks model origin (remote/custom/builtin); once set, never
-          // overwrite. A preference-only row (source NULL, config.chatConfig —
-          // see updateModelReasoningConfig) IS claimed as remote here so the
-          // synced metadata stays clearable; clearRemoteModels then demotes
-          // rows carrying a chatConfig instead of deleting them, so the
-          // personal preference survives either way.
-          source: sql`COALESCE(ai_models.source, excluded.source)`,
-          updatedAt: sql`excluded.updated_at`,
-          // Note: enabled is intentionally omitted to preserve user toggle state
-        },
-        ...this.conflictTarget(),
-      })
-      .returning();
+      // source marks model origin (remote/custom/builtin); once set, never
+      // overwrite. A preference-only row (source NULL, config.chatConfig —
+      // see updateModelReasoningConfig) IS claimed as remote here so the
+      // synced metadata stays clearable; clearRemoteModels then demotes
+      // rows carrying a chatConfig instead of deleting them, so the
+      // personal preference survives either way.
+      source: sql`COALESCE(ai_models.source, excluded.source)`,
+      updatedAt: sql`excluded.updated_at`,
+      // Note: enabled is intentionally omitted to preserve user toggle state
+    };
+
+    const batches = chunk(records, AI_MODEL_UPSERT_BATCH_SIZE);
+    const results: AiModelSelectItem[] = [];
+
+    for (const batch of batches) {
+      const batchResults = await this.db
+        .insert(aiModels)
+        .values(batch)
+        .onConflictDoUpdate({
+          set: conflictUpdate,
+          ...this.conflictTarget(),
+        })
+        .returning();
+      results.push(...batchResults);
+    }
+
+    return results;
   };
 
   batchToggleAiModels = async (providerId: string, models: string[], enabled: boolean) => {
@@ -515,17 +605,19 @@ export class AiModelModel {
       return record;
     });
 
-    // Use batch upsert to handle both insert and update in a single query
-    return this.db
-      .insert(aiModels)
-      .values(allRecords)
-      .onConflictDoUpdate({
-        set: {
-          enabled: sql`excluded.enabled`,
-          updatedAt: sql`excluded.updated_at`,
-        },
-        ...this.conflictTarget(),
-      });
+    // Chunk to stay under Postgres bind-parameter limits on large toggles.
+    for (const batch of chunk(allRecords, AI_MODEL_UPSERT_BATCH_SIZE)) {
+      await this.db
+        .insert(aiModels)
+        .values(batch)
+        .onConflictDoUpdate({
+          set: {
+            enabled: sql`excluded.enabled`,
+            updatedAt: sql`excluded.updated_at`,
+          },
+          ...this.conflictTarget(),
+        });
+    }
   };
 
   clearRemoteModels(providerId: string) {

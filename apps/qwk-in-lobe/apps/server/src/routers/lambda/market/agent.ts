@@ -505,30 +505,28 @@ export const agentRouter = router({
    * Get the full curated onboarding agent catalog for the marketplace picker.
    * Proxies to GET /api/v1/agents/onboarding-full with trust-token authentication.
    * Response is keyed by MarketplaceCategory slug.
+   *
+   * Guests / sessions without Market credentials get an empty catalog instead of
+   * a 500 — onboarding picker can render without templates rather than crash.
    */
   getOnboardingFull: agentProcedure
     .input(z.object({ locale: z.string().optional() }).optional().default({}))
     .query(async ({ input, ctx }) => {
+      const emptyCatalog: Record<string, unknown[]> = {};
       const url = new URL('/api/v1/agents/onboarding-full', MARKET_BASE_URL);
       url.searchParams.set('_ts', String(Date.now()));
       url.searchParams.set('locale', normalizeLocale(input.locale));
 
-      const headers: Record<string, string> = {
-        'Content-Type': 'application/json',
-      };
+      const headers = buildMarketAuthHeaders({
+        marketOidcAccessToken: (ctx as { marketOidcAccessToken?: string }).marketOidcAccessToken,
+        marketUserInfo: ctx.marketUserInfo as TrustedClientUserInfo | undefined,
+      });
 
-      const userInfo = ctx.marketUserInfo as TrustedClientUserInfo | undefined;
-      const accessToken = (ctx as { marketOidcAccessToken?: string }).marketOidcAccessToken;
-
-      if (userInfo) {
-        const trustedClientToken = generateTrustedClientToken(userInfo);
-        if (trustedClientToken) {
-          headers['x-lobe-trust-token'] = trustedClientToken;
-        }
-      }
-
-      if (!headers['x-lobe-trust-token'] && accessToken) {
-        headers['Authorization'] = `Bearer ${accessToken}`;
+      // No Market credential (typical guest session: no email → no trust token).
+      // Soft-fail so the SPA does not surface TRPCClientError 500s.
+      if (!headers['x-lobe-trust-token'] && !headers['Authorization']) {
+        log('getOnboardingFull: no Market auth available; returning empty catalog');
+        return emptyCatalog;
       }
 
       try {
@@ -542,6 +540,13 @@ export const agentRouter = router({
             response.statusText,
             errorText,
           );
+
+          // Unauthorized / Forbidden: guest or expired Market session — empty catalog.
+          // Do not map to TRPC UNAUTHORIZED (that triggers app re-auth UI).
+          if (response.status === 401 || response.status === 403) {
+            return emptyCatalog;
+          }
+
           throw new Error(`Failed to get onboarding full: ${response.statusText}`);
         }
 

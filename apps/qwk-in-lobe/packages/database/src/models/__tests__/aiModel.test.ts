@@ -8,7 +8,7 @@ import { getTestDB } from '../../core/getTestDB';
 import type { NewAiModelItem } from '../../schemas';
 import { aiModels, users, workspaces } from '../../schemas';
 import type { LobeChatDatabase } from '../../type';
-import { AiModelModel } from '../aiModel';
+import { AI_MODEL_UPSERT_BATCH_SIZE, AiModelModel } from '../aiModel';
 
 vi.mock('@lobechat/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([
@@ -1131,6 +1131,49 @@ describe('AiModelModel', () => {
 
       // Source is never overwritten
       expect(updated?.source).toBe('builtin');
+    });
+
+    it('chunks large catalogs under the Postgres bind-parameter budget', async () => {
+      // Dry-run: 500 rows × ~22 columns ≈ 11k binds ≪ 30k / 65535
+      const approxColumnsPerRow = 22;
+      expect(AI_MODEL_UPSERT_BATCH_SIZE * approxColumnsPerRow).toBeLessThan(30_000);
+
+      const count = AI_MODEL_UPSERT_BATCH_SIZE + 50;
+      const models = Array.from({ length: count }, (_, index) => ({
+        abilities: { functionCall: true },
+        displayName: `Model ${index}`,
+        id: `chunk-model-${index}`,
+        source: 'remote' as const,
+        type: 'chat' as const,
+      })) as AiProviderModelListItem[];
+
+      const result = await aiProviderModel.batchUpdateAiModels('openrouter', models);
+
+      expect(result).toHaveLength(count);
+      const allModels = await aiProviderModel.getModelListByProviderId('openrouter');
+      expect(allModels).toHaveLength(count);
+    });
+
+    it('skips rewriting when the remote catalog payload is unchanged', async () => {
+      const models = [
+        {
+          abilities: { functionCall: true },
+          contextWindowTokens: 8192,
+          displayName: 'Stable Model',
+          id: 'stable-model',
+          source: 'remote',
+          type: 'chat',
+        },
+      ] as AiProviderModelListItem[];
+
+      await aiProviderModel.batchUpdateAiModels('openai', models);
+      const first = await aiProviderModel.findById('stable-model');
+      expect(first?.updatedAt).toBeTruthy();
+
+      // Second sync with identical provider payload should no-op (same updatedAt).
+      await aiProviderModel.batchUpdateAiModels('openai', models);
+      const second = await aiProviderModel.findById('stable-model');
+      expect(second?.updatedAt?.getTime()).toBe(first?.updatedAt?.getTime());
     });
   });
 
