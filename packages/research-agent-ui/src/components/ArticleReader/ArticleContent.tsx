@@ -17,7 +17,9 @@ interface ArticleContentProps {
 
 const ArticleContent: React.FC<ArticleContentProps> = ({ article, isHighlightMode, fontScale = 1, onOutlineChange }) => {
   return (
-    <div className="border-t border-border pt-6">
+    // Parent panel supplies the overflow-y-auto scroll region; keep this column
+    // min-h-0 so long extracted HTML can shrink inside that flex child.
+    <div className="min-h-0 pt-2">
       <div>
         {/* Title and Favorite Button */}
         <div className="flex items-start justify-between mb-2"></div>
@@ -40,8 +42,8 @@ const ArticleContent: React.FC<ArticleContentProps> = ({ article, isHighlightMod
           )}
         </div>
 
-        {/* Article Content with Lexical Editor */}
-        <div id="article-content">
+        {/* Extracted article body — scroll is owned by the panel's article region */}
+        <div id="article-content" className="min-h-0">
           <LexicalArticleViewer
             html={article.html || ''}
             isHighlightMode={isHighlightMode}

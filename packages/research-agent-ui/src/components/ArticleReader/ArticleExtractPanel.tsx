@@ -545,8 +545,11 @@ const ArticleExtractPanel: React.FC<ArticleExtractPanelProps> = (props) => {
   }, [isOpen]);
 
   const renderPanelContent = () => (
-    <div className="flex h-full flex-col bg-background shadow-xl">
-      {/* Persistent top bar — stays fixed while the article scrolls */}
+    // min-h-0 + overflow-hidden on the flex column is required so flex-1
+    // children can shrink and their overflow-y-auto regions actually scroll
+    // instead of growing the panel past the viewport.
+    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background shadow-xl">
+      {/* Persistent top bar — stays fixed while the body scrolls */}
       <div className="shrink-0 border-b border-border bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <ArticleActionButtons
           isLoadingAI={isLoadingAI}
@@ -581,13 +584,22 @@ const ArticleExtractPanel: React.FC<ArticleExtractPanelProps> = (props) => {
         id={articleTabIds(tabsIdBase, 'outline').panel}
         aria-labelledby={articleTabIds(tabsIdBase, 'outline').tab}
         hidden={sidebarTab !== 'outline'}
-        className="flex max-h-[40%] min-h-0 shrink-0 flex-col border-b border-border px-4"
+        className="flex max-h-[40%] min-h-0 shrink-0 flex-col overflow-y-auto border-b border-border px-4"
       >
         {sidebarTab === 'outline' && <ArticleOutline items={outlineItems} />}
       </div>
 
-      <div ref={scrollAreaRef} className="flex-1 overflow-y-auto">
-        <div className="p-4 space-y-6">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        {/* Q&A / prompt column — scrolls on its own when follow-ups or answers overflow */}
+        <div
+          ref={scrollAreaRef}
+          className={
+            extractedArticle
+              ? 'min-h-0 max-h-[45%] shrink-0 overflow-y-auto'
+              : 'min-h-0 flex-1 overflow-y-auto'
+          }
+        >
+          <div className="space-y-6 p-4">
             <div className="space-y-4">
               {showCopiedMessage && (
                 <div className="bg-blue-500 text-white text-sm font-medium px-3 py-2 rounded-md shadow-lg">
@@ -661,16 +673,25 @@ const ArticleExtractPanel: React.FC<ArticleExtractPanelProps> = (props) => {
                 </div>
               )}
             </div>
+          </div>
+        </div>
 
-            {extractedArticle && (
+        {/* Extracted article — fills remaining height and scrolls independently */}
+        {extractedArticle && (
+          <div
+            data-article-scroll-region
+            className="min-h-0 flex-1 overflow-y-auto border-t border-border"
+          >
+            <div className="p-4">
               <ArticleContent
                 article={extractedArticle}
                 isHighlightMode={isHighlightMode}
                 fontScale={fontScale}
                 onOutlineChange={setOutlineItems}
               />
-            )}
+            </div>
           </div>
+        )}
       </div>
     </div>
   );
@@ -689,7 +710,8 @@ const ArticleExtractPanel: React.FC<ArticleExtractPanelProps> = (props) => {
           <VisuallyHidden>
             <DialogTitle>Article Details</DialogTitle>
           </VisuallyHidden>
-          <div className="h-full overflow-y-auto">
+          {/* overflow-hidden here: only the inner body regions scroll, not the chrome */}
+          <div className="h-full min-h-0 overflow-hidden">
             {renderPanelContent()}
           </div>
         </DialogContent>
@@ -700,7 +722,7 @@ const ArticleExtractPanel: React.FC<ArticleExtractPanelProps> = (props) => {
   // Desktop: Fixed column on the right
   return (
     <div
-      className="fixed top-0 right-0 h-screen z-40 transition-all duration-300"
+      className="fixed top-0 right-0 z-40 h-screen min-h-0 overflow-hidden transition-all duration-300"
       style={{ width: `${panelWidth}px` }}
     >
       <div
