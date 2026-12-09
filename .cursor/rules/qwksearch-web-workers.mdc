@@ -1,0 +1,17 @@
+---
+description: Cloudflare Workers / vinext gotchas for the deployed web app
+globs: apps/qwksearch-web/**
+alwaysApply: false
+---
+
+- Route handlers under `app/api/*` stay thin: parse, authorize, delegate to a
+  `packages/*` library, serialize.
+- UI does not live here — `research-agent-ui` owns chat/search; `reason-editor`
+  owns the writing surface.
+- Tests under Node do not prove Worker runtime safety. Avoid Node-only APIs
+  outside `nodejs_compat`, filesystem assumptions, and long CPU work on the
+  request path.
+- Bindings changed → regenerate Cloudflare types and commit them.
+- Never edit an applied Drizzle migration; change schema, generate, commit new.
+- Full notes: `docs/agents/architecture/web-app.md` and
+  `docs/agents/apps/qwksearch-web/AGENTS.md`.

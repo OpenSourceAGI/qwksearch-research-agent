@@ -173,14 +173,14 @@ bun i qwksearch-api-client
 
 ## 🧠 Agent Skills
 
-Every package has a matching [Agent Skill](skills/) — setup, the calls worth knowing, recipes, and a troubleshooting table, written from the source rather than the README. Install all of them, or just the one you need:
+Every package has a matching [Agent Skill](.agents/skills/) — setup, the calls worth knowing, recipes, and a troubleshooting table, written from the source rather than the README. The tree is shared via symlinks (`skills/`, `.claude/skills/`, `.cursor/skills/`). Install all of them, or just the one you need:
 
 ```bash
 npx skills@latest add https://github.com/OpenSourceAGI/qwksearch-research-agent
 npx skills@latest add https://github.com/OpenSourceAGI/qwksearch-research-agent --skill search-web-api
 ```
 
-See [skills/README.md](skills/README.md) for the full index.
+See [.agents/skills/README.md](.agents/skills/README.md) for the full index. Coding-agent bootstrap: [AGENTS.md](AGENTS.md).
 
 ## Further Research
 

@@ -1,0 +1,8 @@
+---
+description: Load the shared AGENTS.md bootstrap for this monorepo
+alwaysApply: true
+---
+
+Follow the repository root `AGENTS.md` as the source of truth for architecture,
+commands, skills locations, and PR conventions. Prefer `.agents/skills/<name>/SKILL.md`
+before re-deriving package behaviour. Deep notes are under `docs/agents/`.
