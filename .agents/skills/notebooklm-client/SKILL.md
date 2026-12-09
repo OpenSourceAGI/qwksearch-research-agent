@@ -75,6 +75,7 @@ container action shells out to the `notebooklm-py` CLI. `NotebookRunner` sets
 | `login` fails at the password step | Google served a different challenge (device confirmation, CAPTCHA). The flow only handles email → password → optional `securityCode`; the selectors in `handleLogin` are the place to look. |
 | First request after idle is slow | The container sleeps after 5 minutes and cold-starts. Expected; keep a warm ping if it matters. |
 | Concurrent users see each other's notebooks | `idFromName("default")` pins everything to one container and one Google account. Derive the name per user to isolate them. |
-| No `wrangler.jsonc` in the repo | It is not committed. Write one binding `NOTEBOOK_RUNNER` to the exported `NotebookRunner` class, plus `BROWSER` and the secrets, before deploying. |
+| Need a dedicated demo Worker | Deploy with committed `wrangler.jsonc` (`name`: `notebooklm-api-demo`). Workers-only shell: `wrangler.demo-shell.jsonc` (no Container/Browser). |
+| Container / Browser missing on the live demo | Shell mode returns GET service info and POST `501` for actions. Full `bunx wrangler deploy` (Docker) attaches `NOTEBOOK_RUNNER` + `BROWSER`. |
 | `wrangler dev` fails to start the container | Cloudflare Containers builds the image locally — Docker must be running. |
 | Credentials in plain env | `GOOGLE_PASSWORD` and `API_TOKEN` must be `wrangler secret`s, never committed vars. |

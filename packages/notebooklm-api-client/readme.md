@@ -73,13 +73,13 @@ The Worker uses Cloudflare Browser Rendering (Puppeteer) to automate Google logi
 
 ```bash
 # First call — enters email + password, triggers 2FA
-curl -X POST https://notebooklm-api.<you>.workers.dev \
+curl -X POST https://notebooklm-api-demo.<you>.workers.dev \
   -H "Authorization: Bearer $API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"action": "login"}'
 
 # If 2FA is required — pass the security code
-curl -X POST https://notebooklm-api.<you>.workers.dev \
+curl -X POST https://notebooklm-api-demo.<you>.workers.dev \
   -H "Authorization: Bearer $API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"action": "login", "securityCode": "123456"}'
@@ -89,22 +89,30 @@ Auth cookies are stored in the container's Durable Object storage and injected o
 
 ## Setup
 
+Dedicated Workers project name: **`notebooklm-api-demo`**
+(`wrangler.jsonc`). Expected URL: `https://notebooklm-api-demo.<account>.workers.dev`.
+
 1. Set secrets:
    ```bash
-   wrangler secret put API_TOKEN
-   wrangler secret put GOOGLE_EMAIL
-   wrangler secret put GOOGLE_PASSWORD
+   bunx wrangler secret put API_TOKEN
+   bunx wrangler secret put GOOGLE_EMAIL
+   bunx wrangler secret put GOOGLE_PASSWORD
    ```
 
-2. Deploy:
+2. Deploy (Docker required for the NotebookRunner container image):
    ```bash
-   cd packages/notebooklm-api
-   wrangler deploy
+   cd packages/notebooklm-api-client
+   bunx wrangler deploy
+   ```
+
+   Workers-only shell (no Container / Browser — documents the API):
+   ```bash
+   bunx wrangler deploy -c wrangler.demo-shell.jsonc
    ```
 
 3. Trigger login:
    ```bash
-   curl -X POST https://notebooklm-api.<you>.workers.dev \
+   curl -X POST https://notebooklm-api-demo.<you>.workers.dev \
      -H "Authorization: Bearer $TOKEN" \
      -d '{"action": "login"}'
    ```

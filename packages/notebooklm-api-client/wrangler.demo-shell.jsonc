@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Temporary Workers-only surface while Containers cannot be provisioned
+  // from this agent session. Same Worker name as wrangler.jsonc so a later
+  // full `wrangler deploy` replaces this shell in place.
+  "name": "notebooklm-api-demo",
+  "main": "src/demo-shell.ts",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "invocation_logs": true, "persist": true }
+  }
+}

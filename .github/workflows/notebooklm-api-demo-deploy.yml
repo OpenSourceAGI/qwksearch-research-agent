@@ -1,0 +1,52 @@
+# Dedicated Cloudflare Workers deploy for packages/notebooklm-api-client.
+# Sibling to cloudflare-workers-deploy.yml (apps/*); this package is a
+# standalone Worker + Container demo, not bundled into qwksearch-web.
+name: Deploy notebooklm-api-demo Worker
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "packages/notebooklm-api-client/**"
+      - ".github/workflows/notebooklm-api-demo-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebooklm-api-demo-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy notebooklm-api-demo
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/notebooklm-api-client
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install package dependencies
+        run: bun install
+
+      # Containers need Docker to build ./Dockerfile on deploy.
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Deploy Worker with Wrangler
+        env:
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx wrangler deploy
