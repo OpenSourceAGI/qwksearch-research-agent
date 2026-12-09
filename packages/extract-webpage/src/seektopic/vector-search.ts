@@ -108,7 +108,17 @@ export async function weighRelevanceConceptVectorAPI(
  * @category Similarity
  */
 export async function getEmbeddingModel(options: any = {}) {
-  const { pipeline } = await (import("@huggingface/transformers") as Promise<any>);
+  let pipeline: any;
+  try {
+    ({ pipeline } = await import("@huggingface/transformers"));
+  } catch (error) {
+    throw new Error(
+      "Local embeddings need the optional `@huggingface/transformers` package " +
+        "(pulls onnxruntime). Install it with `bun add @huggingface/transformers`, " +
+        "or pass a prebuilt `pipeline` / use the remote Inference API helpers instead. " +
+        `(import failed: ${error instanceof Error ? error.message : String(error)})`,
+    );
+  }
   const {
     pipelineName = "feature-extraction",
     modelName = "Xenova/all-MiniLM-L6-v2",

@@ -58,7 +58,16 @@ async function loadModel(progressCallback?: (p: KokoroLoadProgress) => void): Pr
   if (await hasWorkingWebGPU()) backends.push(WEBGPU_BACKEND);
   backends.push(WASM_BACKEND);
 
-  const { KokoroTTS } = await import('kokoro-js');
+  let KokoroTTS: any;
+  try {
+    ({ KokoroTTS } = await import('kokoro-js'));
+  } catch (error) {
+    throw new Error(
+      'In-browser Kokoro TTS needs the optional `kokoro-js` package ' +
+        '(pulls onnxruntime-web). Install it with `bun add kokoro-js`. ' +
+        `(import failed: ${error instanceof Error ? error.message : String(error)})`,
+    );
+  }
 
   let lastErr: unknown;
   for (const backend of backends) {

@@ -5,10 +5,26 @@
  * runs efficiently on CPU with FP16 precision and is well-suited for lightweight
  * inline query completion without any network calls.
  *
+ * `@huggingface/transformers` (and its onnxruntime transitive deps) is an
+ * optional dependency — only install it when you call this helper.
+ *
  * @see https://huggingface.co/Xenova/distilgpt2
  */
 
-import { pipeline, type TextGenerationSingle } from "@huggingface/transformers";
+type TextGenerationSingle = { generated_text: string };
+
+async function loadTransformersPipeline() {
+  try {
+    const { pipeline } = await import("@huggingface/transformers");
+    return pipeline;
+  } catch (error) {
+    throw new Error(
+      "Local next-word prediction needs the optional `@huggingface/transformers` package " +
+        "(pulls onnxruntime). Install it with `bun add @huggingface/transformers`. " +
+        `(import failed: ${error instanceof Error ? error.message : String(error)})`,
+    );
+  }
+}
 
 /**
  * Predict the next words for a given text prompt using a small local language model.
@@ -33,6 +49,7 @@ export async function predictNextWordsWithSmallLocalModel(
 ): Promise<string> {
   if (!prompt) throw new Error("Prompt is required");
 
+  const pipeline = await loadTransformersPipeline();
   const generator = await pipeline("text-generation", model, {
     dtype: "fp16",
     device: "cpu",

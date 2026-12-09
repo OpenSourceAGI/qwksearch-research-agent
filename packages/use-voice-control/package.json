@@ -53,10 +53,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@huggingface/transformers": "^3.8.1",
-    "lucide-react": "^1.43.0",
-    "@moonshine-ai/moonshine-js": "^0.1.29",
-    "kokoro-js": "^1.2.1"
+    "lucide-react": "^1.43.0"
   },
   "devDependencies": {
     "@types/node": "^26.5.0",
@@ -73,10 +70,21 @@
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "@moonshine-ai/moonshine-js": "^0.1.29",
+    "kokoro-js": "^1.2.1"
+  },
+  "peerDependenciesMeta": {
+    "@moonshine-ai/moonshine-js": {
+      "optional": true
+    },
+    "kokoro-js": {
+      "optional": true
+    }
   },
   "optionalDependencies": {
-    "@huggingface/transformers": "^4.2.0"
+    "@moonshine-ai/moonshine-js": "^0.1.29",
+    "kokoro-js": "^1.2.1"
   },
   "license": "rights.institute/PROSPER"
 }
