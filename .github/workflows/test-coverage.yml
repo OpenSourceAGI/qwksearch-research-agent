@@ -42,6 +42,7 @@ jobs:
           - { flag: trending-news-api, dir: packages/trending-news-api }
           - { flag: use-voice-control, dir: packages/use-voice-control }
           - { flag: qwksearch-help-docs, dir: packages/qwksearch-help-docs }
+          - { flag: wallpaper-art, dir: packages/wallpaper-art }
           - { flag: write-language, dir: packages/write-language }
           - { flag: scripts, dir: .github/scripts }
 
