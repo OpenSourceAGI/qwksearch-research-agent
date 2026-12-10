@@ -16,11 +16,11 @@ export const SITE_URL: string | null = null;
 /** The live demo: PDF → HTML with OCR follow-up, and webpage → article + citation. */
 export const DEMO_URL = '/demo';
 
-export const NPM_PDF_URL = 'https://www.npmjs.com/package/extract-pdf';
+export const NPM_PDF_URL = 'https://www.npmx.dev/package/extract-pdf';
 
-export const NPM_WEBPAGE_URL = 'https://www.npmjs.com/package/extract-webpage';
+export const NPM_WEBPAGE_URL = 'https://www.npmx.dev/package/extract-webpage';
 
-export const NPM_YOUTUBE_URL = 'https://www.npmjs.com/package/extract-youtube';
+export const NPM_YOUTUBE_URL = 'https://www.npmx.dev/package/extract-youtube';
 
 export const GITHUB_URL = 'https://github.com/OpenSourceAGI/qwksearch-research-agent';
 

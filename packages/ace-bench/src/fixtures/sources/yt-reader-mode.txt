@@ -1,0 +1,1 @@
+Reader mode should show the citation, word count and clean article HTML. Progressive disclosure keeps metadata available without crowding the first viewport. Keyboard shortcuts help power users navigate headings.

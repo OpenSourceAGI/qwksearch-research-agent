@@ -263,5 +263,5 @@ Potential improvements:
 ## References
 
 - [Kokoro.js GitHub](https://github.com/Kokoro-js)
-- [Kokoro.js NPM](https://www.npmjs.com/package/kokoro-js)
+- [Kokoro.js NPM](https://www.npmx.dev/package/kokoro-js)
 - [Hugging Face Model Card](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
