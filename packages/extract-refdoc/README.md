@@ -131,8 +131,8 @@ bunx extract-refdoc serve --port 8787                                 # the conv
 Inputs: any article or PDF URL, arXiv `abs/`/`pdf/` links (read from arXiv's HTML render so
 headings survive), archive.org and web.archive.org links, DOIs, local `.pdf`, `.docx`, `.md`,
 `.txt` and `.html` files, and pasted text. Scraping uses
-[`extract-webpage`](https://www.npmjs.com/package/extract-webpage) and
-[`extract-pdf`](https://www.npmjs.com/package/extract-pdf).
+[`extract-webpage`](https://www.npmx.dev/package/extract-webpage) and
+[`extract-pdf`](https://www.npmx.dev/package/extract-pdf).
 
 ## Library
 

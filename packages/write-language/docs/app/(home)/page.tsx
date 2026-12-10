@@ -27,7 +27,7 @@ export default function HomePage() {
             Read the docs
           </Link>
           <a
-            href="https://www.npmjs.com/package/write-language"
+            href="https://www.npmx.dev/package/write-language"
             className="rounded-full border px-5 py-2 font-medium"
           >
             View on npm

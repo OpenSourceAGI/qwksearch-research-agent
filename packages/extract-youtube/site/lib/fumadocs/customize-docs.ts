@@ -18,7 +18,7 @@ export const DEMO_URL = '/demo';
 /** Storybook for the React components, built into this site's static assets. */
 export const STORYBOOK_URL = '/storybook/';
 
-export const NPM_URL = 'https://www.npmjs.com/package/extract-youtube';
+export const NPM_URL = 'https://www.npmx.dev/package/extract-youtube';
 
 export const GITHUB_URL = 'https://github.com/OpenSourceAGI/qwksearch-research-agent';
 

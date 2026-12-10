@@ -10,7 +10,7 @@ export const DEMO_URL = '/demo';
 /** Every component variant, built by Storybook into `public/storybook`. */
 export const STORYBOOK_URL = '/storybook/index.html';
 
-export const NPM_URL = 'https://www.npmjs.com/package/use-weather-forecast';
+export const NPM_URL = 'https://www.npmx.dev/package/use-weather-forecast';
 
 export const GITHUB_URL = 'https://github.com/OpenSourceAGI/qwksearch-research-agent';
 

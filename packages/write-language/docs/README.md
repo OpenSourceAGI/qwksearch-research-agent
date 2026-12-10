@@ -1,6 +1,6 @@
 # write-language docs
 
-The documentation site for the [`write-language`](https://www.npmjs.com/package/write-language)
+The documentation site for the [`write-language`](https://www.npmx.dev/package/write-language)
 package, built with [Fumadocs](https://fumadocs.dev) on Next.js and hosted on Vercel.
 
 Pages live in `content/docs/*.mdx`. The provider and model tables are rendered from
