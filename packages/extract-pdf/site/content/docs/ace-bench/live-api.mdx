@@ -1,0 +1,64 @@
+---
+title: Live QwkSearch API
+description: How to run ACE-BENCH against live article URLs and QwkSearch cite search instead of fixtures.
+icon: Globe
+---
+
+Fixture mode is the default for CI. Live mode is opt-in for nightly jobs or
+manual verification.
+
+## Enable live mode
+
+```bash
+export ACE_BENCH_LIVE=1
+export QWKSEARCH_API_KEY=your_key   # or ACE_BENCH_API_KEY
+# optional origin override (client appends /api):
+# export NEXT_PUBLIC_BASE_URL=https://opensourceagi.app
+
+cd packages/ace-bench
+bun run test:live
+```
+
+| Env | Effect |
+| --- | --- |
+| `ACE_BENCH_LIVE=1` | Fetch real URLs; call QwkSearch `agentSearch` for cite-search fixtures |
+| `QWKSEARCH_API_KEY` / `ACE_BENCH_API_KEY` | Sent as `Authorization: Bearer` and `X-API-Key` |
+| `NEXT_PUBLIC_BASE_URL` | Overrides the API origin used by `qwksearch-api-client` |
+
+## What runs live
+
+- **web / pdf / youtube** — `extractContent(url)` from `extract-webpage` (PDF and
+  YouTube URLs follow the same dynamic import path as production).
+- **cite-search** — `agentSearch({ query: { q, cat } })` from
+  `qwksearch-api-client`. Soft matchers still use `resultUrlIncludes` /
+  `resultTitleIncludes` from the fixture.
+
+## Hooks for custom clients
+
+Inject fakes in Vitest or scripts without env flags:
+
+```ts
+import { runFixture, listFixtures } from 'ace-bench';
+
+const fixture = listFixtures({ ids: ['cite-search-attention'] })[0]!;
+
+await runFixture(fixture, {
+  live: true,
+  searchCites: async () => [
+    { title: 'Attention Is All You Need', url: 'https://arxiv.org/abs/1706.03762' },
+  ],
+  extract: async ({ fixture }) => ({
+    title: fixture.title,
+    html: '<p>…</p>',
+    word_count: 10,
+  }),
+});
+```
+
+`searchCitesFromFixture` / `searchCitesLive` are also exported if you only need
+the cite-search half.
+
+## CI policy
+
+Keep default PR CI on fixture mode. Schedule live runs separately so ranking
+churn or blocked fetches never fail merges.

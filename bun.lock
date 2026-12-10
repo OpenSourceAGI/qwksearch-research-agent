@@ -244,6 +244,21 @@
         "@napi-rs/canvas": "^1.0.8",
       },
     },
+    "packages/ace-bench": {
+      "name": "ace-bench",
+      "version": "0.1.0",
+      "dependencies": {
+        "extract-cite": "workspace:*",
+        "extract-webpage": "workspace:*",
+        "qwksearch-api-client": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/node": "^26.5.0",
+        "@vitest/coverage-v8": "^5.0.5",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.5",
+      },
+    },
     "packages/ads-in-chat-answers": {
       "name": "ads-in-chat-answers",
       "version": "0.1.103",
@@ -3945,6 +3960,8 @@
     "abitype": ["abitype@1.2.3", "", { "peerDependencies": { "typescript": ">=5.0.4", "zod": "^3.22.0 || ^4.0.0" }, "optionalPeers": ["typescript", "zod"] }, "sha512-Ofer5QUnuUdTFsBRwARMoWKOH1ND5ehwYhJ3OJ/BQO+StkwQjHw0XyVh4vDttzHB7QOFhPHa/o413PJ82gU/Tg=="],
 
     "accepts": ["accepts@2.0.0", "", { "dependencies": { "mime-types": "^3.0.0", "negotiator": "^1.0.0" } }, "sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng=="],
+
+    "ace-bench": ["ace-bench@workspace:packages/ace-bench"],
 
     "acorn": ["acorn@8.18.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-lGq+9yr1/GuAWaVYIHRjvvySG5/4VfKIvC8EWxStPdcDh/Ka7FG3twP6v4d5BkravUilhIAsG4Qj83t02LWUPQ=="],
 
