@@ -6,7 +6,7 @@
 
 export const PLAYGROUND_URL = '/docs/playground';
 
-export const NPM_URL = 'https://www.npmjs.com/package/investing';
+export const NPM_URL = 'https://www.npmx.dev/package/investing';
 
 export const GITHUB_URL = 'https://github.com/OpenSourceAGI/qwksearch-research-agent';
 

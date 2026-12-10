@@ -344,6 +344,6 @@ console.log("[TTS]", {
 ## References
 
 - [Kokoro Model](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
-- [kokoro-js](https://www.npmjs.com/package/kokoro-js)
+- [kokoro-js](https://www.npmx.dev/package/kokoro-js)
 - [Deepgram Aura](https://developers.cloudflare.com/workers-ai/models/deepgram-aura/)
 - [ONNX Runtime](https://onnxruntime.ai/)

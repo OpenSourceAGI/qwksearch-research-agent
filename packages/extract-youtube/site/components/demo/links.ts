@@ -5,6 +5,6 @@
 export const LINKS = {
   storybook: '/storybook/',
   docs: '/docs',
-  npm: 'https://www.npmjs.com/package/extract-youtube',
+  npm: 'https://www.npmx.dev/package/extract-youtube',
   github: 'https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/extract-youtube',
 } as const;

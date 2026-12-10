@@ -75,7 +75,7 @@ const api = new YouTubeTranscriptApi({
 
 ## 2. Cloudflare Workers and Vercel Edge: a custom `httpClient`
 
-`proxyConfig` works by attaching an [`https-proxy-agent`](https://www.npmjs.com/package/https-proxy-agent) to each request. Agents are a Node socket-level feature — edge runtimes have no `net`/`tls` and ignore the `agent` option entirely, so **on Workers a `proxyConfig` silently fetches direct**.
+`proxyConfig` works by attaching an [`https-proxy-agent`](https://www.npmx.dev/package/https-proxy-agent) to each request. Agents are a Node socket-level feature — edge runtimes have no `net`/`tls` and ignore the `agent` option entirely, so **on Workers a `proxyConfig` silently fetches direct**.
 
 What works there is a *fetch-through* proxy: an HTTP endpoint that takes the target URL and fetches it for you (Bright Data, ScrapingBee and ScraperAPI all offer this shape, and it is about fifteen lines to run your own on another Worker or a small VPS). Inject it as the API's `httpClient` — that interface is the seam the package fetches through:
 
