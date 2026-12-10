@@ -91,6 +91,7 @@ npx skills@latest add https://github.com/OpenSourceAGI/qwksearch-research-agent 
 | [use-voice-control](./use-voice-control/SKILL.md) | `use-voice-control` | TTS/STT/read-aloud, the five subpath entries, the CLI |
 | [weather-forecast](./weather-forecast/SKILL.md) | `use-weather-forecast` | Open-Meteo widget, location resolution, the geo Worker |
 | [trending-news](./trending-news/SKILL.md) | `trending-news-api` | Trending widget and the Wikipedia-pageviews Worker |
+| [wallpaper-art](./wallpaper-art/SKILL.md) | `wallpaper-art` | Homepage Imgur wallpaper catalog, filters, and demo |
 | [qwksearch-help-docs](./qwksearch-help-docs/SKILL.md) | `qwksearch-help-docs` | The Fumadocs `/docs` site, its Workers-safe content pipeline |
 | [legal-terms-privacy-policy](./legal-terms-privacy-policy/SKILL.md) | `legal-terms-privacy-policy` | The shared terms and privacy page, its full/summary switch and raw-TS exports |
 
