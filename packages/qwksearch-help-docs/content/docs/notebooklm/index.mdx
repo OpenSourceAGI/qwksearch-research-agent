@@ -1,0 +1,38 @@
+---
+title: "NotebookLM API"
+description: "Cloudflare Worker + Container bridge to Google NotebookLM — list, create, ask, summarize, and login."
+icon: "Notebook"
+---
+
+[`notebooklm-api-client`](https://www.npmjs.com/package/notebooklm-api-client) is a **Cloudflare Worker plus an on-demand Python container**, not a thin HTTP client. One `POST` endpoint routes `action` verbs to either Puppeteer login or the sleeping NotebookRunner container.
+
+**Live demo Worker:** [notebooklm-api-demo.vtempest.workers.dev](https://notebooklm-api-demo.vtempest.workers.dev)
+
+| Path | What |
+| --- | --- |
+| `GET /` | Service info (mode, auth, expected bindings) |
+| `GET /admin` | [Admin panel](/docs/notebooklm/admin-login) — trigger Google login |
+| `POST /` | API (`Authorization: Bearer <API_TOKEN>`) |
+
+## Actions
+
+| `action` | Where | Body fields |
+| --- | --- | --- |
+| `login` | Worker (Browser Rendering) | optional `securityCode` for 2FA |
+| `list` | Container | — |
+| `create` | Container | `title`, `sourceUrls` |
+| `ask` | Container | `notebookId`, `prompt` |
+| `summarize` | Container | `sourceUrls`, `prompt`, optional `title` |
+| `delete` | Container | `notebookId` |
+
+```bash
+curl -X POST https://notebooklm-api-demo.vtempest.workers.dev \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -H "content-type: application/json" \
+  -d '{"action":"list"}'
+```
+
+## Next
+
+- [Log in via the admin panel](/docs/notebooklm/admin-login) — step-by-step
+- [Deploy & secrets](/docs/notebooklm/deploy) — wrangler bindings, Cursor/CF secret names, CI

@@ -1,0 +1,7 @@
+node_modules
+.next
+.source
+.next-docs
+*.log
+.env*
+!.env.example

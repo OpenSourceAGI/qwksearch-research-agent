@@ -1,0 +1,5 @@
+{
+  "title": "notebooklm-api-client",
+  "root": true,
+  "pages": ["index", "admin-login", "deploy"]
+}

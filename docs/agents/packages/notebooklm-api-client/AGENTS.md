@@ -6,6 +6,15 @@ first.**
 A NotebookLM API client: a Cloudflare **Worker** in front of an **on-demand
 Python container** that drives NotebookLM. Published.
 
+Dedicated demo Worker: **`notebooklm-api-demo`**
+(`wrangler.jsonc` → full Container + Browser; `wrangler.demo-shell.jsonc` →
+Workers-only API shell with `/admin` + `/docs`). CI:
+`.github/workflows/notebooklm-api-demo-deploy.yml`.
+
+Fumadocs: package `site/` and Help Docs `content/docs/notebooklm/` (admin
+login + deploy/secrets). Live admin:
+`https://notebooklm-api-demo.vtempest.workers.dev/admin`.
+
 ## Two runtimes, one package
 
 The Worker is the front door; the container is a sleeping Python service that

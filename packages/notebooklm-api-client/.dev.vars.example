@@ -1,0 +1,6 @@
+# Copy to `.dev.vars` for `wrangler dev`. Never commit real values.
+# Same names as Cloudflare Worker secrets / Cursor env secrets.
+
+API_TOKEN=replace-with-a-long-random-bearer-token
+GOOGLE_EMAIL=you@example.com
+GOOGLE_PASSWORD=replace-me

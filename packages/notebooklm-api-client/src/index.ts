@@ -1,5 +1,13 @@
 import { Container } from "cloudflare:workers";
 import puppeteer from "@cloudflare/puppeteer";
+import {
+  DOCS_ADMIN_GUIDE,
+  DOCS_DEPLOY,
+  DOCS_HELP,
+  LIVE_ORIGIN,
+  adminPageHtml,
+  docsPageHtml,
+} from "./ui-pages";
 
 export interface Env {
   NOTEBOOK_RUNNER: DurableObjectNamespace<NotebookRunner>;
@@ -38,10 +46,43 @@ export default {
       return new Response(null, {
         headers: {
           "access-control-allow-origin": "*",
-          "access-control-allow-methods": "POST, OPTIONS",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
           "access-control-allow-headers": "content-type, authorization",
         },
       });
+    }
+
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+
+    if (request.method === "GET") {
+      if (path === "/admin") {
+        return new Response(adminPageHtml(), {
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      }
+      if (path === "/docs" || path === "/docs/index") {
+        return new Response(docsPageHtml(), {
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      }
+      if (path === "/" || path === "/api" || path === "/health") {
+        return json({
+          service: "notebooklm-api-demo",
+          package: "notebooklm-api-client",
+          mode: "full",
+          status: "live",
+          admin: `${LIVE_ORIGIN}/admin`,
+          docs: {
+            fumadocs: DOCS_HELP,
+            admin_login_guide: DOCS_ADMIN_GUIDE,
+            deploy_secrets: DOCS_DEPLOY,
+          },
+          auth: { required: true, header: "Authorization: Bearer <API_TOKEN>" },
+          actions: ["login", "list", "create", "ask", "summarize", "delete"],
+        });
+      }
+      return json({ error: "Not found", paths: ["/", "/admin", "/docs"] }, 404);
     }
 
     if (request.method !== "POST") {
