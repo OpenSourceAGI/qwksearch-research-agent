@@ -38,9 +38,11 @@ import { useReadAloud, useLiveTranscription } from "use-voice-control/react";
 npx use-voice-control README.md -o readme.wav
 ```
 
-Peers: `react`, `react-dom`. `@huggingface/transformers`, `kokoro-js` and
-`@moonshine-ai/moonshine-js` are real dependencies — the models are large, so keep the
-TTS/STT surface out of a bundle that does not need it.
+Peers: `react`, `react-dom`. Optional peers for ONNX inference: `kokoro-js`
+(local TTS via onnxruntime-node/web) and `@moonshine-ai/moonshine-js` (in-browser
+STT via onnxruntime-web). Both are dynamic-imported only when that provider runs —
+install them in the app that needs the feature so unrelated packages do not pull
+ORT transitively.
 
 ## Recipes
 

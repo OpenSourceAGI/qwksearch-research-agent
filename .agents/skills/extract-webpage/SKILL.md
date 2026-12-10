@@ -37,6 +37,7 @@ a DOM `Document`, an HTML or Markdown **string**, or an `ArrayBuffer`/`Buffer`/
 | One extraction algorithm on its own | `extractMainContentFromHTML(...)` (Readability) / `extractMainContentFromHTML2(...)` (Mercury) |
 | Citation metadata only | `extractCite(document, options)` (from `extract-cite`; for a full LLM-completed citation use `extractCiteLLM`) |
 | Keyphrases, or keyphrases + summary sentences | `extractSEEKTOPIC(text, options)` |
+| Local MiniLM embeddings (optional ONNX) | `getEmbeddingModel(...)` / `convertTextToEmbedding(...)` — needs optional `@huggingface/transformers` |
 | Sentences / chunks / stems / topic tokens | `splitTextToSentences`, `splitTextSemanticChars`, `stemWordToRoot`, `convertTextToTokens`, `isWordCommonIgnored` |
 | Query completions | `suggestNextWordCompletions(...)` |
 | Root domain from a URL | `convertURLToDomain(url)` |

@@ -188,7 +188,16 @@ export class LiveTranscriber {
   }
 
   private async startMoonshine(): Promise<void> {
-    const Moonshine = await import("@moonshine-ai/moonshine-js");
+    let Moonshine: typeof import("@moonshine-ai/moonshine-js");
+    try {
+      Moonshine = await import("@moonshine-ai/moonshine-js");
+    } catch (error) {
+      throw new Error(
+        "Moonshine dictation needs the optional `@moonshine-ai/moonshine-js` package " +
+          "(pulls onnxruntime-web). Install it with `bun add @moonshine-ai/moonshine-js`. " +
+          `(import failed: ${error instanceof Error ? error.message : String(error)})`,
+      );
+    }
 
     const transcriber = new Moonshine.MicrophoneTranscriber(
       this.options.model ?? "model/small",

@@ -85,7 +85,14 @@ npx use-voice-control README.md -o readme.wav
 
 ```bash
 npm install use-voice-control
+# Optional ONNX engines (install only where you need them):
+npm install kokoro-js                  # local Kokoro TTS (onnxruntime-node/web)
+npm install @moonshine-ai/moonshine-js # in-browser Moonshine STT (onnxruntime-web)
 ```
+
+`kokoro-js` and `@moonshine-ai/moonshine-js` are optional peers — dynamic-imported
+only when that provider runs, so the rest of the monorepo does not have to pull
+onnxruntime for plain Deepgram / Web Speech usage.
 
 ### Basic STT Example
 

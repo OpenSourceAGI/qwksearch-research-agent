@@ -37,7 +37,7 @@ default the moment `search-engines-registry-list` is imported.
 | Category names / counts | `search.getCategories()`, `search.getCategoryStats()` |
 | Why an engine is being skipped | `search.getEngineStatus(name)`, `search.getAllEngineStatuses()` |
 | Query suggestions | `searchAutocomplete(query, backend, locale)`, `searchAutocompleteMulti(...)`, or a backend directly (`google`, `duckduckgo`, `brave`, `qwant`, `startpage`, `wikipedia`, `yandex`, `baidu`) |
-| Local next-word prediction instead of a network call | `predictNextWordsWithSmallLocalModel(...)` (`@huggingface/transformers`) |
+| Local next-word prediction instead of a network call | `predictNextWordsWithSmallLocalModel(...)` (optional `@huggingface/transformers` / onnxruntime) |
 | A hosted SearXNG instance | `searchSearxng(...)`, `searchWeb(...)` from `search-web-api/search/public-searxng` |
 | Tavily | `searchTavily(...)`, `getTavilyApiKey()`, `isTavilyConfigured()` |
 | An HTTP surface | `bun run dev` — Hono on `:3000`, Scalar docs at `/docs`, spec at `/openapi.json` |
