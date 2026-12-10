@@ -3,10 +3,10 @@
     <a href="https://qwksearch.com/api"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent/stargazers"><img src="https://img.shields.io/github/stars/OpenSourceAGI/qwksearch-research-agent" alt="GitHub Stars" /></a>
-    <a href="https://www.npmjs.com/package/notebooklm-api-client"><img src="https://img.shields.io/npm/dm/notebooklm-api-client.svg" alt="NPM Monthly Downloads" /></a>
-    <a href="https://www.npmjs.com/package/notebooklm-api-client"><img src="https://img.shields.io/npm/v/notebooklm-api-client.svg" alt="npm version" /></a>
-    <a href="https://www.npmjs.com/package/notebooklm-api-client"><img src="https://img.shields.io/npm/dt/notebooklm-api-client.svg" alt="NPM Total Downloads" /></a>
-    <a href="https://www.npmjs.com/package/notebooklm-api-client"><img src="https://img.shields.io/npm/types/notebooklm-api-client" alt="TypeScript types" /></a>
+    <a href="https://www.npmx.dev/package/notebooklm-api-client"><img src="https://img.shields.io/npm/dm/notebooklm-api-client.svg" alt="NPM Monthly Downloads" /></a>
+    <a href="https://www.npmx.dev/package/notebooklm-api-client"><img src="https://img.shields.io/npm/v/notebooklm-api-client.svg" alt="npm version" /></a>
+    <a href="https://www.npmx.dev/package/notebooklm-api-client"><img src="https://img.shields.io/npm/dt/notebooklm-api-client.svg" alt="NPM Total Downloads" /></a>
+    <a href="https://www.npmx.dev/package/notebooklm-api-client"><img src="https://img.shields.io/npm/types/notebooklm-api-client" alt="TypeScript types" /></a>
     <a href="https://packagephobia.com/result?p=notebooklm-api-client"><img src="https://packagephobia.com/badge?p=notebooklm-api-client" alt="Install size" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent/issues"><img src="https://img.shields.io/github/issues/OpenSourceAGI/qwksearch-research-agent?logo=github" alt="GitHub Issues" /></a>
@@ -73,13 +73,13 @@ The Worker uses Cloudflare Browser Rendering (Puppeteer) to automate Google logi
 
 ```bash
 # First call — enters email + password, triggers 2FA
-curl -X POST https://notebooklm-api.<you>.workers.dev \
+curl -X POST https://notebooklm-api-demo.<you>.workers.dev \
   -H "Authorization: Bearer $API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"action": "login"}'
 
 # If 2FA is required — pass the security code
-curl -X POST https://notebooklm-api.<you>.workers.dev \
+curl -X POST https://notebooklm-api-demo.<you>.workers.dev \
   -H "Authorization: Bearer $API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"action": "login", "securityCode": "123456"}'
@@ -89,22 +89,32 @@ Auth cookies are stored in the container's Durable Object storage and injected o
 
 ## Setup
 
-1. Set secrets:
+Dedicated Workers project name: **`notebooklm-api-demo`**
+(`wrangler.jsonc`). Expected URL: `https://notebooklm-api-demo.<account>.workers.dev`.
+
+**Docs:** [Fumadocs site](./site) · Help Docs [`/docs/notebooklm`](https://qwksearch.com/docs/notebooklm) · live [admin panel](https://notebooklm-api-demo.vtempest.workers.dev/admin)
+
+1. Set secrets (same names for Cursor / `.dev.vars` — see `.dev.vars.example`):
    ```bash
-   wrangler secret put API_TOKEN
-   wrangler secret put GOOGLE_EMAIL
-   wrangler secret put GOOGLE_PASSWORD
+   bunx wrangler secret put API_TOKEN
+   bunx wrangler secret put GOOGLE_EMAIL
+   bunx wrangler secret put GOOGLE_PASSWORD
    ```
 
-2. Deploy:
+2. Deploy (Docker required for the NotebookRunner container image):
    ```bash
-   cd packages/notebooklm-api
-   wrangler deploy
+   cd packages/notebooklm-api-client
+   bunx wrangler deploy
+   ```
+
+   Workers-only shell (no Container / Browser — documents the API):
+   ```bash
+   bunx wrangler deploy -c wrangler.demo-shell.jsonc
    ```
 
 3. Trigger login:
    ```bash
-   curl -X POST https://notebooklm-api.<you>.workers.dev \
+   curl -X POST https://notebooklm-api-demo.<you>.workers.dev \
      -H "Authorization: Bearer $TOKEN" \
      -d '{"action": "login"}'
    ```

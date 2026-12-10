@@ -1,0 +1,53 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Dedicated Workers project for this package — not shared with qwksearch-web
+  // or other demos. Live URL: https://notebooklm-api-demo.<account>.workers.dev
+  "name": "notebooklm-api-demo",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  // Preserve dashboard plaintext vars across deploys. Secrets are never wiped.
+  "keep_vars": true,
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "invocation_logs": true, "persist": true }
+  },
+  // Puppeteer Google sign-in (action: login) — matches Env.BROWSER in src/index.ts
+  "browser": {
+    "binding": "BROWSER"
+  },
+  // On-demand Python sandbox (notebooklm-py). Sleeps after 5m idle (see NotebookRunner).
+  "containers": [
+    {
+      "class_name": "NotebookRunner",
+      "image": "./Dockerfile",
+      // basic = 1/4 vCPU, 1 GiB — matches package readme cost notes
+      "instance_type": "basic",
+      "max_instances": 3
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NOTEBOOK_RUNNER",
+        "class_name": "NotebookRunner"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["NotebookRunner"]
+    }
+  ],
+  // Validated on deploy / wrangler types. Set with:
+  //   bunx wrangler secret put API_TOKEN
+  //   bunx wrangler secret put GOOGLE_EMAIL
+  //   bunx wrangler secret put GOOGLE_PASSWORD
+  // Same names for Cursor env secrets and .dev.vars (see .dev.vars.example).
+  "secrets": {
+    "required": ["API_TOKEN", "GOOGLE_EMAIL", "GOOGLE_PASSWORD"]
+  }
+}

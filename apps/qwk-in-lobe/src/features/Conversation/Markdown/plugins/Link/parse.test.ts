@@ -56,12 +56,12 @@ describe('parseLobeLink', () => {
   });
 
   it('labels npm packages by package name', () => {
-    expect(parseLobeLink('https://www.npmjs.com/package/@lobehub/ui')).toEqual({
+    expect(parseLobeLink('https://www.npmx.dev/package/@lobehub/ui')).toEqual({
       canonicalLabel: '@lobehub/ui',
       domain: 'npmjs.com',
       kind: 'generic',
     });
-    expect(parseLobeLink('https://www.npmjs.com/package/react/v/18.0.0')?.canonicalLabel).toBe(
+    expect(parseLobeLink('https://www.npmx.dev/package/react/v/18.0.0')?.canonicalLabel).toBe(
       'react',
     );
   });

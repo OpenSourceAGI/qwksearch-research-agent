@@ -36,6 +36,7 @@ things look similar:
 | Full citation (APA/MLA/Chicago) with an LLM, confidence, author bios | `extract-cite` | extract-cite |
 | PDF → structured HTML, optional Docling OCR | `extract-pdf` | extract-pdf |
 | YouTube transcripts without a browser | `extract-youtube` | extract-youtube |
+| Article & cite extraction benchmark (50 Vitest fixtures + QwkSearch cite search) | `ace-bench` | ace-bench |
 | Domain rank, source label, favicon | `domain-rank` | domain-rank |
 | JS-rendered page → HTML (self-hosted Puppeteer/JSDOM) | `render-url-to-html` | render-url-to-html |
 | JS-rendered page → HTML (Cloudflare Worker + sessions) | `html-renderer-api` | html-renderer-api |
@@ -44,6 +45,7 @@ things look similar:
 | NotebookLM automation in a sleeping container | `notebooklm-api-client` | notebooklm-client |
 | Speech-to-text, text-to-speech, read-aloud CLI | `use-voice-control` | use-voice-control |
 | The dock, the settings form, weather, trending news | `shadcn-app-dock`, `shadcn-settings`, `react-weather-forecast`, `trending-news-api` | shadcn-app-dock, shadcn-settings, weather-forecast, trending-news |
+| Homepage Imgur wallpaper catalog / randomize helpers | `wallpaper-art` | wallpaper-art |
 | Sponsored ads in chat answers and follow-ups, advertiser keyword panel | `ads-in-chat-answers` | ads-in-chat-answers |
 | The `/docs` help site | `qwksearch-help-docs` | qwksearch-help-docs |
 | Training a GPT from scratch on Wikipedia (Python) | `language-model-training` | language-model-training |

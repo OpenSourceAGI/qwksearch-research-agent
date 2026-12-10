@@ -1,0 +1,34 @@
+---
+title: Getting started
+description: Cloudflare Worker + Container bridge to Google NotebookLM.
+icon: Notebook
+---
+
+[`notebooklm-api-client`](https://www.npmjs.com/package/notebooklm-api-client) exposes one `POST` endpoint. The Worker authenticates with `API_TOKEN`, runs Puppeteer `login`, and proxies other actions to a sleeping Python container.
+
+**Live demo:** [notebooklm-api-demo.vtempest.workers.dev](https://notebooklm-api-demo.vtempest.workers.dev)  
+**Admin panel:** […/admin](https://notebooklm-api-demo.vtempest.workers.dev/admin)  
+**Help Docs mirror:** [qwksearch.com/docs/notebooklm](https://qwksearch.com/docs/notebooklm)
+
+## Actions
+
+| `action` | Handled by | Fields |
+| --- | --- | --- |
+| `login` | Worker + Browser | optional `securityCode` |
+| `list` | Container | — |
+| `create` | Container | `title`, `sourceUrls` |
+| `ask` | Container | `notebookId`, `prompt` |
+| `summarize` | Container | `sourceUrls`, `prompt` |
+| `delete` | Container | `notebookId` |
+
+```bash
+curl -X POST https://notebooklm-api-demo.vtempest.workers.dev \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -H "content-type: application/json" \
+  -d '{"action":"list"}'
+```
+
+## Next
+
+- [Admin login](/docs/admin-login) — step-by-step Google connect
+- [Deploy & secrets](/docs/deploy) — wrangler bindings and secret names

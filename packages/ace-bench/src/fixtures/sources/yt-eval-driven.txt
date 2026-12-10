@@ -1,0 +1,1 @@
+ACE BENCH stores expected substrings rather than brittle exact strings. That tolerates punctuation changes while still requiring oceans heat or transformer abstract phrases to appear. Live mode is opt in for nightly jobs.

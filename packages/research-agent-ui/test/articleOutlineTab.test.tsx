@@ -194,4 +194,16 @@ describe('ArticleExtractPanel sidebar tabs', () => {
       expect(target?.tagName).toMatch(/^H[123]$/);
     }
   });
+
+  it('keeps extracted article in its own overflow scroll region', async () => {
+    renderPanel();
+    const articleRegion = await waitFor(() => {
+      const region = document.querySelector('[data-article-scroll-region]');
+      expect(region).toBeTruthy();
+      return region as HTMLElement;
+    });
+    expect(articleRegion.className).toMatch(/overflow-y-auto/);
+    expect(articleRegion.className).toMatch(/min-h-0/);
+    expect(articleRegion.querySelector('#article-content')).toBeTruthy();
+  });
 });

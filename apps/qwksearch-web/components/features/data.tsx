@@ -825,7 +825,7 @@ export const PROJECT_BADGES: ProjectBadge[] = [
   {
     alt: "NPM monthly downloads",
     src: "https://img.shields.io/npm/dm/qwksearch-api-client.svg",
-    href: "https://www.npmjs.com/package/qwksearch-api-client",
+    href: "https://www.npmx.dev/package/qwksearch-api-client",
   },
   {
     alt: "Coverage",
@@ -855,7 +855,7 @@ export const PROJECT_BADGES: ProjectBadge[] = [
   {
     alt: "npm version",
     src: "https://img.shields.io/npm/v/qwksearch-api-client.svg",
-    href: "https://www.npmjs.com/package/qwksearch-api-client",
+    href: "https://www.npmx.dev/package/qwksearch-api-client",
   },
   {
     alt: "Join Discord",

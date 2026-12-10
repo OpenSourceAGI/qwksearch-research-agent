@@ -1,7 +1,24 @@
 /**
  * @fileoverview Local next-word prediction using the DistilGPT-2 model via Hugging Face Transformers.js.
+ *
+ * `@huggingface/transformers` (and its onnxruntime transitive deps) is an
+ * optional dependency — only install it when you call this helper.
  */
-import { pipeline, type TextGenerationSingle } from "@huggingface/transformers";
+
+type TextGenerationSingle = { generated_text: string };
+
+async function loadTransformersPipeline() {
+  try {
+    const { pipeline } = await import("@huggingface/transformers");
+    return pipeline;
+  } catch (error) {
+    throw new Error(
+      "Local next-word prediction needs the optional `@huggingface/transformers` package " +
+        "(pulls onnxruntime). Install it with `bun add @huggingface/transformers`. " +
+        `(import failed: ${error instanceof Error ? error.message : String(error)})`,
+    );
+  }
+}
 
 /**
  * Generates the next words for a given prompt using a text generation model.
@@ -25,6 +42,7 @@ export async function predictNextWordsWithSmallLocalModel(
   { model = "Xenova/distilgpt2", maxTokens = 16, modelParams = {} } = {}
 ): Promise<string> {
   if (!prompt) throw new Error("Prompt is required");
+  const pipeline = await loadTransformersPipeline();
   return (
     await (
       await pipeline("text-generation", model, {

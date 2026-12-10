@@ -14,7 +14,7 @@ Full export map: [API.md](API.md).
 
 | Import | Contains | Extra peers |
 | --- | --- | --- |
-| `research-agent-ui` | Chat, article reader, history, voice, app shell — **no editor** | `next`, `react`, `react-dom` |
+| `research-agent-ui` | Chat, article reader, history, voice, app shell — **no editor** | `next`, `react`, `react-dom` (+ optional `kokoro-js` for in-browser TTS / onnxruntime-web) |
 | `research-agent-ui/workspace` | All of the above **plus** `QwkSearchWorkspaceApp` and `ResearchWorkspaceView` | also `react-reason-editor`, `react-reason-editor-sidebar` |
 
 `/workspace` re-exports the whole root entry, so a host that wants documents imports

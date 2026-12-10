@@ -86,7 +86,8 @@ searchAutocompleteMulti(query, backends, locale?): Promise<string[]>
 
 Backends (`backends` map, also exported individually): `google`, `duckduckgo`,
 `brave`, `qwant`, `startpage`, `wikipedia`, `yandex`, `baidu`.
-`predictNextWordsWithSmallLocalModel(...)` runs a local transformers.js model instead.
+`predictNextWordsWithSmallLocalModel(...)` runs a local transformers.js model instead
+(optional `@huggingface/transformers` peer — pulls onnxruntime; dynamic-imported only when called).
 
 ## Alternative backends
 

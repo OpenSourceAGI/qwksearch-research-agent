@@ -1,0 +1,1 @@
+APA emphasizes author and date. MLA emphasizes author and page. Chicago notes and bibliography differ from author date. Automated extractors should keep confidence scores when a byline is ambiguous so researchers can review flagged fields.

@@ -3,10 +3,10 @@
     <a href="https://1computer.online/docs/packages/share-image"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/stargazers"><img src="https://img.shields.io/github/stars/OpenSourceAGI/dev-tools-starter-agent" alt="GitHub Stars" /></a>
-    <a href="https://www.npmjs.com/package/share-img"><img src="https://img.shields.io/npm/dm/share-img.svg" alt="NPM Monthly Downloads" /></a>
-    <a href="https://www.npmjs.com/package/share-img"><img src="https://img.shields.io/npm/v/share-img.svg" alt="npm version" /></a>
-    <a href="https://www.npmjs.com/package/share-img"><img src="https://img.shields.io/npm/dt/share-img.svg" alt="NPM Total Downloads" /></a>
-    <a href="https://www.npmjs.com/package/share-img"><img src="https://img.shields.io/npm/types/share-img" alt="TypeScript types" /></a>
+    <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/dm/share-img.svg" alt="NPM Monthly Downloads" /></a>
+    <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/v/share-img.svg" alt="npm version" /></a>
+    <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/dt/share-img.svg" alt="NPM Total Downloads" /></a>
+    <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/types/share-img" alt="TypeScript types" /></a>
     <a href="https://packagephobia.com/result?p=share-img"><img src="https://packagephobia.com/badge?p=share-img" alt="Install size" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/issues"><img src="https://img.shields.io/github/issues/OpenSourceAGI/dev-tools-starter-agent?logo=github" alt="GitHub Issues" /></a>
@@ -24,10 +24,10 @@
     <a href="https://1computer.online/docs/packages/share-image"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/stargazers"><img src="https://img.shields.io/github/stars/OpenSourceAGI/dev-tools-starter-agent" alt="GitHub Stars" /></a>
-    <a href="https://www.npmjs.com/package/share-img"><img src="https://img.shields.io/npm/dm/share-img.svg" alt="NPM Monthly Downloads" /></a>
-    <a href="https://www.npmjs.com/package/share-img"><img src="https://img.shields.io/npm/v/share-img.svg" alt="npm version" /></a>
-    <a href="https://www.npmjs.com/package/share-img"><img src="https://img.shields.io/npm/dt/share-img.svg" alt="NPM Total Downloads" /></a>
-    <a href="https://www.npmjs.com/package/share-img"><img src="https://img.shields.io/npm/types/share-img" alt="TypeScript types" /></a>
+    <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/dm/share-img.svg" alt="NPM Monthly Downloads" /></a>
+    <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/v/share-img.svg" alt="npm version" /></a>
+    <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/dt/share-img.svg" alt="NPM Total Downloads" /></a>
+    <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/types/share-img" alt="TypeScript types" /></a>
     <a href="https://packagephobia.com/result?p=share-img"><img src="https://packagephobia.com/badge?p=share-img" alt="Install size" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/issues"><img src="https://img.shields.io/github/issues/OpenSourceAGI/dev-tools-starter-agent?logo=github" alt="GitHub Issues" /></a>
