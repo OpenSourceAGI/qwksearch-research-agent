@@ -213,7 +213,7 @@ const GITHUB_JSON = {
 };
 const GITLAB_JSON = [{ web_url: "https://gitlab.com/user/repo", name: "repo", description: "A gitlab repo", namespace: { name: "user" }, tag_list: [], star_count: 5, last_activity_at: "2024-01-01T00:00:00Z" }];
 const STACKOVERFLOW_JSON = { items: [{ link: "https://stackoverflow.com/q/1", title: "How to test?", tags: ["javascript", "testing"] }] };
-const NPM_JSON = { objects: [{ package: { name: "express", description: "Fast web framework", links: { npm: "https://www.npmjs.com/package/express" } } }] };
+const NPM_JSON = { objects: [{ package: { name: "express", description: "Fast web framework", links: { npm: "https://www.npmx.dev/package/express" } } }] };
 const CRATES_JSON = { crates: [{ name: "serde", max_version: "1.0.0", description: "A serialization framework", downloads: 100000, recent_downloads: 5000 }] };
 const DOCKERHUB_JSON = { results: [{ name: "nginx", namespace: "library", description: "Official nginx image", star_count: 100, pull_count: 1000000, is_official: true }] };
 const PYPI_HTML = `<html><body>

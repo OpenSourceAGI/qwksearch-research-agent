@@ -1,6 +1,6 @@
 # investing examples
 
-Ready-to-run projects built on the [`investing`](https://www.npmjs.com/package/investing) package. Each one opens in StackBlitz with dependencies installed and `npm start` wired up; the two Worker projects also deploy to Cloudflare with `npm run deploy`.
+Ready-to-run projects built on the [`investing`](https://www.npmx.dev/package/investing) package. Each one opens in StackBlitz with dependencies installed and `npm start` wired up; the two Worker projects also deploy to Cloudflare with `npm run deploy`.
 
 | Example | What it does | |
 | --- | --- | --- |

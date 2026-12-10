@@ -4,7 +4,7 @@
 >
 > Source: https://investing-lib.vercel.app/docs/live-data
 
-`src/live-data/dukascopy-client.ts` wraps [`dukascopy-node`](https://www.npmjs.com/package/dukascopy-node). It
+`src/live-data/dukascopy-client.ts` wraps [`dukascopy-node`](https://www.npmx.dev/package/dukascopy-node). It
 is **not exported from the package yet**, so import it from source (it only depends on `dukascopy-node`,
 which `investing` already installs):
 

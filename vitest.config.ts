@@ -63,6 +63,7 @@ export default defineConfig({
       'packages/trending-news-api',
       'packages/use-voice-control',
       'packages/qwksearch-help-docs',
+      'packages/wallpaper-art',
       'packages/write-language',
       '.github/scripts',
     ],
