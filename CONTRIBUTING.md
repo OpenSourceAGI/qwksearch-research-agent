@@ -37,7 +37,7 @@ Avoid starting a large implementation before maintainers have had a chance to co
 
 ## Development Setup
 
-The fastest way to get the project running is [`git0`](https://www.npmjs.com/package/git0) — it downloads the repo, detects the project type, installs dependencies with Bun, and opens your editor in one step:
+The fastest way to get the project running is [`git0`](https://www.npmx.dev/package/git0) — it downloads the repo, detects the project type, installs dependencies with Bun, and opens your editor in one step:
 
 ```bash
 npx git0 OpenSourceAGI/qwksearch-research-agent

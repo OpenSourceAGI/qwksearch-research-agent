@@ -84,7 +84,7 @@ export const metNoProvider: WeatherProvider = {
       headers: {
         // met.no asks every client to identify itself; browsers refuse to set
         // this header, in which case the request simply goes out without it.
-        'User-Agent': 'use-weather-forecast (https://npmjs.com/package/use-weather-forecast)',
+        'User-Agent': 'use-weather-forecast (https://npmx.dev/package/use-weather-forecast)',
         ...request.transport.headers,
       },
     });

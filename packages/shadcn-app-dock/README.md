@@ -3,10 +3,10 @@
     <a href="https://qwksearch.com/api"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent/stargazers"><img src="https://img.shields.io/github/stars/OpenSourceAGI/qwksearch-research-agent" alt="GitHub Stars" /></a>
-    <a href="https://www.npmjs.com/package/shadcn-app-dock"><img src="https://img.shields.io/npm/dm/shadcn-app-dock.svg" alt="NPM Monthly Downloads" /></a>
-    <a href="https://www.npmjs.com/package/shadcn-app-dock"><img src="https://img.shields.io/npm/v/shadcn-app-dock.svg" alt="npm version" /></a>
-    <a href="https://www.npmjs.com/package/shadcn-app-dock"><img src="https://img.shields.io/npm/dt/shadcn-app-dock.svg" alt="NPM Total Downloads" /></a>
-    <a href="https://www.npmjs.com/package/shadcn-app-dock"><img src="https://img.shields.io/npm/types/shadcn-app-dock" alt="TypeScript types" /></a>
+    <a href="https://www.npmx.dev/package/shadcn-app-dock"><img src="https://img.shields.io/npm/dm/shadcn-app-dock.svg" alt="NPM Monthly Downloads" /></a>
+    <a href="https://www.npmx.dev/package/shadcn-app-dock"><img src="https://img.shields.io/npm/v/shadcn-app-dock.svg" alt="npm version" /></a>
+    <a href="https://www.npmx.dev/package/shadcn-app-dock"><img src="https://img.shields.io/npm/dt/shadcn-app-dock.svg" alt="NPM Total Downloads" /></a>
+    <a href="https://www.npmx.dev/package/shadcn-app-dock"><img src="https://img.shields.io/npm/types/shadcn-app-dock" alt="TypeScript types" /></a>
     <a href="https://packagephobia.com/result?p=shadcn-app-dock"><img src="https://packagephobia.com/badge?p=shadcn-app-dock" alt="Install size" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent/issues"><img src="https://img.shields.io/github/issues/OpenSourceAGI/qwksearch-research-agent?logo=github" alt="GitHub Issues" /></a>
@@ -41,7 +41,7 @@ optional dropdown menu and a built-in **shadcn theme switcher**.
 
 Tailwind CSS with the shadcn design tokens (CSS variables like `--card`, `--accent`,
 `--primary`). For the color themes, import the stylesheet shipped by
-[`shadcn-theme-menu`](https://www.npmjs.com/package/shadcn-theme-menu):
+[`shadcn-theme-menu`](https://www.npmx.dev/package/shadcn-theme-menu):
 
 ```ts
 import "shadcn-theme-menu/themes.css"

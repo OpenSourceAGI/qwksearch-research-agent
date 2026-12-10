@@ -101,7 +101,7 @@ snowfall?, windSpeed? }`, `HourlyWeather` (adds `precipitationProbability`) and
 ## The transport, and the `?` trap
 
 Every request goes through `grabJson` in `src/api/http.ts`, which wraps
-[`grab-url`](https://npmjs.com/package/grab-url) and adds the labelled error, the status
+[`grab-url`](https://npmx.dev/package/grab-url) and adds the labelled error, the status
 classification and the backoff. One thing in there is not incidental:
 
 > **`grabJson` hands grab-url a bare path and passes the query as grab-url options.**

@@ -162,6 +162,6 @@ try {
 
 ## References
 
-- [kokoro-js npm](https://www.npmjs.com/package/kokoro-js)
+- [kokoro-js npm](https://www.npmx.dev/package/kokoro-js)
 - [Kokoro ONNX Model](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
 - [Deepgram Aura](https://developers.cloudflare.com/workers-ai/models/deepgram-aura/)

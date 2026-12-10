@@ -1,8 +1,8 @@
 # qwksearch-mcp-server
 
 <p>
-    <a href="https://www.npmjs.com/package/qwksearch-mcp-server"><img src="https://img.shields.io/npm/v/qwksearch-mcp-server.svg" alt="npm version" /></a>
-    <a href="https://www.npmjs.com/package/qwksearch-mcp-server"><img src="https://img.shields.io/npm/dm/qwksearch-mcp-server.svg" alt="NPM Monthly Downloads" /></a>
+    <a href="https://www.npmx.dev/package/qwksearch-mcp-server"><img src="https://img.shields.io/npm/v/qwksearch-mcp-server.svg" alt="npm version" /></a>
+    <a href="https://www.npmx.dev/package/qwksearch-mcp-server"><img src="https://img.shields.io/npm/dm/qwksearch-mcp-server.svg" alt="NPM Monthly Downloads" /></a>
     <a href="https://qwksearch.com/docs/mcp-server"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
     <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-stdio-000000" alt="MCP over stdio" /></a>
     <img src="https://img.shields.io/badge/Bun-14151A?logo=bun&logoColor=white" alt="Bun" />

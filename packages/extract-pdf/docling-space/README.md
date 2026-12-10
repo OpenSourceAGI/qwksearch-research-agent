@@ -12,7 +12,7 @@ pinned: false
 
 # extract-pdf Docling processor (Gradio)
 
-Remote [Granite Docling](https://huggingface.co/ibm-granite/granite-docling-258M) OCR for [`extract-pdf`](https://www.npmjs.com/package/extract-pdf), packaged as a Hugging Face **Gradio** Space with ZeroGPU support.
+Remote [Granite Docling](https://huggingface.co/ibm-granite/granite-docling-258M) OCR for [`extract-pdf`](https://www.npmx.dev/package/extract-pdf), packaged as a Hugging Face **Gradio** Space with ZeroGPU support.
 
 It takes **one already-rasterized page image** and returns the model's doctags, or sanitized HTML. It never sees a whole PDF. Parsing, deciding which pages need OCR (`scanPagesForOCR`) and rasterizing them stay with the caller, so one long document can't monopolize a small Space.
 

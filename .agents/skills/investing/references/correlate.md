@@ -17,7 +17,7 @@ import {
 } from "investing";
 ```
 
-Backed by the native [`xgboost_node`](https://www.npmjs.com/package/xgboost_node) binding, so it runs in
+Backed by the native [`xgboost_node`](https://www.npmx.dev/package/xgboost_node) binding, so it runs in
 Node or Bun on a server — not in the browser and not on Cloudflare Workers. The model lives in that binding:
 `trainModels` replaces it, `predictFuture` and `saveModel` use whatever was trained or loaded last.
 
