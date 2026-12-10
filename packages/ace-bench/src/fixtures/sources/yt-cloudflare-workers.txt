@@ -1,0 +1,1 @@
+Edge runtimes need careful bundling. Keep pdfjs behind a dynamic import. Prefer slim citation databases unless you explicitly load the full names list. Timeouts should fail with structured errors instead of hanging the isolate.

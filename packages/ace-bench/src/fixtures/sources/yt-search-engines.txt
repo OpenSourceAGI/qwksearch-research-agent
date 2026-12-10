@@ -1,0 +1,1 @@
+Meta search queries many engines, deduplicates URLs and ranks by signals like domain authority and recency. QwkSearch exposes this through agent search so citation lookup can resolve a reference string to candidate source URLs.

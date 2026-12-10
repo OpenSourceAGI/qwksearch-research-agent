@@ -1,0 +1,60 @@
+{
+  "name": "ace-bench",
+  "version": "0.1.0",
+  "description": "ACE-BENCH — Article & Cite Extraction Benchmark: Vitest fixtures and runners for extract-webpage, extract-pdf, extract-youtube and QwkSearch cite search (fixture-backed CI, live API hooks).",
+  "type": "module",
+  "author": "vtempest <grokthiscontact@gmail.com>",
+  "license": "rights.institute/PROSPER",
+  "homepage": "https://extract.js.org/docs/ace-bench",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenSourceAGI/qwksearch-research-agent.git",
+    "directory": "packages/ace-bench"
+  },
+  "bugs": {
+    "url": "https://github.com/OpenSourceAGI/qwksearch-research-agent/issues"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixtures": "./src/fixtures/catalog.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:live": "ACE_BENCH_LIVE=1 vitest run",
+    "test:coverage": "vitest run --coverage",
+    "generate:fixtures": "bun ./scripts/generate-fixtures.ts"
+  },
+  "dependencies": {
+    "extract-cite": "workspace:*",
+    "extract-webpage": "workspace:*",
+    "qwksearch-api-client": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.5.0",
+    "@vitest/coverage-v8": "^5.0.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "keywords": [
+    "ace-bench",
+    "extract",
+    "citation",
+    "benchmark",
+    "vitest",
+    "extract-webpage",
+    "extract-pdf",
+    "extract-youtube",
+    "qwksearch"
+  ]
+}

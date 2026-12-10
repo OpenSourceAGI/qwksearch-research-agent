@@ -76,7 +76,7 @@ declare interface Config<T extends ClientOptions_2 = ClientOptions_2> extends Om
      * Please don't use the Fetch client for Next.js applications. The `next`
      * options won't have any effect.
      *
-     * Install {@link https://www.npmjs.com/package/@hey-api/client-next `@hey-api/client-next`} instead.
+     * Install {@link https://www.npmx.dev/package/@hey-api/client-next `@hey-api/client-next`} instead.
      */
     next?: never;
     /**

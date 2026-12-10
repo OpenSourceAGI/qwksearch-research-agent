@@ -7,10 +7,10 @@
     <a href="https://qwksearch.com/api"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent/stargazers"><img src="https://img.shields.io/github/stars/OpenSourceAGI/qwksearch-research-agent" alt="GitHub Stars" /></a>
-    <a href="https://www.npmjs.com/package/use-voice-control"><img src="https://img.shields.io/npm/dm/use-voice-control.svg" alt="NPM Monthly Downloads" /></a>
-    <a href="https://www.npmjs.com/package/use-voice-control"><img src="https://img.shields.io/npm/v/use-voice-control.svg" alt="npm version" /></a>
-    <a href="https://www.npmjs.com/package/use-voice-control"><img src="https://img.shields.io/npm/dt/use-voice-control.svg" alt="NPM Total Downloads" /></a>
-    <a href="https://www.npmjs.com/package/use-voice-control"><img src="https://img.shields.io/npm/types/use-voice-control" alt="TypeScript types" /></a>
+    <a href="https://www.npmx.dev/package/use-voice-control"><img src="https://img.shields.io/npm/dm/use-voice-control.svg" alt="NPM Monthly Downloads" /></a>
+    <a href="https://www.npmx.dev/package/use-voice-control"><img src="https://img.shields.io/npm/v/use-voice-control.svg" alt="npm version" /></a>
+    <a href="https://www.npmx.dev/package/use-voice-control"><img src="https://img.shields.io/npm/dt/use-voice-control.svg" alt="NPM Total Downloads" /></a>
+    <a href="https://www.npmx.dev/package/use-voice-control"><img src="https://img.shields.io/npm/types/use-voice-control" alt="TypeScript types" /></a>
     <a href="https://packagephobia.com/result?p=use-voice-control"><img src="https://packagephobia.com/badge?p=use-voice-control" alt="Install size" /></a>
     <br />
     <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent/issues"><img src="https://img.shields.io/github/issues/OpenSourceAGI/qwksearch-research-agent?logo=github" alt="GitHub Issues" /></a>
@@ -29,7 +29,7 @@
 <!-- skills:install:end -->
 
 <p align="center">
-    <a href="https://www.npmjs.com/package/use-voice-control">NPM</a> •
+    <a href="https://www.npmx.dev/package/use-voice-control">NPM</a> •
     <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/use-voice-control">GitHub</a> •
     <a href="https://discord.gg/SJdBqBz3tV">Discord</a>
 </p>

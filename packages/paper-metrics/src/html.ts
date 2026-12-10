@@ -10,7 +10,7 @@ import { getTextMetrics, type TextMetrics } from "./metrics.js"
 
 const DROP = /<(script|style|noscript|template|svg|math|head|iframe|object|canvas|button|select)\b[^>]*>[\s\S]*?<\/\1\s*>/gi
 const BLOCK =
-  /<\/?(?:p|div|section|article|aside|header|footer|main|nav|h[1-6]|li|ul|ol|dl|dt|dd|blockquote|pre|figure|figcaption|table|thead|tbody|tfoot|tr|td|th|caption|details|summary|hr|address|form|fieldset)\b[^>]*>/gi
+  /<\/?(?:p|div|section|article|aside|header|footer|main|nav|h[1-6]|li|ul|ol|dl|dt|dd|blockquote|pre|figure|figcaption|table|thead|tbody|tfoot|tr|td|th|caption|details|summary|hr|address|form|fieldset)(?=[\s/>])[^>]*>/gi
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", hellip: "…", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”" }
 
 function decodeEntities(text: string): string {

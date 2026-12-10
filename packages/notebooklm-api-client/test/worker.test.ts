@@ -41,7 +41,7 @@ describe('worker fetch: CORS preflight', () => {
 
     expect(res.status).toBe(200);
     expect(res.headers.get('access-control-allow-origin')).toBe('*');
-    expect(res.headers.get('access-control-allow-methods')).toBe('POST, OPTIONS');
+    expect(res.headers.get('access-control-allow-methods')).toBe('GET, POST, OPTIONS');
     expect(res.headers.get('access-control-allow-headers')).toBe('content-type, authorization');
     expect(await res.text()).toBe('');
   });
@@ -57,7 +57,31 @@ describe('worker fetch: CORS preflight', () => {
 });
 
 describe('worker fetch: method and auth guards', () => {
-  it.each(['GET', 'PUT', 'DELETE'])('rejects %s with 405', async (method) => {
+  it('serves GET / as JSON service info', async () => {
+    const { env } = createEnv();
+
+    const res = await worker.fetch(new Request('https://worker.example/', { method: 'GET' }), env);
+
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.service).toBe('notebooklm-api-demo');
+    expect(body.mode).toBe('full');
+  });
+
+  it('serves GET /admin as HTML', async () => {
+    const { env } = createEnv();
+
+    const res = await worker.fetch(
+      new Request('https://worker.example/admin', { method: 'GET' }),
+      env,
+    );
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('text/html');
+    expect(await res.text()).toContain('NotebookLM admin');
+  });
+
+  it.each(['PUT', 'DELETE'])('rejects %s with 405', async (method) => {
     const { env } = createEnv();
 
     const res = await worker.fetch(new Request('https://worker.example/', { method }), env);

@@ -1,6 +1,6 @@
 export const DEMO_URL = '/demo';
 
-export const NPM_URL = 'https://www.npmjs.com/package/domain-rank';
+export const NPM_URL = 'https://www.npmx.dev/package/domain-rank';
 
 export const GITHUB_URL = 'https://github.com/OpenSourceAGI/qwksearch-research-agent';
 

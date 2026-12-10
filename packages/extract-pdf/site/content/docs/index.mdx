@@ -9,6 +9,7 @@ icon: BookOpen
   <Card title="extract-pdf" href="/docs/pdf" description="A PDF to structured HTML, with OCR only for the pages that need it." />
   <Card title="extract-webpage" href="/docs/webpage" description="Any URL to its main content and a citation." />
   <Card title="extract-youtube" href="/docs/youtube" description="Any YouTube video to its transcript, with a floating player and video library for React." />
+  <Card title="ACE-BENCH" href="/docs/ace-bench" description="Article & Cite Extraction Benchmark — 50 Vitest fixtures for web, PDF, YouTube and QwkSearch cite search." />
 </Cards>
 
 When people hand a research tool a document, they expect an answer at once, not after minutes of OCR. These packages are built around that:
@@ -51,3 +52,4 @@ console.log(transcript.toRawData().slice(0, 3)); // [{ text, start, duration }, 
 - **[extract-pdf](/docs/pdf)**: options, [parse methods](/docs/pdf/parse-methods), [OCR](/docs/pdf/ocr) and [running on Workers](/docs/pdf/workers).
 - **[extract-webpage](/docs/webpage)**: [citations](/docs/webpage/cite), [scraping](/docs/webpage/scrape) and [text tools](/docs/webpage/text-tools).
 - **[extract-youtube](/docs/youtube)**: [transcripts](/docs/youtube/transcripts), [formatters](/docs/youtube/formatters), the [floating player](/docs/youtube/react/floating-player), the [video grid](/docs/youtube/react/video-grid) and the [library admin API](/docs/youtube/admin/library-api). Try them on the [YouTube tab of the live demo](/demo#youtube).
+- **[ACE-BENCH](/docs/ace-bench)**: fifty Vitest fixtures for article and cite extraction (web, PDF, YouTube) plus [QwkSearch cite search](/docs/ace-bench/live-api).
