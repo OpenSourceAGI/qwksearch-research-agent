@@ -1,0 +1,1 @@
+Bot detection breaks naive scrapers. Prefer semantic extraction with Readability after you obtain HTML. When JavaScript rendering is required, route through a headless browser service and then run citation extraction on the cleaned document.

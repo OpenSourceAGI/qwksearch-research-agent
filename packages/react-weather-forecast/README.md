@@ -4,9 +4,9 @@
         <br />
     <a href="https://qwksearch.com/api"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
     <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent/stargazers"><img src="https://img.shields.io/github/stars/OpenSourceAGI/qwksearch-research-agent" alt="GitHub Stars" /></a>
-    <a href="https://www.npmjs.com/package/use-weather-forecast"><img src="https://img.shields.io/npm/dm/use-weather-forecast.svg" alt="NPM Monthly Downloads" /></a>
-    <a href="https://www.npmjs.com/package/use-weather-forecast"><img src="https://img.shields.io/npm/v/use-weather-forecast.svg" alt="npm version" /></a>
-    <a href="https://www.npmjs.com/package/use-weather-forecast"><img src="https://img.shields.io/npm/dt/use-weather-forecast.svg" alt="NPM Total Downloads" /></a>        <a href="https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent" aria-label="Coverage">
+    <a href="https://www.npmx.dev/package/use-weather-forecast"><img src="https://img.shields.io/npm/dm/use-weather-forecast.svg" alt="NPM Monthly Downloads" /></a>
+    <a href="https://www.npmx.dev/package/use-weather-forecast"><img src="https://img.shields.io/npm/v/use-weather-forecast.svg" alt="npm version" /></a>
+    <a href="https://www.npmx.dev/package/use-weather-forecast"><img src="https://img.shields.io/npm/dt/use-weather-forecast.svg" alt="NPM Total Downloads" /></a>        <a href="https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent" aria-label="Coverage">
 <img src="https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent/graph/badge.svg?component=package-react-weather-forecast" alt="Coverage">
 </a>
     <br />
@@ -36,7 +36,7 @@ React weather forecast component using Open-Meteo for current, hourly, and daily
 - Current weather.
 - Next hours forecast.
 - Next days forecast.
-- Sunrise and sunset, computed on the device with [SunCalc](https://www.npmjs.com/package/suncalc)
+- Sunrise and sunset, computed on the device with [SunCalc](https://www.npmx.dev/package/suncalc)
   (no API call), with whichever comes next highlighted and a countdown to it.
 - Four weather upstreams tried in order, four IP geolocation upstreams behind that.
 - Every request validated before it is sent, retried with backoff when it can recover.
@@ -80,7 +80,7 @@ the package does when an upstream misbehaves.
 Two different things produced this, and both are fixed.
 
 **A malformed URL.** Requests go through
-[`grab-url`](https://www.npmjs.com/package/grab-url), which turns every option
+[`grab-url`](https://www.npmx.dev/package/grab-url), which turns every option
 it does not recognise into the GET query string and concatenates it onto the
 path. Passing it a URL that already had a query gave the request *two* `?`, and
 the last real parameter value absorbed the leftover option:
@@ -111,7 +111,7 @@ Everything that goes into a request is validated first:
 
 ### Retries
 
-Requests go through [`grab-url`](https://www.npmjs.com/package/grab-url) rather
+Requests go through [`grab-url`](https://www.npmx.dev/package/grab-url) rather
 than `fetch`. Each one is tried up to `retryAttempts` times (3 by default for a
 forecast, 2 per geolocation provider since that chain is longer) with
 exponential backoff from `retryDelay` (400ms, then 800ms, ...). A `429`, a
@@ -179,7 +179,7 @@ each provider said. `reloadAttempts={0}` shows it immediately instead.
 ## Sunrise and sunset
 
 Both layouts show sunrise and sunset, worked out locally from the forecast
-location's coordinates with [SunCalc](https://www.npmjs.com/package/suncalc),
+location's coordinates with [SunCalc](https://www.npmx.dev/package/suncalc),
 so they cost no request and work with every weather provider and every cached
 forecast. Times are formatted in the location's own time zone.
 
@@ -313,6 +313,6 @@ or when `localStorage` is unavailable/full.
 - Open-Meteo powers the forecast data, with met.no and wttr.in behind it.
 - Cloudflare's `request.cf`, ipwho.is, ipapi.co, get.geojs.io and freeipapi.com
   power IP geolocation (see above).
-- HTTP requests go through [`grab-url`](https://www.npmjs.com/package/grab-url), the
+- HTTP requests go through [`grab-url`](https://www.npmx.dev/package/grab-url), the
   repo-wide client, rather than raw `fetch`. It is the package's only runtime
   dependency.

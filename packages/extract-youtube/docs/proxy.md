@@ -89,7 +89,7 @@ const api = new YouTubeTranscriptApi({
 edge runtimes have no `net`/`tls` and ignore the `agent` option entirely, so on
 Workers a `proxyConfig` silently fetches direct.
 
-[hpa]: https://www.npmjs.com/package/https-proxy-agent
+[hpa]: https://www.npmx.dev/package/https-proxy-agent
 
 What works there is a *fetch-through* proxy: an HTTP endpoint that takes the
 target URL and fetches it for you (Bright Data / ScrapingBee / ScraperAPI all

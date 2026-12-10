@@ -1,0 +1,1 @@
+In this demo we convert a scanned PDF into structured HTML. First we detect which pages need OCR. Then Docling runs on those pages only while digital text pages stay on the fast path. The output preserves headings, lists and footnotes so citations remain usable.
