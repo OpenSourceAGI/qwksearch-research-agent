@@ -114,4 +114,74 @@ describe('extractHumanName', () => {
       author_type: 1,
     });
   });
+  describe('edge cases', () => {
+    it('returns empty output for whitespace-only and non-string inputs', () => {
+      const empty = { author_cite: '', author_short: '', author_type: 4 };
+      expect(extractHumanName('   ')).toEqual(empty);
+      expect(extractHumanName(123 as unknown as string)).toEqual(empty);
+      expect(extractHumanName(undefined as unknown as string)).toEqual(empty);
+      expect(extractHumanName({} as unknown as string)).toEqual(empty);
+    });
+
+    it('strips the "by" prefix case-insensitively with or without a colon', () => {
+      for (const input of ['by John Doe', 'BY: John Doe', 'By:John Doe']) {
+        expect(extractHumanName(input).author_cite).toBe('Doe, John');
+      }
+    });
+
+    it('handles a mononym and a two-letter name without throwing', () => {
+      expect(extractHumanName('Madonna').author_cite).toBe('Madonna');
+      expect(extractHumanName('A B')).toMatchObject({ author_cite: 'B, A', author_type: 1 });
+    });
+
+    it('keeps multiple middle names', () => {
+      expect(extractHumanName('John Quincy Adams Doe').author_cite).toBe('Doe, John Quincy Adams');
+    });
+
+    it('abbreviates every author given name, not only the first', () => {
+      expect(
+        extractHumanName('John Quincy Doe and Jane Smith', { formatCiteShortenAuthor: true }),
+      ).toEqual({
+        author_cite: 'Doe, J. Q. & Smith, J.',
+        author_short: 'Doe & Smith',
+        author_type: 2,
+      });
+    });
+
+    it('lists four authors in full only when the et-al threshold is raised', () => {
+      const input = 'John Doe, Jane Smith, Alex Jones, Bob Lee';
+      expect(extractHumanName(input).author_cite).toBe('Doe, John et al.');
+      expect(extractHumanName(input, { maxAuthorsBeforeEtAl: 3 }).author_cite).toBe('Doe, John et al.');
+      expect(extractHumanName(input, { maxAuthorsBeforeEtAl: 4 })).toEqual({
+        author_cite: 'Doe, John, Smith, Jane, Jones, Alex & Lee, Bob',
+        author_short: 'Doe et al.',
+        author_type: 3,
+      });
+    });
+
+    it('does not mutate or depend on shared options between calls', () => {
+      const opts = { formatCiteShortenAuthor: true };
+      const first = extractHumanName('John Doe', opts);
+      const second = extractHumanName('John Doe', opts);
+      expect(first).toEqual(second);
+      expect(opts).toEqual({ formatCiteShortenAuthor: true });
+    });
+
+    it('treats a mixed person-and-organization pair as two authors', () => {
+      expect(extractHumanName('John Doe and Acme Corp').author_type).toBe(2);
+    });
+
+    it('always returns the three result keys with a valid author_type', () => {
+      for (const input of ['', 'John Doe', 'Reuters', 'A, B, C, D', 'Dr. X']) {
+        const r = extractHumanName(input);
+        expect(Object.keys(r).sort()).toEqual(['author_cite', 'author_short', 'author_type']);
+        expect([1, 2, 3, 4]).toContain(r.author_type);
+      }
+    });
+
+    // Known gaps, tracked rather than pinned: a trailing credential or a
+    // "Last, First" inversion is currently split into two authors.
+    it.todo('keeps "John Doe, PhD" as one author');
+    it.todo('parses "Doe, John" as one inverted author');
+  });
 });
