@@ -50,7 +50,7 @@ by hand.
 
 | Workflow | Trigger | What it guards |
 | --- | --- | --- |
-| `test-coverage.yml` | push to master, PR | One matrix job per package, `fail-fast: false`, uploads to Codecov |
+| `test-coverage.yml` | push to master, PR | One matrix job per covered `packages/*` and `apps/*` workspace, `fail-fast: false`, uploads to Codecov |
 | `test-web-api.yml` | paths under `apps/qwksearch-web` and two packages | The web app's own suite |
 | `lobehub-engine.yml` | paths under `apps/qwk-in-lobe` | The one job that installs that workspace: the QwkSearch type-check and integration suite |
 | `lockfile.yml` | push, PR | `bun install --frozen-lockfile` with the pinned bun — this is what the Cloudflare build runs |

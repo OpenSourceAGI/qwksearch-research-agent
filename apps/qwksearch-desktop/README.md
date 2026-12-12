@@ -1,5 +1,7 @@
 # `qwksearch-desktop`
 
+[![Coverage](https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent/graph/badge.svg?component=app-qwksearch-desktop)](https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent)
+
 Select text in any application, press <kbd>Alt</kbd>+<kbd>`</kbd>, and the
 selection opens as a QwkSearch query in your browser. A tray app that stays out
 of the way: the window is 10×10 and hidden, and autostart is enabled on first
