@@ -15,40 +15,21 @@
 
 import { HCKRNEWS_SOURCE, getHckrNewsHeadlines, parseHckrNewsLimit } from './hckrnews';
 import { HCKR_SOURCE, getHckrHeadlines, parseHckrLimit } from './hckr';
+import type {
+  TrendingNewsWireArticle,
+  TrendingNewsWireResponse,
+  TrendingNewsWireTopic,
+  TrendingNewsWireTopicResponse,
+} from './wire';
 
 export * from './hckrnews';
 export * from './hckr';
-
-/** One headline, in the snake_case wire shape the client maps to camelCase. */
-export interface TrendingNewsWireArticle {
-  title: string;
-  url?: string;
-  source?: string;
-  published_at?: string;
-  image_url?: string;
-  /** Hacker News score, for `source=hckrnews` headlines. */
-  points?: number;
-  /** Hacker News comment count, for `source=hckrnews` headlines. */
-  comments?: number;
-  /** The Hacker News discussion page, for `source=hckrnews` headlines. */
-  discussion_url?: string;
-}
-
-/** One trending topic with the headlines matched to it. */
-export interface TrendingNewsWireTopic {
-  topic: string;
-  wiki_rank?: number;
-  wiki_views?: number;
-  news_count: number;
-  articles: TrendingNewsWireArticle[];
-}
-
-/** Body of `GET /` — the daily trending list. */
-export interface TrendingNewsWireResponse {
-  source: string;
-  date: string;
-  topics: TrendingNewsWireTopic[];
-}
+export type {
+  TrendingNewsWireArticle,
+  TrendingNewsWireResponse,
+  TrendingNewsWireTopic,
+  TrendingNewsWireTopicResponse,
+} from './wire';
 
 /**
  * The most topics a caller may name in `?topics=`. Each one costs an upstream
@@ -56,13 +37,6 @@ export interface TrendingNewsWireResponse {
  * request.
  */
 export const MAX_CUSTOM_TOPICS = 20;
-
-/** Body of `GET /?topic=…` — headlines for one topic. */
-export interface TrendingNewsWireTopicResponse {
-  topic: string;
-  news_count: number;
-  articles: TrendingNewsWireArticle[];
-}
 
 export interface TrendingTopicsOptions {
   /** The News API (thenewsapi.com) token. */

@@ -18,12 +18,14 @@ const mocks = vi.hoisted(() => ({
   connectorToolUpsertMany: vi.fn(),
   connectorUpdate: vi.fn(),
   getRawComposioTools: vi.fn(),
+  isComposioClientAvailable: vi.fn(() => true),
   // config
   getServerComposioAuthConfigId: vi.fn(),
   // plugin model
   pluginCreate: vi.fn(),
   pluginDelete: vi.fn(),
   pluginFindById: vi.fn(),
+  pluginQuery: vi.fn(),
   pluginUpdate: vi.fn(),
 }));
 
@@ -38,6 +40,7 @@ vi.mock('@/database/models/plugin', () => ({
     create: mocks.pluginCreate,
     delete: mocks.pluginDelete,
     findById: mocks.pluginFindById,
+    query: mocks.pluginQuery,
     update: mocks.pluginUpdate,
   })),
 }));
@@ -69,15 +72,38 @@ vi.mock('@/libs/composio', () => ({
     },
     tools: { getRawComposioTools: mocks.getRawComposioTools },
   }),
+  isComposioClientAvailable: mocks.isComposioClientAvailable,
 }));
 
 const caller = () => composioRouter.createCaller({ userId: 'user-1' } as any);
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mocks.isComposioClientAvailable.mockReturnValue(true);
   mocks.connectorFindScopedByIdentifier.mockResolvedValue(null);
   mocks.connectorCreate.mockResolvedValue({ id: 'conn-new' });
   mocks.pluginFindById.mockResolvedValue(undefined);
+  mocks.pluginQuery.mockResolvedValue([]);
+});
+
+describe('composioRouter.getComposioPlugins', () => {
+  it('returns [] when the Composio API key is not configured', async () => {
+    mocks.isComposioClientAvailable.mockReturnValue(false);
+
+    await expect(caller().getComposioPlugins()).resolves.toEqual([]);
+    expect(mocks.pluginQuery).not.toHaveBeenCalled();
+  });
+
+  it('returns Composio plugins from the local projection when configured', async () => {
+    mocks.pluginQuery.mockResolvedValue([
+      { customParams: { composio: { appSlug: 'GMAIL' } }, identifier: 'gmail' },
+      { customParams: {}, identifier: 'other' },
+    ]);
+
+    await expect(caller().getComposioPlugins()).resolves.toEqual([
+      { customParams: { composio: { appSlug: 'GMAIL' } }, identifier: 'gmail' },
+    ]);
+  });
 });
 
 /** @example OAuth callback polling reports whether Gmail can be read. */

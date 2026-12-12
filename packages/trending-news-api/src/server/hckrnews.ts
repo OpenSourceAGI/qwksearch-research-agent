@@ -17,7 +17,7 @@
  * "topic" per story (named after the story's domain) holding that story as
  * its only article, so the existing widget renders it unchanged.
  */
-import type { TrendingNewsWireArticle, TrendingNewsWireResponse } from './index';
+import type { TrendingNewsWireArticle, TrendingNewsWireResponse } from './wire';
 
 export const HCKRNEWS_URL = 'https://hckrnews.com/';
 export const HCKRNEWS_SOURCE = 'hckrnews';

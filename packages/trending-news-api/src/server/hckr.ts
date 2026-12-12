@@ -44,7 +44,7 @@
  * named after its domain, holding that story as its only article.
  */
 import { load } from 'cheerio/slim';
-import type { TrendingNewsWireArticle, TrendingNewsWireResponse } from './index';
+import type { TrendingNewsWireArticle, TrendingNewsWireResponse } from './wire';
 
 export const HCKR_URL = 'https://hckrnews.com/';
 export const HCKR_SOURCE = 'hckr';

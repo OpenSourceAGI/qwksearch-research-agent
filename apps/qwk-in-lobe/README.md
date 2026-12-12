@@ -355,6 +355,7 @@ Secrets take effect immediately; no redeploy is needed.
 | `DATABASE_URL` | the Postgres connection (e.g. Neon URL, `DATABASE_DRIVER=neon`); not used with `DATABASE_DRIVER=d1`, optional when a `HYPERDRIVE` binding is bound |
 | `S3_*` | uploads — point at the `qwksearch-uploads` R2 bucket via its S3 API |
 | `TAVILY_API_KEY`, `SCRAPER_API_KEY` | article extraction fallbacks |
+| `COMPOSIO_API_KEY` | optional — enables Composio-connected skills (`enableComposio`). Without it, Composio TRPC routes soft-fail (`PRECONDITION_FAILED` / empty plugin list) instead of 500. Optional `COMPOSIO_AUTH_CONFIG_IDS` JSON map pins auth configs per toolkit |
 | provider keys (`OPENAI_API_KEY`, …) | server-side model providers, same as LobeHub |
 | `QSTASH_TOKEN`, `QSTASH_*_SIGNING_KEY` | LobeHub workflows (Upstash QStash) |
 

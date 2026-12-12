@@ -1,6 +1,6 @@
 {
   "name": "trending-news-api",
-  "version": "0.1.244",
+  "version": "0.1.245",
   "description": "React trending news widget backed by Wikipedia pageviews and The News API, via a Cloudflare Worker proxy",
   "keywords": ["react", "news", "trending", "wikipedia", "thenewsapi", "cloudflare", "component-library"],
   "repository": {
@@ -22,6 +22,11 @@
       "types": "./dist/server/index.d.ts",
       "import": "./dist/server/index.js",
       "require": "./dist/server/index.cjs"
+    },
+    "./server/hckrnews": {
+      "types": "./dist/server/hckrnews.d.ts",
+      "import": "./dist/server/hckrnews.js",
+      "require": "./dist/server/hckrnews.cjs"
     }
   },
   "files": ["dist", "README.md"],
