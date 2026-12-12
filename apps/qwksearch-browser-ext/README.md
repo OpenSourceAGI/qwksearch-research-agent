@@ -16,6 +16,8 @@
 
 # QwkSearch Tab Manager AI
 
+[![Coverage](https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent/graph/badge.svg?component=app-qwksearch-browser-ext)](https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent)
+
 A browser extension (Chrome and Firefox) that turns the sidebar into a tab
 manager and a research assistant over whatever you have open.
 

@@ -1,5 +1,7 @@
 # `qwksearch-web`
 
+[![Coverage](https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent/graph/badge.svg?component=app-qwksearch-web)](https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent)
+
 The deployed application: [qwksearch.com](https://qwksearch.com). The chat and
 search UI, the public `/api`, the docs site, the D1 schema, and the Worker that
 serves all of it.

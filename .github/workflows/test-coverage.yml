@@ -19,10 +19,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # apps/* (same pattern as packages/*; exclude apps/qwk-in-lobe —
+          # it is a separate pnpm workspace with its own CI)
           - { flag: qwk-vscode-ext, dir: apps/qwk-vscode-ext }
           - { flag: qwksearch-desktop, dir: apps/qwksearch-desktop }
           - { flag: qwksearch-browser-ext, dir: apps/qwksearch-browser-ext }
           - { flag: qwksearch-web, dir: apps/qwksearch-web }
+          # packages/*
           - { flag: ads-in-chat-answers, dir: packages/ads-in-chat-answers }
           - { flag: chat-agent-toolkit, dir: packages/chat-agent-toolkit }
           - { flag: education-playlists, dir: packages/education-playlists }
