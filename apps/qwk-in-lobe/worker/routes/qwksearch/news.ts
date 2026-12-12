@@ -16,7 +16,7 @@ import { Hono } from 'hono';
 import {
   getHckrNewsHeadlines,
   parseHckrNewsLimit,
-} from '../../../../../../packages/trending-news-api/src/server/hckrnews';
+} from '../../../../../packages/trending-news-api/src/server/hckrnews';
 
 export const newsApp = new Hono();
 

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const getHckrNewsHeadlines = vi.fn();
 
-vi.mock('../../../../../../packages/trending-news-api/src/server/hckrnews', () => ({
+vi.mock('../../../../../packages/trending-news-api/src/server/hckrnews', () => ({
   getHckrNewsHeadlines: (...args: unknown[]) => getHckrNewsHeadlines(...args),
   parseHckrNewsLimit: (raw: string | null) => {
     const n = Number(raw);
