@@ -27,7 +27,7 @@
 
 - <a href="https://www.npmx.dev/package/extract-refdoc"><img src="https://img.shields.io/npm/dm/extract-refdoc.svg" alt="Monthly Downloads"></a> **extract-refdoc** — turns any PDF, research paper, archive link or text into one shareable `.refdoc.html` file that opens as a full Fumadocs docs site (sidebar, contents, search, references, reader mode, voice) from a CDN-hosted runtime. Formerly paper-to-web / refdoc.
 
-- **ace-bench** — ACE-BENCH (Article & Cite Extraction Benchmark): 50 Vitest fixtures for webpage, PDF and YouTube extraction plus QwkSearch cite search. Fixture-backed for CI; `ACE_BENCH_LIVE=1` for live URLs/API. Docs at [extract.js.org/docs/ace-bench](https://extract.js.org/docs/ace-bench).
+- **ace-bench** — ACE-BENCH (Article & Cite Extraction Benchmark): 50 Vitest fixtures for webpage, PDF and YouTube extraction plus QwkSearch cite search, and research/queries benchmarking over 24 563 Quora+science questions (random-100 sample). Fixture-backed for CI; `ACE_BENCH_LIVE=1` for live URLs/API. Docs at [extract.js.org/docs/ace-bench](https://extract.js.org/docs/ace-bench).
 
 ### 🌐 Page Rendering & Scraping
 
