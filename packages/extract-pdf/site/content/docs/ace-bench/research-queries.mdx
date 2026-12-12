@@ -1,0 +1,102 @@
+---
+title: Research queries
+description: ACE-BENCH research / queries benchmarking — Quora + science corpora, random-100 sampling, test prompts and checked prompts for top search results.
+icon: Search
+---
+
+ACE-BENCH includes a **research / queries** section that is distinct from
+article and cite extraction. It benchmarks QwkSearch (or injected search hooks)
+on a large question corpus.
+
+## Corpus
+
+Both JSON files ship under `packages/ace-bench/src/fixtures/research/`:
+
+| File | Questions | Source |
+| --- | ---: | --- |
+| `quora-queries-15k.json` | 15 000 | Quora-style open questions |
+| `science-queries-10k.json` | 9 563 | Science / research questions |
+| **Total** | **24 563** | All entries included |
+
+Every string in both arrays is loaded. There is no hand-curated subset for the
+corpus itself — sampling happens at run time.
+
+## Random-100 sampling
+
+Each research-bench run draws **100** questions with a partial Fisher–Yates
+shuffle over the full corpus:
+
+```ts
+import { sampleResearchQueries, runResearchSample } from 'ace-bench';
+
+// Non-deterministic draw of 100
+const sample = sampleResearchQueries();
+
+// Reproducible draw (also honors ACE_BENCH_RESEARCH_SEED)
+const seeded = sampleResearchQueries({ seed: 'nightly-2026-03-12' });
+
+const { results, passed, failed } = await runResearchSample({ seed: 42 });
+```
+
+| Knob | Effect |
+| --- | --- |
+| `sampleSize` | Default `100` (`RESEARCH_SAMPLE_SIZE`) |
+| `seed` / `ACE_BENCH_RESEARCH_SEED` | Deterministic Mulberry32 shuffle when set |
+| `source: 'quora' \| 'science'` | Restrict the pool before sampling |
+
+## Test prompts and checked prompts
+
+For each sampled question the runner builds:
+
+1. **Test prompt** — the query sent to search (`cat: 'science'` for science
+   corpus entries).
+2. **Checked prompt** — soft pass/fail criteria applied to top hits:
+
+| Check | Default |
+| --- | --- |
+| `minResults` | ≥ 3 |
+| `requireTitleAndUrl` | every hit has title + url |
+| `minQueryTokenOverlap` | ≥ 1 significant query token in some hit title/content |
+
+Optional `resultUrlIncludes` / `resultTitleIncludes` can tighten assertions
+(same style as cite-search fixtures).
+
+## Modes
+
+- **Fixture (CI default)** — `searchResearchFromFixture` synthesizes three
+  relevant mock hits from the query tokens. No network.
+- **Live** — `ACE_BENCH_LIVE=1` calls QwkSearch `agentSearch` with the same
+  checked prompts. See [Live API](/docs/ace-bench/live-api).
+
+```bash
+cd packages/ace-bench
+bun run test              # includes research-queries suite (fixture)
+ACE_BENCH_LIVE=1 bun run test:live
+```
+
+## Programmatic API
+
+```ts
+import {
+  loadResearchCorpus,
+  countResearchCorpus,
+  runResearchSample,
+  buildResearchTestPrompt,
+  buildResearchCheckedPrompt,
+} from 'ace-bench';
+
+countResearchCorpus(); // { quora: 15000, science: 9563, total: 24563 }
+
+const { results } = await runResearchSample(
+  { sampleSize: 100, seed: 'ci' },
+  {
+    search: async ({ prompt }) => [
+      /* inject your own top results */
+    ],
+  },
+);
+
+for (const r of results) {
+  console.log(r.query, r.searchHits.slice(0, 3), r.ok, r.failures);
+}
+```

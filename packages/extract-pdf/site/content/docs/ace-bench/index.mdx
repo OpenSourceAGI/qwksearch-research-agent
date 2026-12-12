@@ -1,13 +1,16 @@
 ---
 title: ACE-BENCH
-description: Article & Cite Extraction Benchmark — Vitest fixtures for webpage, PDF and YouTube extraction plus QwkSearch cite search.
+description: Article & Cite Extraction Benchmark — Vitest fixtures for webpage, PDF and YouTube extraction, QwkSearch cite search, and research / queries benchmarking.
 icon: FlaskConical
 ---
 
 **ACE-BENCH** (Article & Cite Extraction Benchmark) is the Vitest suite that
-guards extraction quality for the packages behind [extract.js.org](/docs).
+guards extraction and research-search quality for the packages behind
+[extract.js.org](/docs).
 
-It lives in `packages/ace-bench` and ships **50 fixtures**:
+It lives in `packages/ace-bench` and has two sections:
+
+### Article & cite extraction — 50 fixtures
 
 | Kind | Count | What it checks |
 | --- | --- | --- |
@@ -16,11 +19,22 @@ It lives in `packages/ace-bench` and ships **50 fixtures**:
 | YouTube | 10 | Transcript content wrapped as a citable article |
 | Cite search | 10 | Resolving a bibliographic query through QwkSearch `agentSearch` |
 
+### Research / queries — 24 563 corpus questions
+
+| Corpus | Count | What it checks |
+| --- | --- | --- |
+| Quora-style queries | 15 000 | Top search hits for open questions |
+| Science research queries | 9 563 | Top search hits for science questions |
+
+Each research run **randomly samples 100** questions, builds a test prompt +
+checked prompt, and asserts top results (fixture mocks in CI; live
+`agentSearch` optional). See [Research queries](/docs/ace-bench/research-queries).
+
 ## Why a dedicated package
 
 Unit tests inside `extract-webpage` / `extract-cite` cover algorithms. ACE-BENCH
-covers **end-to-end expectations on realistic URLs**: the strings researchers
-actually need in a citation and the article body. Soft substring matchers tolerate
+covers **end-to-end expectations on realistic URLs** and **search quality on a
+large question corpus**. Soft substring / token-overlap matchers tolerate
 harmless formatting drift without weakening the assertions that matter.
 
 ## Run it
@@ -36,12 +50,15 @@ Root `bun run test` includes the package via the Vitest project registry.
 ## Modes
 
 - **Fixture mode (default)** — reads HTML / transcript snapshots under
-  `src/fixtures/sources/` and returns catalogued mock search hits. No network.
+  `src/fixtures/sources/`, returns catalogued mock cite-search hits, and
+  synthesizes research-query mocks. No network.
 - **Live mode** — set `ACE_BENCH_LIVE=1`. Extraction calls `extractContent(url)`;
-  cite-search calls QwkSearch `agentSearch`. See [Live API](/docs/ace-bench/live-api).
+  cite-search and research queries call QwkSearch `agentSearch`. See
+  [Live API](/docs/ace-bench/live-api).
 
 ## Next
 
 - [Fixture catalog](/docs/ace-bench/fixtures) — schema and how to add cases
-- [Live QwkSearch cite search](/docs/ace-bench/live-api) — env vars and hooks
+- [Research queries](/docs/ace-bench/research-queries) — corpus, sampling, prompts
+- [Live QwkSearch API](/docs/ace-bench/live-api) — env vars and hooks
 - Package README: `packages/ace-bench/README.md`

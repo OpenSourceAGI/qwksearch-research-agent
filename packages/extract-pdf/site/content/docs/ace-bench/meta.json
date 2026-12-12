@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "fixtures",
+    "research-queries",
     "live-api"
   ]
 }

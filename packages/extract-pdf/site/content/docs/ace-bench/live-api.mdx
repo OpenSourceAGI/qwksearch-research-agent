@@ -21,9 +21,10 @@ bun run test:live
 
 | Env | Effect |
 | --- | --- |
-| `ACE_BENCH_LIVE=1` | Fetch real URLs; call QwkSearch `agentSearch` for cite-search fixtures |
+| `ACE_BENCH_LIVE=1` | Fetch real URLs; call QwkSearch `agentSearch` for cite-search and research queries |
 | `QWKSEARCH_API_KEY` / `ACE_BENCH_API_KEY` | Sent as `Authorization: Bearer` and `X-API-Key` |
 | `NEXT_PUBLIC_BASE_URL` | Overrides the API origin used by `qwksearch-api-client` |
+| `ACE_BENCH_RESEARCH_SEED` | Optional; makes research-query sampling deterministic |
 
 ## What runs live
 
@@ -32,6 +33,9 @@ bun run test:live
 - **cite-search** — `agentSearch({ query: { q, cat } })` from
   `qwksearch-api-client`. Soft matchers still use `resultUrlIncludes` /
   `resultTitleIncludes` from the fixture.
+- **research / queries** — same `agentSearch` path for a random sample of 100
+  corpus questions; checked prompts assert top hits. See
+  [Research queries](/docs/ace-bench/research-queries).
 
 ## Hooks for custom clients
 
@@ -55,8 +59,9 @@ await runFixture(fixture, {
 });
 ```
 
-`searchCitesFromFixture` / `searchCitesLive` are also exported if you only need
-the cite-search half.
+`searchCitesFromFixture` / `searchCitesLive` and
+`searchResearchFromFixture` / `searchResearchLive` are also exported if you
+only need one half.
 
 ## CI policy
 

@@ -36,7 +36,7 @@ things look similar:
 | Full citation (APA/MLA/Chicago) with an LLM, confidence, author bios | `extract-cite` | extract-cite |
 | PDF → structured HTML, optional Docling OCR | `extract-pdf` | extract-pdf |
 | YouTube transcripts without a browser | `extract-youtube` | extract-youtube |
-| Article & cite extraction benchmark (50 Vitest fixtures + QwkSearch cite search) | `ace-bench` | ace-bench |
+| Article & cite extraction + research/queries benchmark (50 fixtures + Quora/science corpora) | `ace-bench` | ace-bench |
 | Domain rank, source label, favicon | `domain-rank` | domain-rank |
 | JS-rendered page → HTML (self-hosted Puppeteer/JSDOM) | `render-url-to-html` | render-url-to-html |
 | JS-rendered page → HTML (Cloudflare Worker + sessions) | `html-renderer-api` | html-renderer-api |
