@@ -140,7 +140,8 @@ npm run build
     story comes back as its own topic (named after its domain) with title, link, points,
     comments and the discussion link, plus `image_url`: the linked article's `og:image` /
     `twitter:image`, looked up server-side so the widget has a thumbnail on first render.
-    `?images=0` skips the image lookups. Needs no News API key.
+    `?images=0` skips the image lookups. Needs no News API key. Hosts that must not bundle
+    cheerio can import `trending-news-api/server/hckrnews` for this path alone.
 
   - `GET /?source=hckr` — "hckr news": the top stories on [hckrnews.com](https://hckrnews.com/)
     by points (`?limit=` stories, default 20, capped at 50). The page is server-rendered, so the

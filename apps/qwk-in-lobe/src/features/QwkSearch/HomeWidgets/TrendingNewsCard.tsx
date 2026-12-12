@@ -12,9 +12,12 @@ import RailCard from '@/features/Home/components/RailCard';
 
 import { openArticlePanel } from '../ArticlePanel';
 
-/** Same-origin Worker route; falls back to the public qwksearch.com API. */
-export const DEFAULT_TRENDING_NEWS_ENDPOINT = '/api/news/trending';
-export const FALLBACK_TRENDING_NEWS_ENDPOINT = 'https://qwksearch.com/api/news/trending';
+/**
+ * Same-origin Worker route. Do not fall back to qwksearch.com: that origin is
+ * behind Cloudflare bot challenges, so browsers get CORS failures (and Workers
+ * get 522s) instead of JSON.
+ */
+export const DEFAULT_TRENDING_NEWS_ENDPOINT = '/api/news/trending?images=0';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   empty: css`
@@ -81,9 +84,8 @@ const TrendingNewsCard = memo<TrendingNewsCardProps>(
   ({ apiEndpoint = DEFAULT_TRENDING_NEWS_ENDPOINT, maxTopics = 6 }) => {
     const { t } = useTranslation('qwksearch');
     const [collapsed, setCollapsed] = useState(false);
-    const [endpoint, setEndpoint] = useState(apiEndpoint);
     const { data, error, loading, retry } = useTrendingNews({
-      apiEndpoint: endpoint,
+      apiEndpoint,
       limit: maxTopics,
       source: 'hckrnews',
     });
@@ -91,9 +93,6 @@ const TrendingNewsCard = memo<TrendingNewsCardProps>(
     const topics = useMemo(() => (data?.topics ?? []).slice(0, maxTopics), [data, maxTopics]);
 
     const onRetry = () => {
-      if (endpoint === DEFAULT_TRENDING_NEWS_ENDPOINT && error) {
-        setEndpoint(FALLBACK_TRENDING_NEWS_ENDPOINT);
-      }
       retry();
     };
 

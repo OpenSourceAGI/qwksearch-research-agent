@@ -27,6 +27,7 @@ vi.mock('@/database/models/plugin', () => ({
 
 vi.mock('@/libs/composio', () => ({
   getComposioClient: () => ({ tools: { execute: mocks.toolsExecute } }),
+  isComposioClientAvailable: () => true,
   isComposioConnectedAccountNotFoundError: mocks.isComposioNotFound,
 }));
 

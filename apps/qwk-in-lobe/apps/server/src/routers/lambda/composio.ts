@@ -20,16 +20,20 @@ import {
   ConnectorSourceType,
   ConnectorStatus,
 } from '@/database/schemas';
-import { getComposioClient } from '@/libs/composio';
+import { getComposioClient, isComposioClientAvailable } from '@/libs/composio';
 import { inferCrudType } from '@/libs/mcp/utils';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 
 import { assertWorkspaceRowManageable } from './_helpers/assertWorkspaceRowManageable';
 
-const composioProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) => {
+/**
+ * DB-only Composio context. Used by reads that only need the local plugin /
+ * connector projection (e.g. listing installed Composio plugins) so a missing
+ * `COMPOSIO_API_KEY` does not turn into a TRPC 500 spam loop.
+ */
+const composioDbProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) => {
   const { ctx } = opts;
-  const client = getComposioClient();
   const wsId = ctx.workspaceId ?? undefined;
   // Workspace-scoped. A Composio connection bound to a workspace agent (or a
   // workspace's base tools) must land as a workspace-dimension row
@@ -44,7 +48,20 @@ const composioProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts)
   const connectorToolModel = new ConnectorToolModel(ctx.serverDB, ctx.userId, wsId);
 
   return opts.next({
-    ctx: { ...ctx, composioClient: client, connectorModel, connectorToolModel, pluginModel },
+    ctx: { ...ctx, connectorModel, connectorToolModel, pluginModel },
+  });
+});
+
+const composioProcedure = composioDbProcedure.use(async (opts) => {
+  if (!isComposioClientAvailable()) {
+    throw new TRPCError({
+      code: 'PRECONDITION_FAILED',
+      message: 'Composio API key is not configured on server',
+    });
+  }
+
+  return opts.next({
+    ctx: { ...opts.ctx, composioClient: getComposioClient() },
   });
 });
 
@@ -399,7 +416,11 @@ export const composioRouter = router({
       return { success: true };
     }),
 
-  getComposioPlugins: composioProcedure.query(async ({ ctx }) => {
+  // Local plugin projection only — no Composio SDK. Soft-succeeds with [] when
+  // the key is missing so clients gated (or mis-gated) on enableComposio do not
+  // retry a 500.
+  getComposioPlugins: composioDbProcedure.query(async ({ ctx }) => {
+    if (!isComposioClientAvailable()) return [];
     const allPlugins = await ctx.pluginModel.query();
     return allPlugins.filter((plugin) => plugin.customParams?.composio);
   }),

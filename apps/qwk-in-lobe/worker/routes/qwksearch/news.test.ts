@@ -3,62 +3,66 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+const getHckrNewsHeadlines = vi.fn();
+
+vi.mock('../../../../../packages/trending-news-api/src/server/hckrnews', () => ({
+  getHckrNewsHeadlines: (...args: unknown[]) => getHckrNewsHeadlines(...args),
+  parseHckrNewsLimit: (raw: string | null) => {
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? Math.min(60, Math.floor(n)) : 30;
+  },
+}));
+
 import { newsApp } from './news';
 
 describe('newsApp /api/news/trending', () => {
   beforeEach(() => {
-    vi.unstubAllGlobals();
+    getHckrNewsHeadlines.mockReset();
+    getHckrNewsHeadlines.mockResolvedValue({
+      date: '2026-03-07',
+      source: 'hckrnews',
+      topics: [{ articles: [{ title: 'AI', url: 'https://x.test' }], news_count: 1, topic: 'AI' }],
+    });
   });
 
-  it('proxies the request to qwksearch.com and returns its JSON', async () => {
-    const fetchMock = vi.fn(async () =>
-      Response.json({
-        date: '2026-03-07',
-        source: 'hckrnews',
-        topics: [{ articles: [], news_count: 0, topic: 'AI' }],
-      }),
-    );
+  it('serves hckrnews in-process without proxying to qwksearch.com', async () => {
+    const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
     const response = await newsApp.request(
-      'http://localhost/api/news/trending?source=hckrnews&limit=3',
+      'http://localhost/api/news/trending?source=hckrnews&limit=3&images=0',
     );
     expect(response.status).toBe(200);
-    expect(fetchMock).toHaveBeenCalledWith(
-      'https://qwksearch.com/api/news/trending?source=hckrnews&limit=3',
-      expect.any(Object),
-    );
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(getHckrNewsHeadlines).toHaveBeenCalledWith({ images: false, limit: 3 });
     const body = (await response.json()) as { source: string };
     expect(body.source).toBe('hckrnews');
+
+    vi.unstubAllGlobals();
   });
 
-  it('forwards query params for the daily Wikipedia list', async () => {
-    const fetchMock = vi.fn(async () =>
-      Response.json({ date: '2026-03-07', source: 'wikipedia_daily_top', topics: [] }),
-    );
-    vi.stubGlobal('fetch', fetchMock);
-
+  it('defaults to hckrnews when source is omitted', async () => {
     const response = await newsApp.request('http://localhost/api/news/trending?limit=2');
     expect(response.status).toBe(200);
-    expect(fetchMock).toHaveBeenCalledWith(
-      'https://qwksearch.com/api/news/trending?limit=2',
-      expect.any(Object),
-    );
-    const body = (await response.json()) as { source: string };
-    expect(body.source).toBe('wikipedia_daily_top');
+    expect(getHckrNewsHeadlines).toHaveBeenCalledWith({ images: true, limit: 2 });
   });
 
-  it('answers 502 when the upstream fetch fails', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => {
-        throw new Error('network down');
-      }),
-    );
+  it('rejects non-hckrnews sources instead of cross-origin proxying', async () => {
+    const response = await newsApp.request('http://localhost/api/news/trending?source=trending');
+    expect(response.status).toBe(400);
+    expect(getHckrNewsHeadlines).not.toHaveBeenCalled();
+    const body = (await response.json()) as { source: string };
+    expect(body.source).toBe('unavailable');
+  });
 
-    const response = await newsApp.request('http://localhost/api/news/trending');
+  it('answers 502 when hckrnews.com cannot be read', async () => {
+    getHckrNewsHeadlines.mockRejectedValueOnce(new Error('network down'));
+
+    const response = await newsApp.request(
+      'http://localhost/api/news/trending?source=hckrnews',
+    );
     expect(response.status).toBe(502);
     const body = (await response.json()) as { error: string };
-    expect(body.error).toBe('News unavailable');
+    expect(body.error).toMatch(/hckrnews/);
   });
 });

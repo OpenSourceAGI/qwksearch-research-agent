@@ -22,6 +22,7 @@ vi.mock('@/libs/composio', () => ({
     connectedAccounts: { link: async () => ({ id: 'acc-1', redirectUrl: 'http://redirect' }) },
     tools: { getRawComposioTools: async () => ({ items: [] }) },
   }),
+  isComposioClientAvailable: () => true,
 }));
 vi.mock('@/business/server/trpc-middlewares/workspaceAuth', async () => {
   const mod = await vi.importActual<{ trpc: any }>('@/libs/trpc/lambda/init');

@@ -112,6 +112,13 @@ deliberate:
 **Yesterday's data.** Wikipedia pageviews lag about a day, so the worker deliberately
 requests **yesterday's** UTC date.
 
+## In qwk-in-lobe (`qwk.email`)
+
+The homepage rail calls same-origin `GET /api/news/trending?source=hckrnews`. The
+Worker serves that from `trending-news-api/server/hckrnews` (cheerio-free) — it does
+**not** proxy to `qwksearch.com`, which is behind Cloudflare bot challenges and would
+522 / fail CORS. Other sources are rejected with 400 on that host.
+
 ## In qwksearch-web
 
 `lib/news/` has three files, and the request passes them in this order:

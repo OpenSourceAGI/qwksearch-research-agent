@@ -4,7 +4,11 @@ import { z } from 'zod';
 import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { ConnectorModel } from '@/database/models/connector';
 import { PluginModel } from '@/database/models/plugin';
-import { getComposioClient, isComposioConnectedAccountNotFoundError } from '@/libs/composio';
+import {
+  getComposioClient,
+  isComposioClientAvailable,
+  isComposioConnectedAccountNotFoundError,
+} from '@/libs/composio';
 import { publicProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { MCPService } from '@/server/services/mcp';
@@ -16,6 +20,12 @@ import { MCPService } from '@/server/services/mcp';
 // The cloud override validates membership; the OSS stub is a passthrough.
 const composioProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) => {
   const { ctx } = opts;
+  if (!isComposioClientAvailable()) {
+    throw new TRPCError({
+      code: 'PRECONDITION_FAILED',
+      message: 'Composio API key is not configured on server',
+    });
+  }
   const composioClient = getComposioClient();
   // Workspace-scoped so a manual tool execution resolves the workspace-dimension
   // Composio connection (workspace_id = wsId) rather than only the personal one.
