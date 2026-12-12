@@ -1,7 +1,7 @@
 {
   "name": "ace-bench",
-  "version": "0.1.0",
-  "description": "ACE-BENCH — Article & Cite Extraction Benchmark: Vitest fixtures and runners for extract-webpage, extract-pdf, extract-youtube and QwkSearch cite search (fixture-backed CI, live API hooks).",
+  "version": "0.2.0",
+  "description": "ACE-BENCH — Article & Cite Extraction Benchmark: Vitest fixtures and runners for extract-webpage, extract-pdf, extract-youtube and QwkSearch cite search, plus research/queries benchmarking over Quora+science corpora (fixture-backed CI, live API hooks).",
   "type": "module",
   "author": "vtempest <grokthiscontact@gmail.com>",
   "license": "rights.institute/PROSPER",
@@ -19,6 +19,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./fixtures": "./src/fixtures/catalog.ts",
+    "./research": "./src/research/index.ts",
     "./package.json": "./package.json"
   },
   "files": [
@@ -51,6 +52,7 @@
     "extract",
     "citation",
     "benchmark",
+    "research-queries",
     "vitest",
     "extract-webpage",
     "extract-pdf",

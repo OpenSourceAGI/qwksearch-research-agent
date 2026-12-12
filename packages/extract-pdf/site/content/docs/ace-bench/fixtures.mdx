@@ -76,3 +76,7 @@ for (const fx of listFixtures({ kind: 'web' })) {
   if (!result.ok) console.error(fx.id, result.failures);
 }
 ```
+
+Research / queries benchmarking is **not** part of `ACE_FIXTURES`. It uses
+`loadResearchCorpus` / `runResearchSample` against the JSON corpora — see
+[Research queries](/docs/ace-bench/research-queries).

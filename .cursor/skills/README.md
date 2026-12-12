@@ -58,7 +58,7 @@ npx skills@latest add https://github.com/OpenSourceAGI/qwksearch-research-agent 
 | [extract-webpage](./extract-webpage/SKILL.md) | `extract-webpage` | URL → cited article, scraping, Readability/Mercury, SEEKTOPIC, tokenizers |
 | [extract-pdf](./extract-pdf/SKILL.md) | `extract-pdf` | PDF → structured HTML, the `method`/`processor` switches, Docling OCR |
 | [extract-youtube](./extract-youtube/SKILL.md) | `extract-youtube` | Transcripts without a browser, proxies for IP bans, formatters, the CLI, the video library admin API and its grid and admin components |
-| [ace-bench](./ace-bench/SKILL.md) | `ace-bench` | ACE-BENCH: 50 Vitest fixtures for web/PDF/YouTube extraction and QwkSearch cite search (fixture CI + live hooks); docs on extract.js.org |
+| [ace-bench](./ace-bench/SKILL.md) | `ace-bench` | ACE-BENCH: 50 Vitest fixtures for web/PDF/YouTube extraction and QwkSearch cite search, plus research/queries (24k corpus, random-100); fixture CI + live hooks; docs on extract.js.org |
 | [domain-rank](./domain-rank/SKILL.md) | `domain-rank` | Offline domain rank, source titles, favicons, URL parsing |
 | [render-url-to-html](./render-url-to-html/SKILL.md) | `render-url-to-html` | Self-hosted Puppeteer-stealth and JSDOM renderers |
 | [html-renderer-api](./html-renderer-api/SKILL.md) | `html-renderer-api` | The Cloudflare rendering Worker: sessions, cookies, challenge bypass |
