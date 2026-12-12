@@ -89,6 +89,11 @@ Backends (`backends` map, also exported individually): `google`, `duckduckgo`,
 `predictNextWordsWithSmallLocalModel(...)` runs a local transformers.js model instead
 (optional `@huggingface/transformers` peer — pulls onnxruntime; dynamic-imported only when called).
 
+`misspelled-typos-8k.json` (under `src/suggest-next-words/`) is the single canonical
+~8k misspelling → correction map. Import it as
+`search-web-api/suggest-next-words/misspelled-typos-8k.json` — do not duplicate the
+file in other packages.
+
 ## Alternative backends
 
 | Module | Exports |

@@ -235,6 +235,11 @@ List available autocomplete backends:
 curl "http://localhost:3000/autocomplete/backends"
 ```
 
+The ~8k common-misspellings map lives only at
+`src/suggest-next-words/misspelled-typos-8k.json` (import
+`search-web-api/suggest-next-words/misspelled-typos-8k.json`). Do not copy it
+into other packages.
+
 ### API Documentation
 
 Interactive API documentation is available at:
