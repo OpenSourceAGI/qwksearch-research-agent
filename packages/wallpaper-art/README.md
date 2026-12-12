@@ -1,7 +1,7 @@
 # wallpaper-art
 
 <!-- skills:install:start -->
-**🤖 Agent skill** — `npx skills@latest add https://github.com/OpenSourceAGI/qwksearch-research-agent --skill wallpaper-art` ([what it covers](../../.agents/skills/wallpaper-art/SKILL.md))
+**🤖 Agent skill** — `npx skills@latest add https://github.com/OpenSourceAGI/qwksearch-research-agent --skill wallpaper-art` ([what it covers](../../.cursor/skills/wallpaper-art/SKILL.md))
 <!-- skills:install:end -->
 
 Catalog and helpers for the **QwkSearch homepage** Imgur wallpapers (stills, GIFs, and looping videos). Parsed from the assets used as the animated/static background on [qwksearch.com](https://qwksearch.com).

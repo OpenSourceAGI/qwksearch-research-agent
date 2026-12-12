@@ -56,11 +56,6 @@ pnpm-lock*
 
 apps/qwksearch-web/.open-next
 .dev.vars
-.claude/*
-# Shared skills live in .agents/skills/; .claude/skills is a checked-in symlink.
-!.claude/skills
-!.claude/settings.json
-.claude/settings.local.json
 CLAUDE.local.md
 .turbo
 

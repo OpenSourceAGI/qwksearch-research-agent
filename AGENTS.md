@@ -2,8 +2,8 @@
 
 Source of truth for coding agents (Cursor, Claude Code, Codex, Gemini CLI).
 Thin adapters: `CLAUDE.md` and `GEMINI.md` import this file. Deep notes live
-under [`docs/agents/`](docs/agents/); package workflows live under
-[`.agents/skills/`](.agents/skills/).
+under [`.cursor/docs/`](.cursor/docs/); package workflows live under
+[`.cursor/skills/`](.cursor/skills/).
 
 ## Ground rules
 
@@ -14,12 +14,12 @@ under [`docs/agents/`](docs/agents/); package workflows live under
    Chat/search UI → `packages/research-agent-ui`. Document editor →
    `packages/reason-editor`. Routes/auth/DB → `apps/qwksearch-web`.
 3. **Read the skill before re-deriving behaviour.**
-   `.agents/skills/<name>/SKILL.md` is written from source. Start at
-   [qwksearch-monorepo](.agents/skills/qwksearch-monorepo/SKILL.md) when you
+   `.cursor/skills/<name>/SKILL.md` is written from source. Start at
+   [qwksearch-monorepo](.cursor/skills/qwksearch-monorepo/SKILL.md) when you
    do not know which layer owns a change.
 4. **Sibling packages consume built `dist/`.** After editing a package another
    package imports, rebuild it before debugging "stale" behaviour. See
-   [docs/agents/architecture/monorepo.md](docs/agents/architecture/monorepo.md).
+   [.cursor/docs/architecture/monorepo.md](.cursor/docs/architecture/monorepo.md).
 5. **Never commit secrets**, credentials, private keys, or build output.
    Worker secrets go through `wrangler secret put`.
 6. **Update docs with behaviour.** Same PR: package `readme.md`, matching
@@ -42,21 +42,22 @@ cd packages/<name> && bun run test   # faster while iterating
 | --- | --- |
 | User / operator docs (served at `/docs`) | `packages/qwksearch-help-docs/content/docs/**` |
 | Agent bootstrap (this file) | `AGENTS.md` |
-| Architecture + per-workspace agent notes | `docs/agents/**` |
-| Agent skills (shared) | `.agents/skills/<name>/` |
-| Skill discovery symlinks | `skills` → `.agents/skills`; `.claude/skills` and `.cursor/skills` → same |
+| Architecture + per-workspace agent notes | `.cursor/docs/**` |
+| Agent skills | `.cursor/skills/<name>/` |
+| Cursor rules | `.cursor/rules/*.mdc` |
+| Skill discovery symlink | `skills` → `.cursor/skills` (for `npx skills` and package README links) |
 
-Do **not** put user-facing prose in a new root `docs/` tree outside
-`docs/agents/`. User docs belong in `qwksearch-help-docs`.
+Do **not** put user-facing prose under a root `docs/` tree. User docs belong in
+`qwksearch-help-docs`. Agent-only notes stay under `.cursor/docs/`.
 
 ## Product shells
 
 | App | Edit here for |
 | --- | --- |
-| `apps/qwksearch-web` | Routes, `/api`, auth, D1. Notes: [docs/agents/apps/qwksearch-web](docs/agents/apps/qwksearch-web/AGENTS.md), [web-app.md](docs/agents/architecture/web-app.md) |
-| `apps/qwksearch-desktop` | Tauri hotkey/tray/autostart. [AGENTS.md](docs/agents/apps/qwksearch-desktop/AGENTS.md) |
-| `apps/qwksearch-browser-ext` | WXT extension entrypoints; own pnpm lockfile. [AGENTS.md](docs/agents/apps/qwksearch-ext/AGENTS.md) |
-| `apps/qwk-vscode-ext` | Extension host + two webviews. [AGENTS.md](docs/agents/apps/qwk-vscode-ext/AGENTS.md) |
+| `apps/qwksearch-web` | Routes, `/api`, auth, D1. Notes: [.cursor/docs/apps/qwksearch-web](.cursor/docs/apps/qwksearch-web/AGENTS.md), [web-app.md](.cursor/docs/architecture/web-app.md) |
+| `apps/qwksearch-desktop` | Tauri hotkey/tray/autostart. [AGENTS.md](.cursor/docs/apps/qwksearch-desktop/AGENTS.md) |
+| `apps/qwksearch-browser-ext` | WXT extension entrypoints; own pnpm lockfile. [AGENTS.md](.cursor/docs/apps/qwksearch-ext/AGENTS.md) |
+| `apps/qwk-vscode-ext` | Extension host + two webviews. [AGENTS.md](.cursor/docs/apps/qwk-vscode-ext/AGENTS.md) |
 | `apps/qwk-in-lobe` | Separate pnpm LobeHub workspace — read **its** `AGENTS.md` first |
 
 ## Commits and PRs
@@ -70,31 +71,30 @@ workspaces are affected, and whether a published package needs a version bump.
 
 | Note | Covers |
 | --- | --- |
-| [overview.md](docs/agents/architecture/overview.md) | Product map, request path, apps and packages |
-| [monorepo.md](docs/agents/architecture/monorepo.md) | Workspaces, turbo, the `dist` trap |
-| [conventions.md](docs/agents/architecture/conventions.md) | Style, commits, tests, CI, security |
-| [documentation.md](docs/agents/architecture/documentation.md) | Where docs and skills go |
-| [web-app.md](docs/agents/architecture/web-app.md) | Cloudflare Workers / vinext gotchas |
+| [overview.md](.cursor/docs/architecture/overview.md) | Product map, request path, apps and packages |
+| [monorepo.md](.cursor/docs/architecture/monorepo.md) | Workspaces, turbo, the `dist` trap |
+| [conventions.md](.cursor/docs/architecture/conventions.md) | Style, commits, tests, CI, security |
+| [documentation.md](.cursor/docs/architecture/documentation.md) | Where docs and skills go |
+| [web-app.md](.cursor/docs/architecture/web-app.md) | Cloudflare Workers / vinext gotchas |
 
 Per-package agent notes mirror the workspace path under
-`docs/agents/packages/<name>/AGENTS.md`.
+`.cursor/docs/packages/<name>/AGENTS.md`.
 
-## Cursor / Claude layout
+## Cursor layout
 
-- **Skills:** canonical tree is `.agents/skills/`. Cursor loads it directly;
-  `.cursor/skills` and `.claude/skills` are symlinks so both tools see one tree.
-  Root `skills` is also a symlink for `npx skills` and existing README links.
+- **Skills:** canonical tree is `.cursor/skills/`. Root `skills` is a symlink
+  for `npx skills` and existing package README links.
+- **Deep notes:** architecture and per-workspace guides live in `.cursor/docs/`.
 - **Rules:** project-wide guidance stays in this file. Cursor-scoped rules live
   in `.cursor/rules/*.mdc`.
-- **Commands / subagents:** none were present under `.claude/commands` or
-  `.claude/agents` at migration time. If added later, mirror into
-  `.cursor/commands` and `.cursor/agents` with Cursor model/tool fields.
-- **Hooks:** do not invent Cursor hooks. Claude Code permissions remain in
-  `.claude/settings.json`; enforce the same intent with CI and pre-commit
-  where needed (no secrets in the tree, frozen lockfile, package tests).
+- **Commands / subagents:** add under `.cursor/commands` / `.cursor/agents` if
+  needed (none checked in today).
+- **Hooks / Claude permissions:** do not invent Cursor hooks. Keep secrets out
+  of the tree via CI and pre-commit (frozen lockfile, package tests). There is
+  no separate `.claude/` or `.agents/` tree in this repo.
 
 ## Name collision
 
 The product has a user-facing **Skills & Memory** settings panel. When a user
 says "add a skill", they usually mean that feature or a tool in
-`chat-agent-toolkit` — **not** a file under `.agents/skills/`.
+`chat-agent-toolkit` — **not** a file under `.cursor/skills/`.

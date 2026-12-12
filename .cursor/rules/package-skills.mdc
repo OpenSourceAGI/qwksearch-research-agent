@@ -4,6 +4,6 @@ globs: packages/**
 alwaysApply: false
 ---
 
-Before editing a workspace package, read `.agents/skills/<name>/SKILL.md` (and
+Before editing a workspace package, read `.cursor/skills/<name>/SKILL.md` (and
 `API.md` when present). Update that skill in the same PR when public behaviour
-changes. Per-package agent notes: `docs/agents/packages/<name>/AGENTS.md`.
+changes. Per-package agent notes: `.cursor/docs/packages/<name>/AGENTS.md`.
