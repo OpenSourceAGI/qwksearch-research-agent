@@ -5,8 +5,8 @@
  *
  *   node scripts/build-skill-docs.mjs        (or: bun run skill:docs)
  *
- * Output: .agents/skills/investing/references/<same path>.md and the page index
- * between the DOCS-INDEX markers in .agents/skills/investing/SKILL.md.
+ * Output: .cursor/skills/investing/references/<same path>.md and the page index
+ * between the DOCS-INDEX markers in .cursor/skills/investing/SKILL.md.
  *
  * Fumadocs JSX is flattened to Markdown: <TypeTable> becomes a table,
  * <Callout> a blockquote, <Tabs>/<Accordion>/<Step> headings, <Card> a link,
@@ -21,7 +21,7 @@ import vm from "node:vm";
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = resolve(here, "..");
 const docsDir = join(pkg, "site/content/docs");
-const skillDir = resolve(pkg, "../../.agents/skills/investing");
+const skillDir = resolve(pkg, "../../.cursor/skills/investing");
 const outDir = join(skillDir, "references");
 const SITE = "https://investing-lib.vercel.app";
 const STACKBLITZ =

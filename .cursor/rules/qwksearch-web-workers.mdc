@@ -13,5 +13,5 @@ alwaysApply: false
   request path.
 - Bindings changed → regenerate Cloudflare types and commit them.
 - Never edit an applied Drizzle migration; change schema, generate, commit new.
-- Full notes: `docs/agents/architecture/web-app.md` and
-  `docs/agents/apps/qwksearch-web/AGENTS.md`.
+- Full notes: `.cursor/docs/architecture/web-app.md` and
+  `.cursor/docs/apps/qwksearch-web/AGENTS.md`.
