@@ -91,6 +91,11 @@ array in the root config, add a matrix row to
 `.github/workflows/test-coverage.yml`, and give it a skill under
 `.cursor/skills/<name>/`. Turbo picks it up from the workspace glob on its own.
 
+**When you add an app** under `apps/` with a `test:coverage` script, add a
+matrix row the same way (and an `app-<name>` component in `codecov.yml` if
+you want a per-app badge). Skip `apps/qwk-in-lobe` — that tree is its own
+pnpm workspace and is ignored by root Codecov.
+
 ## Adding a package — checklist
 
 1. `packages/<name>/package.json` (match a sibling's field order and license).

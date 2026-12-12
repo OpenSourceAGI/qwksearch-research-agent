@@ -16,6 +16,8 @@
 
 # QwkSearch for VS Code
 
+[![Coverage](https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent/graph/badge.svg?component=app-qwk-vscode-ext)](https://codecov.io/gh/OpenSourceAGI/qwksearch-research-agent)
+
 Search, ask, and research the web from a sidebar in VS Code — the same
 research agent that powers [qwksearch.com](https://qwksearch.com), packaged
 as a VS Code extension and talking to the live QwkSearch API.

@@ -1,8 +1,8 @@
 # Codecov configuration for the QwkSearch monorepo.
 #
-# Each workspace package uploads its own lcov report under its own flag (see
-# .github/workflows/test-coverage.yml), so the dashboard shows a per-package
-# percentage as well as the project total.
+# Each workspace package and app uploads its own lcov report under its own flag
+# (see .github/workflows/test-coverage.yml), so the dashboard shows a
+# per-workspace percentage as well as the project total.
 
 codecov:
   require_ci_to_pass: false
@@ -42,8 +42,8 @@ comment:
   behavior: default
   require_changes: false
 
-# Group packages so the PR comment summarizes coverage by area rather than
-# by twenty individual flags.
+# Group workspaces so the PR comment summarizes coverage by area rather than
+# by dozens of individual flags.
 component_management:
   individual_components:
     - component_id: apps
@@ -81,6 +81,26 @@ component_management:
       paths:
         - packages/qwksearch-api-client/**
         - packages/notebooklm-api-client/**
+
+    # One component per covered `apps/*` directory (same idea as the
+    # package-* components below). `apps/qwk-in-lobe` is ignored above and
+    # has no coverage matrix job — it is its own pnpm workspace.
+    - component_id: app-qwk-vscode-ext
+      name: "App: qwk-vscode-ext"
+      paths:
+        - apps/qwk-vscode-ext/**
+    - component_id: app-qwksearch-browser-ext
+      name: "App: qwksearch-browser-ext"
+      paths:
+        - apps/qwksearch-browser-ext/**
+    - component_id: app-qwksearch-desktop
+      name: "App: qwksearch-desktop"
+      paths:
+        - apps/qwksearch-desktop/**
+    - component_id: app-qwksearch-web
+      name: "App: qwksearch-web"
+      paths:
+        - apps/qwksearch-web/**
 
     # One component per `packages/*` directory, scoped to that folder only,
     # so each package's README can link a badge that reports just its own
