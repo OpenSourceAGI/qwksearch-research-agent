@@ -67,6 +67,7 @@ export const Sidebar = ({
   topicsProps,
   tabItems,
   onNewChat,
+  footerContent,
 }: SidebarProps) => {
   // Memoized so child components (FileTree) don't see a new array identity
   // on every render, which would reset their internal expansion state.
@@ -267,6 +268,11 @@ export const Sidebar = ({
             <div className="flex-1 min-h-0 overflow-hidden">
               <SidebarContent {...contentProps} />
             </div>
+            {footerContent && (
+              <div className="shrink-0 px-2 pb-1 border-t border-sidebar-border/60">
+                {footerContent}
+              </div>
+            )}
             <SidebarFooter {...footerProps} />
             <FileManagerModal open={isFileManagerOpen} onOpenChange={setIsFileManagerOpen} documents={activeDocuments} onSelectDocument={onSelect} onCreateFile={onCreateFile} />
           </aside>
@@ -282,6 +288,11 @@ export const Sidebar = ({
       <div className="flex-1 min-h-0 overflow-hidden">
         <SidebarContent {...contentProps} />
       </div>
+      {footerContent && (
+        <div className="shrink-0 px-2 pb-1 border-t border-sidebar-border/60">
+          {footerContent}
+        </div>
+      )}
       <SidebarFooter {...footerProps} />
       <FileManagerModal open={isFileManagerOpen} onOpenChange={setIsFileManagerOpen} documents={activeDocuments} onSelectDocument={onSelect} onCreateFile={onCreateFile} />
     </aside>

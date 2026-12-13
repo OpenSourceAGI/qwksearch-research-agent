@@ -44,6 +44,7 @@ rather than mutating the array at the call site.
 | The right panel body | `SidebarContent` (`SidebarContentProps`) |
 | Search box / expand-collapse header | `SidebarToolbar` |
 | Footer (storage source, trash, settings link, view menu) | `SidebarFooter` |
+| Slot above the footer (e.g. host chat input) | `SidebarProps.footerContent` |
 | The panel-toggle menu | `SidebarViewMenu`, `PANEL_OPTIONS`, `togglePanel`, `sortPanels` |
 | The file/folder tree alone | `FileTree`, `DocumentTreeHandle` |
 | Outline of the active document | `OutlineView`, `OutlineViewHandle`, `ActiveHeadingEditorHandle` |

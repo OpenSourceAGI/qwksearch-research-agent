@@ -60,6 +60,12 @@ interface ReasonDocsProps {
    */
   belowMainContent?: ReactNode;
   /**
+   * Optional content pinned above the left sidebar's footer icon row
+   * (e.g. a chat input). Prefer this over `belowMainContent` when the
+   * composer should live in the files sidebar rather than under the editor.
+   */
+  sidebarFooterContent?: ReactNode;
+  /**
    * Changing this value (e.g. bumping a counter) opens the files sidebar.
    * Lets chrome mounted outside this component — like an app dock icon —
    * request the sidebar open.
@@ -152,6 +158,7 @@ const Index = ({
   SidebarContentComponent,
   mainContent,
   belowMainContent,
+  sidebarFooterContent,
   openFilesSidebarSignal,
   editorEngine,
   extraTabs,
@@ -402,6 +409,7 @@ const Index = ({
     },
     tipsProps,
     topicsProps,
+    footerContent: sidebarFooterContent,
   };
 
   const editorProps = {
