@@ -674,6 +674,7 @@ const FOOTER_SECTIONS: { title: string; links: FooterLink[] }[] = [
     links: [
       { url: "/", text: "Research agent" },
       { url: "/workspace", text: "REASON editor" },
+      { url: "/blog", text: "Blog" },
       { url: "/#downloads", text: "Downloads" },
       { url: `/#${ENTERPRISE_SECTION_ID}`, text: "Enterprise" },
     ],

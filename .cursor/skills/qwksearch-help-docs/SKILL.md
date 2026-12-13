@@ -54,7 +54,7 @@ index time.
 ## Content
 
 `content/docs/`: `index`, `quickstart`, `features`, `search`, `chat`, `reader`,
-`reason-editor`, `api`, `mcp-server`, `browser-extension`, `desktop-app`,
+`reason-editor`, `blog`, `api`, `mcp-server`, `browser-extension`, `desktop-app`,
 `vscode-extension`, `self-hosting`, `comparison`, `faq`, `packages`, plus
 `architecture/` and `meta.json`.
 

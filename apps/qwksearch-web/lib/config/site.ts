@@ -43,7 +43,7 @@ export const listFooterLinks: FooterLink[] = [
     icon: "BookOpen",
   },
   {
-    url: "https://www.linkedin.com/company/qwksearch/posts/",
+    url: "/blog",
     text: "Blog",
     icon: "Newspaper",
   },
