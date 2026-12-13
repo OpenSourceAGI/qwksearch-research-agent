@@ -64,7 +64,7 @@ configured before prompting), `ChromeProvider`, `showDock`, `showCookieConsent`,
 | Voice settings, Kokoro voices | `src/components/VoiceSettings/`, `src/hooks/voice/` |
 | Send/stream logic, chat state | `src/hooks/useChat/` (`sendMessage.ts`, `chatMessages.ts`, `buildSections.ts`) |
 | Shell: dock, providers, view switch, tabs | `src/app/` |
-| Editor-bearing surfaces | `src/workspace/` |
+| Editor-bearing surfaces | `src/workspace/` (docs mode pins `ChatInputBox` in the REASON sidebar via `sidebarFooterContent`, with animated placeholders off) |
 | Server route handlers | `src/api/handlers/` |
 
 ## Recipes

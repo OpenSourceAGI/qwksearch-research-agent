@@ -70,6 +70,7 @@ Persisted under `localStorage["reason-editor-config"]` (`CONFIG_STORAGE_KEY`).
 | `SidebarContentComponent` | ✔ | `SidebarContent` from the same package |
 | `editorEngine` | | `'plate'` (default) or `'tiptap'` |
 | `mainContent`, `belowMainContent` | | Host content in the main column |
+| `sidebarFooterContent` | | Host content above the left sidebar footer (e.g. chat input) |
 | `openFilesSidebarSignal` | | Change the value to open the files sidebar from outside |
 | `extraTabs`, `activeExtraTabId`, `onExtraTabSelect`, `onExtraTabClose`, `onExtraTabsClose`, `onExtraTabAdd`, `onFileTabSelect` | | Host-owned non-document tabs. Implement `onExtraTabsClose` for batch closes |
 | `initialDocId`, `onActiveDocumentChange` | | `initialDocId` applies once, on the first render where the document exists |

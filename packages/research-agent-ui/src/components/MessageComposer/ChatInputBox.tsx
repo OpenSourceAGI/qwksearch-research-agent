@@ -82,9 +82,24 @@ const letterVariants = {
 
 interface ChatInputBoxProps {
     onNewChat?: () => void;
+    /**
+     * When true (default), cycles an animated letter-by-letter placeholder
+     * while the input is empty and unfocused. Set false for compact embeds
+     * (e.g. the REASON sidebar) where the animation is distracting.
+     */
+    animatedPlaceholder?: boolean;
+    /** Native textarea placeholder when `animatedPlaceholder` is false. */
+    placeholder?: string;
+    /** Focus the textarea on mount. Defaults to true on the homepage; prefer false in sidebars. */
+    autoFocus?: boolean;
 }
 
-const ChatInputBox = ({ onNewChat }: ChatInputBoxProps) => {
+const ChatInputBox = ({
+    onNewChat,
+    animatedPlaceholder = true,
+    placeholder,
+    autoFocus = true,
+}: ChatInputBoxProps) => {
     const { loading, sendMessage, stopStreaming, files: contextFiles, fileIds: contextFileIds, setFiles: setContextFiles, setFileIds: setContextFileIds, newChat, sections, incognito, setIncognito, focusMode, setFocusMode } = useChat();
     const [message, setMessage] = useState("");
     const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -225,7 +240,7 @@ const ChatInputBox = ({ onNewChat }: ChatInputBoxProps) => {
     });
 
     useEffect(() => {
-        if (isActive || message) return;
+        if (!animatedPlaceholder || isActive || message) return;
         const interval = setInterval(() => {
             setShowPlaceholder(false);
             setTimeout(() => {
@@ -234,7 +249,7 @@ const ChatInputBox = ({ onNewChat }: ChatInputBoxProps) => {
             }, 400);
         }, 3000);
         return () => clearInterval(interval);
-    }, [isActive, message]);
+    }, [animatedPlaceholder, isActive, message]);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -271,16 +286,22 @@ const ChatInputBox = ({ onNewChat }: ChatInputBoxProps) => {
 
     const hasContent = !!(message.trim() || files.length > 0 || pastedContent.length > 0);
 
+    const compact = !animatedPlaceholder;
+
     return (
         <div
-            className="relative w-full max-w-2xl mx-auto transition-all duration-300 font-sans"
+            className={`relative w-full transition-all duration-300 font-sans ${compact ? '' : 'max-w-2xl mx-auto'}`}
             onDragOver={onDragOver}
             onDragLeave={onDragLeave}
             onDrop={onDrop}
         >
             <motion.div
                 ref={wrapperRef}
-                className="!box-content flex flex-col mx-2 md:mx-0 items-stretch relative z-10 rounded-[28px] bg-gray-50 dark:bg-[#30302E] border border-bg-300 dark:border-transparent cursor-text font-sans antialiased"
+                className={`!box-content flex flex-col items-stretch relative z-10 bg-gray-50 dark:bg-[#30302E] border border-bg-300 dark:border-transparent cursor-text font-sans antialiased ${
+                    compact
+                        ? 'mx-0 rounded-2xl'
+                        : 'mx-2 md:mx-0 rounded-[28px]'
+                }`}
                 animate={{
                     boxShadow: isActive || !!message
                         ? "0 8px 32px 0 rgba(0,0,0,0.16)"
@@ -355,34 +376,37 @@ const ChatInputBox = ({ onNewChat }: ChatInputBoxProps) => {
                                 onPaste={handlePaste}
                                 onKeyDown={handleKeyDown}
                                 onFocus={() => setIsActive(true)}
-                                className="w-full bg-transparent border-0 outline-none text-text-200 dark:text-text-100 text-[16px] resize-none overflow-hidden py-1 leading-relaxed block font-normal antialiased"
+                                className="w-full bg-transparent border-0 outline-none text-text-200 dark:text-text-100 text-[16px] resize-none overflow-hidden py-1 leading-relaxed block font-normal antialiased placeholder:text-text-400"
                                 rows={1}
-                                autoFocus
+                                autoFocus={autoFocus}
+                                placeholder={!animatedPlaceholder ? (placeholder ?? "Ask anything...") : undefined}
                                 style={{ minHeight: "1.5em" }}
                             />
                         </div>
-                        {/* Animated placeholder overlay */}
-                        <div className="absolute left-0 top-0 w-full h-full pointer-events-none flex items-center">
-                            <AnimatePresence mode="wait">
-                                {showPlaceholder && !isActive && !message && (
-                                    <motion.span
-                                        key={placeholderIndex}
-                                        className="absolute left-0 top-1/2 -translate-y-1/2 text-text-400 select-none pointer-events-none text-[16px] font-normal"
-                                        style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
-                                        variants={placeholderContainerVariants}
-                                        initial="initial"
-                                        animate="animate"
-                                        exit="exit"
-                                    >
-                                        {PLACEHOLDERS[placeholderIndex].split("").map((char, i) => (
-                                            <motion.span key={i} variants={letterVariants} style={{ display: "inline-block" }}>
-                                                {char === " " ? " " : char}
-                                            </motion.span>
-                                        ))}
-                                    </motion.span>
-                                )}
-                            </AnimatePresence>
-                        </div>
+                        {/* Animated placeholder overlay — homepage/chat only */}
+                        {animatedPlaceholder && (
+                            <div className="absolute left-0 top-0 w-full h-full pointer-events-none flex items-center">
+                                <AnimatePresence mode="wait">
+                                    {showPlaceholder && !isActive && !message && (
+                                        <motion.span
+                                            key={placeholderIndex}
+                                            className="absolute left-0 top-1/2 -translate-y-1/2 text-text-400 select-none pointer-events-none text-[16px] font-normal"
+                                            style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
+                                            variants={placeholderContainerVariants}
+                                            initial="initial"
+                                            animate="animate"
+                                            exit="exit"
+                                        >
+                                            {PLACEHOLDERS[placeholderIndex].split("").map((char, i) => (
+                                                <motion.span key={i} variants={letterVariants} style={{ display: "inline-block" }}>
+                                                    {char === " " ? " " : char}
+                                                </motion.span>
+                                            ))}
+                                        </motion.span>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+                        )}
                     </div>
 
                     {/* Mic */}

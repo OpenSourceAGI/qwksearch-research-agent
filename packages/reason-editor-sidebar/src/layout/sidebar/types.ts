@@ -8,7 +8,7 @@
  * against these interfaces, so reason-editor never imports that package
  * directly (avoiding a circular workspace dependency).
  */
-import type { RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 import { Document } from "../../documents/DocumentTree";
 import type { TocEntry } from "../../app-types/toc";
 import type { ActiveHeadingEditorHandle } from "../../search/useActiveHeading";
@@ -189,6 +189,12 @@ export interface SidebarProps {
   tipsProps?: SidebarTipsProps;
   // AI-generated search topics (used by the "related" panel)
   topicsProps?: SidebarTopicsProps;
+  /**
+   * Optional content pinned above the footer icon row (e.g. a compact chat
+   * input). Hosts that embed chat in the REASON workspace use this so the
+   * composer sits in the sidebar rather than under the main editor pane.
+   */
+  footerContent?: ReactNode;
 }
 
 /** Props for the `SidebarContent` component (the shared panel-body renderer used by both the left sidebar and `RightPanel`). */

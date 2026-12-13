@@ -184,11 +184,18 @@ export function ResearchWorkspaceView({
     fileSourceProvider: googleDriveSourceProvider,
   };
 
+  // Docs mode: chat composer lives in the left sidebar above the footer
+  // icon row (not under the editor). Homepage-style animated placeholders
+  // stay off here so the sidebar stays quiet while editing.
+  const docsChatInput = (
+    <ChatInputBox animatedPlaceholder={false} autoFocus={false} />
+  );
+
   return activeView === 'docs' ? (
     <ReasonDocs
       SidebarComponent={SidebarComponent}
       SidebarContentComponent={SidebarContentComponent}
-      belowMainContent={<ChatInputBox />}
+      sidebarFooterContent={docsChatInput}
       openFilesSidebarSignal={filesSidebarRequestId}
       {...extraTabProps}
     />
