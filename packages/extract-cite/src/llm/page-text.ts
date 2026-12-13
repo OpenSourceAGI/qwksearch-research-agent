@@ -94,7 +94,15 @@ export function preparePage(
   let text = options.text;
   if (text === undefined) {
     for (const el of Array.from(document.querySelectorAll(REMOVE))) el.remove();
-    text = squash(document.body?.textContent || document.documentElement?.textContent || "");
+    // linkedom throws on `body` when the markup has no root element (a bare
+    // fragment or empty string), so read the text defensively.
+    let raw = "";
+    try {
+      raw = document.body?.textContent || document.documentElement?.textContent || "";
+    } catch {
+      raw = "";
+    }
+    text = squash(raw);
   }
 
   return {
