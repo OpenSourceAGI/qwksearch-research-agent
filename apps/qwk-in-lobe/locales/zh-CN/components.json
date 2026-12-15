@@ -102,6 +102,8 @@
   "GoBack.back": "返回",
   "HtmlPreview.actions.download": "下载",
   "HtmlPreview.actions.preview": "预览",
+  "HtmlPreview.elementCopied": "已复制元素",
+  "HtmlPreview.elementCopyFailed": "无法复制元素",
   "HtmlPreview.iframeTitle": "HTML 预览",
   "HtmlPreview.mode.code": "代码",
   "HtmlPreview.mode.preview": "预览",

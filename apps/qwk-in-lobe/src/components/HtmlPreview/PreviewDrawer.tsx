@@ -4,12 +4,15 @@ import { Block, Flexbox, Highlighter, HtmlPreview } from '@lobehub/ui';
 import { Button, Drawer, Tabs } from '@lobehub/ui/base-ui';
 import { createStaticStyles } from 'antd-style';
 import { Code2, Download, Eye } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { isDesktop } from '@/const/version';
 
+import ClickCopyStaticFrame from './ClickCopyStaticFrame';
 import { extractHtmlTitle } from './htmlTagScanner';
+import { useHtmlPreviewElementCopy } from './useHtmlPreviewElementCopy';
 
 const styles = createStaticStyles(({ css }) => ({
   container: css`
@@ -28,6 +31,7 @@ interface HtmlPreviewDrawerProps {
 const HtmlPreviewDrawer = memo<HtmlPreviewDrawerProps>(({ content, open, onClose }) => {
   const { t } = useTranslation('components');
   const [mode, setMode] = useState<'preview' | 'code'>('preview');
+  useHtmlPreviewElementCopy();
 
   const sanitizeFileName = useCallback((name: string) => {
     return name
@@ -42,6 +46,24 @@ const HtmlPreviewDrawer = memo<HtmlPreviewDrawerProps>(({ content, open, onClose
     const base = title ? sanitizeFileName(title) : `chat-html-preview-${Date.now()}`;
     exportFile(content, `${base}.html`);
   }, [content, sanitizeFileName]);
+
+  const bodyRender = useCallback(
+    ({
+      mode: previewMode,
+      content: bodyContent,
+      originalNode,
+    }: {
+      content: string;
+      mode: 'preview' | 'source';
+      originalNode: ReactNode;
+    }) => {
+      if (previewMode !== 'preview') return originalNode;
+      return (
+        <ClickCopyStaticFrame content={bodyContent} style={{ height: '100%', minHeight: 0 }} />
+      );
+    },
+    [],
+  );
 
   const extra = (
     <Flexbox horizontal align={'center'} gap={8}>
@@ -93,6 +115,7 @@ const HtmlPreviewDrawer = memo<HtmlPreviewDrawerProps>(({ content, open, onClose
         <Block className={styles.container}>
           <HtmlPreview
             actionsRender={hideHtmlPreviewActions}
+            bodyRender={bodyRender}
             copyable={false}
             downloadable={false}
             style={{ height: '100%' }}
