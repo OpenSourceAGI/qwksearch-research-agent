@@ -1,8 +1,10 @@
 import { HtmlPreview } from '@lobehub/ui';
-import type { CSSProperties } from 'react';
-import { memo, useMemo } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 
 import { applyHtmlPreviewBaseUrl } from './applyBaseUrl';
+import ClickCopyStaticFrame from './ClickCopyStaticFrame';
+import { useHtmlPreviewElementCopy } from './useHtmlPreviewElementCopy';
 
 const hideHtmlPreviewActions = () => null;
 
@@ -18,15 +20,41 @@ interface InlineHtmlPreviewProps {
 
 const InlineHtmlPreview = memo<InlineHtmlPreviewProps>(
   ({ animated, baseUrl, className, content, height = '100%', style, width = '100%' }) => {
+    useHtmlPreviewElementCopy();
+
     const previewContent = useMemo(
       () => applyHtmlPreviewBaseUrl(content, baseUrl),
       [baseUrl, content],
+    );
+
+    const bodyRender = useCallback(
+      ({
+        mode,
+        content: bodyContent,
+        originalNode,
+      }: {
+        content: string;
+        mode: 'preview' | 'source';
+        originalNode: ReactNode;
+      }) => {
+        if (mode !== 'preview') return originalNode;
+        // Keep lobe-ui's streaming shell while tokens are still arriving.
+        if (animated) return originalNode;
+        return (
+          <ClickCopyStaticFrame
+            content={bodyContent}
+            style={{ height: '100%', minHeight: 0 }}
+          />
+        );
+      },
+      [animated],
     );
 
     return (
       <HtmlPreview
         actionsRender={hideHtmlPreviewActions}
         animated={animated}
+        bodyRender={bodyRender}
         className={className}
         copyable={false}
         downloadable={false}

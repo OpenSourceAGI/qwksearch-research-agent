@@ -1,9 +1,14 @@
 'use client';
 
 import { type MarkdownProps } from '@lobehub/ui';
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, useCallback, useMemo, useState } from 'react';
 
-import { HtmlPreviewDrawer } from '@/components/HtmlPreview';
+import {
+  HtmlPreviewDrawer,
+  isHtmlPreviewContentClosed,
+  useHtmlPreviewElementCopy,
+} from '@/components/HtmlPreview';
+import ClickCopyStaticFrame from '@/components/HtmlPreview/ClickCopyStaticFrame';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
@@ -44,6 +49,8 @@ export const useChatMarkdown = ({
 
   const [drawerContent, setDrawerContent] = useState<string | null>(null);
 
+  useHtmlPreviewElementCopy();
+
   const components = useMemo(
     () =>
       Object.fromEntries(
@@ -55,6 +62,27 @@ export const useChatMarkdown = ({
     [id],
   );
 
+  const htmlBodyRender = useCallback(
+    ({
+      mode,
+      content,
+      originalNode,
+    }: {
+      content: string;
+      mode: 'preview' | 'source';
+      originalNode: ReactNode;
+    }) => {
+      if (mode !== 'preview') return originalNode;
+      // Keep lobe-ui streaming shell/loading until the document closes or the
+      // assistant finishes generating — then swap in click-to-copy.
+      if (isGenerating && !isHtmlPreviewContentClosed(content)) return originalNode;
+      return <ClickCopyStaticFrame content={content} />;
+    },
+    [isGenerating],
+  );
+
+  const onExpand = useCallback((content: string) => setDrawerContent(content), []);
+
   const markdownProps = useMemo(
     () =>
       ({
@@ -62,7 +90,8 @@ export const useChatMarkdown = ({
         citations,
         componentProps: {
           html: {
-            onExpand: (content: string) => setDrawerContent(content),
+            bodyRender: htmlBodyRender,
+            onExpand,
           },
         },
         components,
@@ -73,7 +102,7 @@ export const useChatMarkdown = ({
         remarkPlugins,
         showFootnotes: !citations?.length || citations.every((item) => item.title !== item.url),
       }) satisfies Partial<MarkdownProps>,
-    [animated, citations, components, enableStream],
+    [animated, citations, components, enableStream, htmlBodyRender, onExpand],
   );
 
   const drawer = useMemo(
