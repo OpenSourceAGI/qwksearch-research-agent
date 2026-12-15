@@ -118,6 +118,8 @@ export default {
   'GoBack.back': 'Back',
   'HtmlPreview.actions.download': 'Download',
   'HtmlPreview.actions.preview': 'Preview',
+  'HtmlPreview.elementCopied': 'Element copied',
+  'HtmlPreview.elementCopyFailed': 'Could not copy element',
   'HtmlPreview.iframeTitle': 'HTML Preview',
   'HtmlPreview.mode.code': 'Code',
   'HtmlPreview.mode.preview': 'Preview',
