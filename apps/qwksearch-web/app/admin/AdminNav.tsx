@@ -7,6 +7,7 @@ const NAV = [
   { href: "/admin/users", label: "Users" },
   { href: "/admin/database", label: "Database" },
   { href: "/admin/config", label: "Site Config" },
+  { href: "/admin/blog", label: "Blog" },
   { href: "/admin/news", label: "News Widget" },
   { href: "/admin/rate-limit", label: "Rate Limits" },
   { href: "/admin/card-text", label: "Card Text" },

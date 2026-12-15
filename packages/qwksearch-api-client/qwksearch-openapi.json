@@ -3,7 +3,7 @@
   "info": {
     "title": "QwkSearch Research Agent API",
     "version": "1.1.0",
-    "description": "API for QwkSearch — AI-powered research with search, extraction, chat, document management, and multi-provider LLM support.\n\n## Authentication\n\n- **Public endpoints** work without credentials. When a deployment sets `REQUIRE_API_KEY`, they need an API key, sent as `Authorization: Bearer <key>` or `X-API-Key: <key>`.\n- **Research-agent endpoints** (`/agent/*` chats, messages, history) accept either a signed-in session or the user's API key, so embedding sites can act for a linked user.\n- **Account endpoints** (`/user/*`, `/notebooklm/*`, `/admin/*`) need a signed-in session cookie.\n\nSign-in itself is served by Better Auth under `/auth/*`; partner sites link an account with the \"Sign in with QwkSearch\" flow under `/connect/*`.\n\n## Rate limits\n\nEvery `/api` route is rate-limited per client IP (by default 300 requests a minute, with tighter limits on chat, speech and the scraper; admins change them at `/admin/rate-limit`). Responses carry `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`; over the limit is a `429` with `Retry-After`."
+    "description": "API for QwkSearch \u2014 AI-powered research with search, extraction, chat, document management, and multi-provider LLM support.\n\n## Authentication\n\n- **Public endpoints** work without credentials. When a deployment sets `REQUIRE_API_KEY`, they need an API key, sent as `Authorization: Bearer <key>` or `X-API-Key: <key>`.\n- **Research-agent endpoints** (`/agent/*` chats, messages, history) accept either a signed-in session or the user's API key, so embedding sites can act for a linked user.\n- **Account endpoints** (`/user/*`, `/notebooklm/*`, `/admin/*`) need a signed-in session cookie.\n\nSign-in itself is served by Better Auth under `/auth/*`; partner sites link an account with the \"Sign in with QwkSearch\" flow under `/connect/*`.\n\n## Rate limits\n\nEvery `/api` route is rate-limited per client IP (by default 300 requests a minute, with tighter limits on chat, speech and the scraper; admins change them at `/admin/rate-limit`). Responses carry `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`; over the limit is a `429` with `Retry-After`."
   },
   "servers": [
     {
@@ -52,6 +52,10 @@
     {
       "name": "News",
       "description": "Trending topics and headlines for the homepage widget"
+    },
+    {
+      "name": "Blog",
+      "description": "Marketing blog posts listing and articles"
     },
     {
       "name": "Learn",
@@ -107,7 +111,7 @@
     },
     {
       "name": "Admin",
-      "description": "Admin-only: users, database, news widget and diagnostics"
+      "description": "Admin-only: users, database, blog, news widget and diagnostics"
     }
   ],
   "x-tagGroups": [
@@ -120,6 +124,7 @@
         "Reading tools",
         "Speech",
         "News",
+        "Blog",
         "Learn"
       ]
     },
@@ -190,7 +195,7 @@
           {
             "name": "backends",
             "in": "query",
-            "description": "Suggest engine to use (google, bing, duckduckgo/ddg, wikipedia, brave, …). Only the first of a comma-separated list is asked; omit for the server's benchmarked default.",
+            "description": "Suggest engine to use (google, bing, duckduckgo/ddg, wikipedia, brave, \u2026). Only the first of a comma-separated list is asked; omit for the server's benchmarked default.",
             "schema": {
               "type": "string"
             }
@@ -4367,7 +4372,7 @@
         "tags": [
           "Google Drive"
         ],
-        "summary": "OAuth callback — exchanges code for tokens",
+        "summary": "OAuth callback \u2014 exchanges code for tokens",
         "operationId": "googleDocsCallback",
         "security": [],
         "parameters": [
@@ -6625,7 +6630,7 @@
           "Sign-in"
         ],
         "summary": "Exchange a sign-in code for a scoped API key",
-        "description": "Server-to-server, called by the partner with the code, the same `redirect_uri` and its PKCE `code_verifier`. Returns a partner-scoped `qwk_c_…` key when the user granted API access, plus `scope`, profile, plan, and credential availability. Accepts JSON or a form body.",
+        "description": "Server-to-server, called by the partner with the code, the same `redirect_uri` and its PKCE `code_verifier`. Returns a partner-scoped `qwk_c_\u2026` key when the user granted API access, plus `scope`, profile, plan, and credential availability. Accepts JSON or a form body.",
         "operationId": "exchangeConnectCode",
         "security": [],
         "requestBody": {
@@ -6720,7 +6725,7 @@
             }
           },
           "400": {
-            "description": "OAuth-style error (`invalid_grant`, `invalid_request`, …)",
+            "description": "OAuth-style error (`invalid_grant`, `invalid_request`, \u2026)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8193,6 +8198,746 @@
           }
         }
       }
+    },
+    "/blog": {
+      "get": {
+        "tags": [
+          "Blog"
+        ],
+        "summary": "List published blog posts",
+        "operationId": "listBlogPosts",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Search title, excerpt, or slug"
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by tag"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published posts page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/blog/{slug}": {
+      "get": {
+        "tags": [
+          "Blog"
+        ],
+        "summary": "Get a published blog post by slug",
+        "operationId": "getBlogPost",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Post",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "post": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "excerpt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "content": {
+                          "type": "string"
+                        },
+                        "coverImageUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "authorName": {
+                          "type": "string"
+                        },
+                        "authorRole": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "authorBio": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "draft",
+                            "published"
+                          ]
+                        },
+                        "publishedAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "post"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/admin/blog": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List blog posts for admin (any status)",
+        "operationId": "listAdminBlogPosts",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "draft",
+                "published"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Posts plus status counts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create a blog post",
+        "operationId": "createAdminBlogPost",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "coverImageUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "authorName": {
+                    "type": "string"
+                  },
+                  "authorRole": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "authorBio": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "published"
+                    ]
+                  }
+                },
+                "required": [
+                  "title"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created post",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "post": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "excerpt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "content": {
+                          "type": "string"
+                        },
+                        "coverImageUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "authorName": {
+                          "type": "string"
+                        },
+                        "authorRole": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "authorBio": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "draft",
+                            "published"
+                          ]
+                        },
+                        "publishedAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/admin/blog/{id}": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get one blog post by id",
+        "operationId": "getAdminBlogPost",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Post",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "post": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "excerpt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "content": {
+                          "type": "string"
+                        },
+                        "coverImageUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "authorName": {
+                          "type": "string"
+                        },
+                        "authorRole": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "authorBio": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "draft",
+                            "published"
+                          ]
+                        },
+                        "publishedAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Update, publish, or unpublish a blog post",
+        "operationId": "updateAdminBlogPost",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated post",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "post": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "excerpt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "content": {
+                          "type": "string"
+                        },
+                        "coverImageUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "authorName": {
+                          "type": "string"
+                        },
+                        "authorRole": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "authorBio": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "draft",
+                            "published"
+                          ]
+                        },
+                        "publishedAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Delete a blog post",
+        "operationId": "deleteAdminBlogPost",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -8201,7 +8946,7 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "API key",
-        "description": "Your QwkSearch API key as `Authorization: Bearer <key>`. Find it under Settings → Account. On the public endpoints a key is only checked when the deployment requires one; on the research-agent endpoints it signs you in as the key's owner (chats, history, plan-gated models)."
+        "description": "Your QwkSearch API key as `Authorization: Bearer <key>`. Find it under Settings \u2192 Account. On the public endpoints a key is only checked when the deployment requires one; on the research-agent endpoints it signs you in as the key's owner (chats, history, plan-gated models)."
       },
       "apiKeyHeader": {
         "type": "apiKey",
@@ -8213,13 +8958,13 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "better-auth.session_token",
-        "description": "A signed-in browser session (Better Auth; `__Secure-better-auth.session_token` over HTTPS). Account management — profile, password, sessions, deletion — accepts only this, never an API key, so a leaked key cannot take over the account."
+        "description": "A signed-in browser session (Better Auth; `__Secure-better-auth.session_token` over HTTPS). Account management \u2014 profile, password, sessions, deletion \u2014 accepts only this, never an API key, so a leaked key cannot take over the account."
       },
       "googleDriveCookie": {
         "type": "apiKey",
         "in": "cookie",
         "name": "google_access_token",
-        "description": "Google OAuth tokens set by the `/doc/google-docs/auth` → `/doc/google-docs/callback` flow (`google_access_token`, refreshed from `google_refresh_token`)."
+        "description": "Google OAuth tokens set by the `/doc/google-docs/auth` \u2192 `/doc/google-docs/callback` flow (`google_access_token`, refreshed from `google_refresh_token`)."
       }
     },
     "parameters": {

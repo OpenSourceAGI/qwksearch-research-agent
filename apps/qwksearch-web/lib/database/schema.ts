@@ -735,3 +735,50 @@ export const connectGrant = sqliteTable(
 );
 
 export type ConnectGrantRow = typeof connectGrant.$inferSelect;
+
+/**
+ * Marketing blog posts managed from `/admin/blog` and shown at `/blog`.
+ * Drafts stay admin-only; `published` rows are public by slug.
+ * `tags` is a JSON string array (e.g. `["product","research"]`).
+ */
+export const blogPosts = sqliteTable(
+  "blog_posts",
+  {
+    id: text("id").primaryKey(),
+    slug: text("slug").notNull().unique(),
+    title: text("title").notNull(),
+    excerpt: text("excerpt"),
+    content: text("content").notNull().default(""),
+    coverImageUrl: text("cover_image_url"),
+    authorName: text("author_name").notNull().default("QwkSearch"),
+    authorRole: text("author_role"),
+    authorBio: text("author_bio"),
+    tags: text("tags", { mode: "json" }).$type<string[]>().default(sql`'[]'`),
+    status: text("status", { enum: ["draft", "published"] })
+      .notNull()
+      .default("draft"),
+    publishedAt: integer("published_at", { mode: "timestamp" }),
+    createdBy: text("created_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    updatedBy: text("updated_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (table) => ({
+    statusPublishedIdx: index("idx_blog_posts_status_published_at").on(
+      table.status,
+      table.publishedAt,
+    ),
+    slugIdx: index("idx_blog_posts_slug").on(table.slug),
+  }),
+);
+
+export type BlogPostRow = typeof blogPosts.$inferSelect;
+export type BlogPostStatus = BlogPostRow["status"];
