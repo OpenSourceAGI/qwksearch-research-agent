@@ -49,3 +49,61 @@ describe("splitTextToSentences", () => {
     expect(splitTextToSentences("Yes. It was a very long and winding road.")).toEqual(["Yes. It was a very long and winding road."])
   })
 })
+
+describe("splitTextToSentences edge cases", () => {
+  it("returns [] for non-string input", () => {
+    expect(splitTextToSentences(null as unknown as string)).toEqual([])
+    expect(splitTextToSentences(123 as unknown as string)).toEqual([])
+  })
+
+  it("keeps closing quotes and brackets with their sentence", () => {
+    expect(splitTextToSentences('He said "Go!" Then (maybe) left. Done.', raw)).toEqual([
+      'He said "Go!"',
+      "Then (maybe) left.",
+      "Done.",
+    ])
+  })
+
+  it("treats an ellipsis character like three dots", () => {
+    expect(splitTextToSentences("Done…  Really long.", raw)).toEqual(["Done...", "Really long."])
+  })
+
+  it("splits on newlines and on long separator rules", () => {
+    expect(splitTextToSentences("Line one is here\nLine two is here\n\nLine three", raw)).toEqual([
+      "Line one is here",
+      "Line two is here",
+      "Line three",
+    ])
+    expect(splitTextToSentences("A\n----\nB is here", raw)).toEqual(["A", "B is here"])
+  })
+
+  it("splits on block-level HTML tags unless disabled", () => {
+    const html = "<p>First paragraph text here.</p><p>Second paragraph text here</p>"
+    expect(splitTextToSentences(html, { minSize: 0 })).toEqual([
+      "<p>First paragraph text here.</p>",
+      "<p>Second paragraph text here</p>",
+    ])
+    expect(splitTextToSentences(html, { minSize: 0, splitOnHtmlTags: false })).toHaveLength(1)
+  })
+
+  it("merges sentences shorter than minSize into their neighbour", () => {
+    expect(splitTextToSentences("Short. Tiny. A much longer sentence follows here.")).toEqual([
+      "Short. Tiny. A much longer sentence follows here.",
+    ])
+  })
+
+  it("breaks a sentence longer than maxSize into chunks no larger than the limit", () => {
+    const parts = splitTextToSentences("word ".repeat(30), { minSize: 0, maxSize: 40 })
+    expect(parts.length).toBeGreaterThan(1)
+    for (const p of parts) expect(p.length).toBeLessThanOrEqual(40)
+    expect(parts.join(" ")).toBe("word ".repeat(30).trim())
+  })
+
+  it("does not split on 'p.m.' mid-sentence and splits repeated punctuation", () => {
+    expect(splitTextToSentences("He said it at 5 p.m. today. Then left.", raw)).toEqual([
+      "He said it at 5 p.m. today.",
+      "Then left.",
+    ])
+    expect(splitTextToSentences("Wait... what? Yes!! OK.", raw)).toEqual(["Wait... what?", "Yes!!", "OK."])
+  })
+})

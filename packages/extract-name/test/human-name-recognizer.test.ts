@@ -185,3 +185,62 @@ describe('extractHumanName', () => {
     it.todo('parses "Doe, John" as one inverted author');
   });
 });
+
+describe('extractHumanName edge cases', () => {
+  it.each([[''], ['   '], ['by']])('returns the empty organisation result for %j', (input) => {
+    expect(extractHumanName(input)).toEqual({ author_cite: '', author_short: '', author_type: 4 });
+  });
+
+  it('returns the empty result for non-string input', () => {
+    expect(extractHumanName(null as unknown as string)).toEqual({ author_cite: '', author_short: '', author_type: 4 });
+    expect(extractHumanName(42 as unknown as string).author_type).toBe(4);
+  });
+
+  it('keeps all three authors when the list has no Oxford comma', () => {
+    const r = extractHumanName('John Doe, Jane Roe and Bob Lee', { maxAuthorsBeforeEtAl: 3 });
+    expect(r).toEqual({ author_cite: 'Doe, John, Roe, Jane & Lee, Bob', author_short: 'Doe et al.', author_type: 3 });
+  });
+
+  it('joins two authors with an ampersand', () => {
+    expect(extractHumanName('John Doe & Jane Roe')).toEqual({
+      author_cite: 'Doe, John & Roe, Jane',
+      author_short: 'Doe & Roe',
+      author_type: 2,
+    });
+  });
+
+  it('collapses to "et al." beyond maxAuthorsBeforeEtAl', () => {
+    const r = extractHumanName('John Doe, Jane Roe, Bob Lee, Al Wu', { maxAuthorsBeforeEtAl: 3 });
+    expect(r).toEqual({ author_cite: 'Doe, John et al.', author_short: 'Doe et al.', author_type: 3 });
+  });
+
+  it('abbreviates forenames when formatCiteShortenAuthor is set', () => {
+    expect(extractHumanName('John Quincy Adams', { formatCiteShortenAuthor: true }).author_cite).toBe('Adams, J. Q.');
+  });
+
+  it('treats organisations as a single type-4 author', () => {
+    expect(extractHumanName('World Health Organization')).toEqual({
+      author_cite: 'World Health Organization',
+      author_short: 'World Health Organization',
+      author_type: 4,
+    });
+  });
+
+  it('truncates very long organisation names at a word boundary (<= 60 chars)', () => {
+    const r = extractHumanName('International Research Foundation for Advanced Computational Linguistics Studies Worldwide');
+    expect(r.author_cite.length).toBeLessThanOrEqual(60);
+    expect(r.author_cite.endsWith(' ')).toBe(false);
+  });
+
+  it('handles a mononym', () => {
+    expect(extractHumanName('Madonna')).toMatchObject({ author_cite: 'Madonna', author_type: 1 });
+  });
+
+  it('is case-insensitive on the "by:" prefix and collapses repeated spaces', () => {
+    expect(extractHumanName('BY:   Dr.  John   Smith')).toEqual({
+      author_cite: 'Smith, John',
+      author_short: 'Smith',
+      author_type: 1,
+    });
+  });
+});

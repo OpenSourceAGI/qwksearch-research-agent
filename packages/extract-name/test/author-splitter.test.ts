@@ -50,3 +50,21 @@ describe('splitMultipleAuthors', () => {
     expect(splitMultipleAuthors('')).toEqual([]);
   });
 });
+
+describe('splitMultipleAuthors edge cases', () => {
+  it('keeps every author in a comma series without an Oxford comma', () => {
+    expect(splitMultipleAuthors('John Doe, Jane Roe and Bob Lee')).toEqual(['John Doe', 'Jane Roe', 'Bob Lee']);
+  });
+
+  it('returns [] for empty input', () => {
+    expect(splitMultipleAuthors('')).toEqual([]);
+  });
+
+  it('drops "et al." markers', () => {
+    expect(splitMultipleAuthors('John Doe et al.')).toEqual(['John Doe']);
+  });
+
+  it('leaves a single name untouched', () => {
+    expect(splitMultipleAuthors('Madonna')).toEqual(['Madonna']);
+  });
+});

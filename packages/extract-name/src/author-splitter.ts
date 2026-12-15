@@ -20,7 +20,10 @@ export function splitMultipleAuthors(authorString: string): string[] {
     /\w+,\s*\w+,\s*\w+,\s*\w+/.test(normalized) ||
     /\w+\s\w+,\s\w+\s\w+/.test(normalized)
   ) {
-    normalized = normalized.replace(/,\s*(and|&)\s*(?=[^,]*$)/i, " & ");
+    normalized = normalized
+      .replace(/,\s*(and|&)\s*(?=[^,]*$)/i, " & ")
+      // "A, B and C" (no Oxford comma): the final "and" is a separator too.
+      .replace(/\s+and\s+/gi, " & ");
     return normalized
       .split(/\s*(?:,|&)\s*(?=[^,]*(?:,|$))/)
       .map((s) => s.trim())
