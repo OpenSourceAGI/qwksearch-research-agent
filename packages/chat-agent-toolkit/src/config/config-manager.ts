@@ -85,6 +85,7 @@ class ConfigManager {
     search: {
       searxngURL: "",
       tavilyApiKey: "",
+      octenApiKey: "",
       sourceScrapeCount: 3,
       sourceScrapeTimeout: 5,
     },
@@ -116,6 +117,18 @@ class ConfigManager {
         default: "",
         scope: "server",
         env: "TAVILY_API_KEY",
+      },
+      {
+        name: "Octen API Key",
+        key: "octenApiKey",
+        type: "password",
+        required: false,
+        description:
+          "Your Octen API key for Octen web search/extract. Overrides OCTEN_API_KEY when set.",
+        placeholder: "octen-...",
+        default: "",
+        scope: "server",
+        env: "OCTEN_API_KEY",
       },
       {
         name: "Scrape timeout (seconds)",

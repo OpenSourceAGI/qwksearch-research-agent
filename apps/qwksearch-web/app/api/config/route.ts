@@ -35,10 +35,14 @@ export const GET = async (req: NextRequest) => {
       },
     );
 
-    // Don't expose the site-default Tavily key — users should only see their own override
+    // Don't expose site-default search API keys — users should only see their own overrides
     const envTavilyKey = getEnv("TAVILY_API_KEY") || '';
-    if (values.search?.tavilyApiKey === envTavilyKey) {
-      values.search = { ...values.search, tavilyApiKey: '' };
+    const envOctenKey = getEnv("OCTEN_API_KEY") || '';
+    if (values.search) {
+      const search = { ...values.search };
+      if (search.tavilyApiKey === envTavilyKey) search.tavilyApiKey = '';
+      if (search.octenApiKey === envOctenKey) search.octenApiKey = '';
+      values.search = search;
     }
 
     // This route is public: never send a provider's or MCP server's stored

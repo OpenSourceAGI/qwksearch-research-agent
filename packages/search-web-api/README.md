@@ -49,6 +49,7 @@
 | Qwant         | European privacy-focused web search engine                          |
 | Startpage     | Search engine that proxies Google results with enhanced privacy     |
 | Yahoo         | Web portal providing search, email, and news                        |
+| Octen         | AI search API (`POST /search`); needs `OCTEN_API_KEY` or `configureOctenApiKey()` |
 | Ask           | Question-answering oriented web search engine                       |
 | Wikipedia     | Free, community-edited online encyclopedia                          |
 | Wikidata      | Structured, collaborative knowledge base from Wikimedia             |

@@ -8,6 +8,7 @@ import { getModelProvidersUIConfigSection } from "chat-agent-toolkit/models/prov
 import { getMCPServersUIConfigSection } from "../mcp-servers";
 import { getEnv } from "./env";
 import { ALL_ENGINES } from "search-web-api/search/search-engines-registry-list";
+import { configureOctenApiKey } from "search-web-api/search/octen";
 // App-specific settings schema now lives as data in research-agent-ui; the
 // config manager "requests" it here instead of declaring the fields inline.
 import { searchSettingsFields } from "research-agent-ui/settings";
@@ -39,6 +40,7 @@ class ConfigManager {
       searxngURL: "",
       proxyURL: "",
       tavilyApiKey: "",
+      octenApiKey: "",
       sourceScrapeCount: 3,
       sourceScrapeTimeout: 5,
       enabledEngines: ALL_ENGINES.map(e => e.name),
@@ -230,7 +232,15 @@ class ConfigManager {
       }
     });
 
+    // Push the resolved Octen key into the search-web-api client so the
+    // `octen` engine adapter honors Settings overrides, not only env.
+    this.syncOctenApiKey();
+
     // Configuration is now stored in memory only, sourced from environment variables
+  }
+
+  private syncOctenApiKey() {
+    configureOctenApiKey(this.currentConfig.search?.octenApiKey || "");
   }
 
   public getConfig(key: string, defaultValue?: any): any {
@@ -263,6 +273,10 @@ class ConfigManager {
 
     const finalKey = parts[parts.length - 1];
     target[finalKey] = val === "true" ? true : val === "false" ? false : val;
+
+    if (key === "search.octenApiKey") {
+      this.syncOctenApiKey();
+    }
 
     // Configuration changes are kept in memory only
   }

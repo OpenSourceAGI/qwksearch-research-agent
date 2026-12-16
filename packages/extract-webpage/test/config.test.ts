@@ -62,10 +62,12 @@ describe('ConfigManager.getConfig', () => {
     const { configManager } = await freshConfig({
       SEARXNG_API_URL: 'http://searx.test',
       TAVILY_API_KEY: 'tvly-abc',
+      OCTEN_API_KEY: 'octen-abc',
     });
 
     expect(configManager.getConfig('search.searxngURL')).toBe('http://searx.test');
     expect(configManager.getConfig('search.tavilyApiKey')).toBe('tvly-abc');
+    expect(configManager.getConfig('search.octenApiKey')).toBe('octen-abc');
   });
 
   it('falls back to the declared default when the env var is unset', async () => {
@@ -207,6 +209,7 @@ describe('ConfigManager snapshots', () => {
     expect(sections.search.map((field: any) => field.key)).toEqual([
       'searxngURL',
       'tavilyApiKey',
+      'octenApiKey',
       'sourceScrapeTimeout',
     ]);
   });

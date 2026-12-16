@@ -154,6 +154,21 @@
     "env": "TAVILY_API_KEY"
   },
   {
+    "name": "Octen API Key",
+    "key": "octenApiKey",
+    "type": "password",
+    "required": false,
+    "description": "Optional. Enter your own Octen API key to use Octen web search/extract and override the site default. Leave blank to use OCTEN_API_KEY when set by the host. Get a key at https://octen.ai/platform/api-keys",
+    "placeholder": "octen-...",
+    "default": "",
+    "scope": "server",
+    "env": "OCTEN_API_KEY",
+    "links": [
+      { "name": "Octen API keys", "url": "https://octen.ai/platform/api-keys" },
+      { "name": "Octen docs", "url": "https://docs.octen.ai/overview/quickstart" }
+    ]
+  },
+  {
     "name": "Scrape timeout (seconds)",
     "key": "sourceScrapeTimeout",
     "type": "select",

@@ -110,10 +110,12 @@ describe('GET /api/config', () => {
   })
 
   it('strips the site-default Tavily key so users do not see it', async () => {
-    mockGetEnv.mockReturnValue('site-secret-key')
+    mockGetEnv.mockImplementation((key: string) =>
+      key === 'TAVILY_API_KEY' ? 'site-secret-key' : undefined,
+    )
     mockGetCurrentConfig.mockReturnValue({
       modelProviders: [],
-      search: { tavilyApiKey: 'site-secret-key' },
+      search: { tavilyApiKey: 'site-secret-key', octenApiKey: '' },
     })
 
     const res = await GET(makeRequest())
@@ -122,15 +124,45 @@ describe('GET /api/config', () => {
   })
 
   it('preserves a user-supplied Tavily key that differs from the env key', async () => {
-    mockGetEnv.mockReturnValue('site-secret-key')
+    mockGetEnv.mockImplementation((key: string) =>
+      key === 'TAVILY_API_KEY' ? 'site-secret-key' : undefined,
+    )
     mockGetCurrentConfig.mockReturnValue({
       modelProviders: [],
-      search: { tavilyApiKey: 'user-own-key' },
+      search: { tavilyApiKey: 'user-own-key', octenApiKey: '' },
     })
 
     const res = await GET(makeRequest())
     const data = await res.json()
     expect(data.values.search.tavilyApiKey).toBe('user-own-key')
+  })
+
+  it('strips the site-default Octen key so users do not see it', async () => {
+    mockGetEnv.mockImplementation((key: string) =>
+      key === 'OCTEN_API_KEY' ? 'octen-site-secret' : undefined,
+    )
+    mockGetCurrentConfig.mockReturnValue({
+      modelProviders: [],
+      search: { tavilyApiKey: '', octenApiKey: 'octen-site-secret' },
+    })
+
+    const res = await GET(makeRequest())
+    const data = await res.json()
+    expect(data.values.search.octenApiKey).toBe('')
+  })
+
+  it('preserves a user-supplied Octen key that differs from the env key', async () => {
+    mockGetEnv.mockImplementation((key: string) =>
+      key === 'OCTEN_API_KEY' ? 'octen-site-secret' : undefined,
+    )
+    mockGetCurrentConfig.mockReturnValue({
+      modelProviders: [],
+      search: { tavilyApiKey: '', octenApiKey: 'user-octen-key' },
+    })
+
+    const res = await GET(makeRequest())
+    const data = await res.json()
+    expect(data.values.search.octenApiKey).toBe('user-octen-key')
   })
 
   it('never returns provider or MCP server credentials', async () => {

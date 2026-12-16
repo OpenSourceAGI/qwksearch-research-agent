@@ -41,6 +41,7 @@ default the moment `search-engines-registry-list` is imported.
 | Common misspellings map (~8k typo → correction) | `src/suggest-next-words/misspelled-typos-8k.json` — **canonical**; import via `search-web-api/suggest-next-words/misspelled-typos-8k.json`. Do not copy into other packages. |
 | A hosted SearXNG instance | `searchSearxng(...)`, `searchWeb(...)` from `search-web-api/search/public-searxng` |
 | Tavily | `searchTavily(...)`, `getTavilyApiKey()`, `isTavilyConfigured()` |
+| Octen (search + extract) | `searchOcten(...)`, `extractOcten(...)`, `configureOctenApiKey(...)`, `getOctenApiKey()`, `isOctenConfigured()` — key order: explicit `apiKey` → configure → `OCTEN_API_KEY`. Engine name `octen` in `ALL_ENGINES` returns `[]` when unconfigured. |
 | An HTTP surface | `bun run dev` — Hono on `:3000`, Scalar docs at `/docs`, spec at `/openapi.json` |
 
 Note `engineNames` **wins over** `categories`: if you pass both, the categories are

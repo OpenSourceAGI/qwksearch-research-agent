@@ -165,14 +165,14 @@ export const LEGACY_SETTINGS_SECTIONS: readonly LegacySection[] = [
     gaps: [
       'This section is 24 unrelated fields with four different destinations — see LEGACY_SEARCH_FIELDS, which maps each one. Only sourceScrapeTimeout lands on a shipped pane today.',
       'Fifteen of the 24 are chrome of a shell the engine replaces: four animations (homepage background art, orb glow, cursor trail, result-card glow) and three homepage widgets (learn ×1, weather ×5, trending news ×5).',
-      'Three are operator credentials on a global admin-only row (searxngURL, proxyURL, tavilyApiKey) and become Worker secrets (2.3).',
+      'Four are operator credentials on a global admin-only row (searxngURL, proxyURL, tavilyApiKey, octenApiKey) and become Worker secrets / Settings overrides (2.3).',
     ],
     key: 'search',
     legacyComponent: 'apps/qwksearch-web/components/Settings/Sections/Search.tsx',
     name: 'Search Settings',
     status: 'partial',
     stores:
-      'Worker A /api/config for the four scope:"server" fields (searxngURL, proxyURL, tavilyApiKey, sourceScrapeTimeout); localStorage for the other twenty. Field list: packages/research-agent-ui/src/settings/search.json',
+      'Worker A /api/config for the five scope:"server" fields (searxngURL, proxyURL, tavilyApiKey, octenApiKey, sourceScrapeTimeout); localStorage for the other fields. Field list: packages/research-agent-ui/src/settings/search.json',
   },
   {
     engineFeatures: [],
@@ -241,7 +241,7 @@ export interface LegacySearchField {
 }
 
 /**
- * All 24 fields of `search.json`, which the legacy "Search Settings" section
+ * All fields of `search.json`, which the legacy "Search Settings" section
  * renders as one flat list.
  *
  * The list is flat because the old surface had nowhere else to put things: it
@@ -315,6 +315,12 @@ export const LEGACY_SEARCH_FIELDS: readonly LegacySearchField[] = [
     destination:
       'Worker secret. Surfaced to the extraction pane only as effective.configured.tavilyApiKey.',
     key: 'tavilyApiKey',
+    kind: 'operator',
+  },
+  {
+    destination:
+      'Worker secret OCTEN_API_KEY / Search settings override. Powers the search-web-api `octen` engine and optional Lobe SearchImplType.Octen.',
+    key: 'octenApiKey',
     kind: 'operator',
   },
   {

@@ -108,6 +108,20 @@ own infrastructure, deploy the SearXNG proxy config in
 [`packages/searxng-search-cloudflare`](https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/searxng-search-cloudflare)
 and point your instance at it.
 
+## Optional Octen search
+
+To enable the Octen engine (`search-web-api` name `octen`), set a Worker secret
+or env var:
+
+```bash
+bunx wrangler secret put OCTEN_API_KEY
+```
+
+Operators and users can also paste a key under **Settings → Search → Octen API
+Key** (same pattern as Tavily). The settings value overrides the env key; leave
+it blank to use `OCTEN_API_KEY`. Without either, the Octen adapter returns no
+results and other engines continue as usual.
+
 ## Fully local models
 
 Any OpenAI-compatible endpoint can be registered as a provider, so an Ollama or

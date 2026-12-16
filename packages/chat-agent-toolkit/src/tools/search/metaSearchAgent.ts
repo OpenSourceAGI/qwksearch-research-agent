@@ -235,7 +235,7 @@ class MetaSearchAgent implements MetaSearchAgentType {
     let res: { results: any[]; suggestions: string[] } = { results: [], suggestions: [] };
 
     // If no search functions provided, return empty results
-    if (!this.config.searchSearxng && !this.config.searchTavily) {
+    if (!this.config.searchSearxng && !this.config.searchTavily && !this.config.searchOcten) {
       res = { results: [], suggestions: [] };
     } else {
       const runSearxng = async () => {
@@ -256,6 +256,22 @@ class MetaSearchAgent implements MetaSearchAgentType {
       };
 
       const isTavilyConfigured = this.config.isTavilyConfigured?.() ?? false;
+      const isOctenConfigured = this.config.isOctenConfigured?.() ?? false;
+
+      const runOcten = async () => {
+        if (!isOctenConfigured || !this.config.searchOcten) {
+          return { results: [], suggestions: [] };
+        }
+        try {
+          const octenResult = await this.config.searchOcten(question, { count: 10 });
+          return octenResult && typeof octenResult === 'object' && 'results' in octenResult
+            ? octenResult
+            : { results: [], suggestions: [] };
+        } catch (error) {
+          console.error("[MetaSearchAgent] Octen search failed:", error);
+          return { results: [], suggestions: [] };
+        }
+      };
 
       if (
         isTavilyConfigured &&
@@ -268,9 +284,26 @@ class MetaSearchAgent implements MetaSearchAgentType {
             ? tavilyResult
             : { results: [], suggestions: [] };
         } catch (error) {
-          console.error("Tavily search failed, falling back to SearXNG:", error);
-          res = this.config.searchSearxng ? await runSearxng() : { results: [], suggestions: [] };
+          console.error("Tavily search failed, falling back to Octen/SearXNG:", error);
+          const octenFallback = await runOcten();
+          res = octenFallback.results.length
+            ? octenFallback
+            : this.config.searchSearxng
+              ? await runSearxng()
+              : { results: [], suggestions: [] };
         }
+      } else if (
+        !isTavilyConfigured &&
+        isOctenConfigured &&
+        this.config.activeEngines.length === 0 &&
+        category === "general"
+      ) {
+        const octenResult = await runOcten();
+        res = octenResult.results.length
+          ? octenResult
+          : this.config.searchSearxng
+            ? await runSearxng()
+            : { results: [], suggestions: [] };
       } else {
         if (isTavilyConfigured && this.config.searchTavily) {
           try {

@@ -34,6 +34,7 @@ import { brave } from "../sources/general/brave";
 import { yandex } from "../sources/general/yandex";
 import { baidu } from "../sources/general/baidu";
 import { mojeek } from "../sources/general/mojeek";
+import { octen } from "../sources/general/octen";
 
 // IT / Developer engines
 import { github } from "../sources/it/github";
@@ -118,9 +119,9 @@ import { goodreads } from "../sources/specialized/goodreads";
 
 export { engineDescriptions };
 
-/** Complete list of all 75 registered search engine adapters. */
+/** Complete list of all registered search engine adapters. */
 export const ALL_ENGINES: EngineMetadata[] = [
-  // General (10)
+  // General (11)
   { name: "google",      fn: google,      categories: ["general"] },
   { name: "bing",        fn: bing,        categories: ["general"] },
   { name: "duckduckgo",  fn: duckduckgo,  categories: ["general"] },
@@ -131,6 +132,7 @@ export const ALL_ENGINES: EngineMetadata[] = [
   { name: "yandex",      fn: yandex,      categories: ["general"] },
   { name: "baidu",       fn: baidu,       categories: ["general"] },
   { name: "mojeek",      fn: mojeek,      categories: ["general"] },
+  { name: "octen",       fn: octen,       categories: ["general"] },
   // IT / Developer (9)
   { name: "github",      fn: github,      categories: ["it"] },
   { name: "gitlab",      fn: gitlab,      categories: ["it"] },
