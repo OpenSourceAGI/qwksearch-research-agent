@@ -73,6 +73,10 @@ export interface Config {
   searchTavily?: (query: string, options: any) => Promise<{ results: any[]; suggestions: string[] }>;
   /** Optional: Function to check if Tavily is configured */
   isTavilyConfigured?: () => boolean;
+  /** Optional: Function to search via Octen */
+  searchOcten?: (query: string, options: any) => Promise<{ results: any[]; suggestions: string[] }>;
+  /** Optional: Function to check if Octen is configured */
+  isOctenConfigured?: () => boolean;
   /** Optional: Function to scrape a URL */
   scrapeURL?: (url: string, options: any) => Promise<string>;
 }

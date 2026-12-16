@@ -32,7 +32,7 @@ getAllEngineStatuses()
 
 | Category | Engines |
 | --- | --- |
-| general | `google` `bing` `duckduckgo` `yahoo` `qwant` `startpage` `brave` `yandex` `baidu` `mojeek` |
+| general | `google` `bing` `duckduckgo` `yahoo` `qwant` `startpage` `brave` `yandex` `baidu` `mojeek` `octen` |
 | it | `github` `gitlab` `stackoverflow` `npm` `crates` `dockerhub` `pypi` `packagist` `rubygems` |
 | images | `unsplash` `bing_images` `google_images` `flickr` `imgur` `pixabay` `wallhaven` `deviantart` `openclipart` |
 | videos | `youtube` `vimeo` `dailymotion` `bing_videos` `invidious` `peertube` |
@@ -100,6 +100,7 @@ file in other packages.
 | --- | --- |
 | `search-web-api/search/public-searxng` | `searchWeb`, `searchSearxng`, `normalizeGrabResponse`, `NormalizedGrabResponse`, `SearxngSearchResult`, `SearchResponse` |
 | `search-web-api/search/tavily` | `searchTavily`, `getTavilyApiKey`, `isTavilyConfigured` |
+| `search-web-api/search/octen` | `searchOcten`, `extractOcten`, `configureOctenApiKey`, `getOctenApiKey`, `isOctenConfigured` |
 
 ## Demo server (`demo/`)
 

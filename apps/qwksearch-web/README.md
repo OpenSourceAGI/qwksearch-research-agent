@@ -122,6 +122,7 @@ At least one model provider is needed for the agent to answer.
 | `NVIDIA_API_KEY` | Models on the NVIDIA API catalog. | [build.nvidia.com](https://build.nvidia.com) |
 | `OOMOL_API_KEY` | OOMOL models. | Your OOMOL account dashboard. |
 | `TAVILY_API_KEY` | Tavily as a search backend. The other engines in `packages/search-web-api` need no key. | [app.tavily.com](https://app.tavily.com/) · [docs](https://docs.tavily.com/documentation/quickstart) |
+| `OCTEN_API_KEY` | Octen web search/extract engine (`octen` in search-web-api). Users can override in **Settings → Search**. | [octen.ai/platform/api-keys](https://octen.ai/platform/api-keys) · [docs](https://docs.octen.ai/overview/quickstart) |
 | `THE_NEWS_API_KEY` | The homepage trending-news widget. Without it the widget does not render; nothing else changes. | [thenewsapi.com](https://www.thenewsapi.com/) |
 
 ### Extraction and storage
@@ -208,7 +209,7 @@ social login:
 
 ```bash
 for NAME in BETTER_AUTH_SECRET GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET \
-            AUTH_RESEND_KEY OPENROUTER_API_KEY TAVILY_API_KEY \
+            AUTH_RESEND_KEY OPENROUTER_API_KEY TAVILY_API_KEY OCTEN_API_KEY \
             QWKSEARCH_CONNECT_ORIGINS; do
   bunx wrangler secret put "$NAME"
 done

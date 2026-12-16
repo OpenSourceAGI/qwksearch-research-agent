@@ -23,6 +23,9 @@ export const getSearxngURL = () =>
 export const getTavilyApiKey = () =>
   configManager.getConfig("search.tavilyApiKey", "");
 
+export const getOctenApiKey = () =>
+  configManager.getConfig("search.octenApiKey", "");
+
 export const getSourceScrapeCount = (): number =>
   parseInt(configManager.getConfig("search.sourceScrapeCount", "3"), 10) || 3;
 

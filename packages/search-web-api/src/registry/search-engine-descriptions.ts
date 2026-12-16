@@ -56,6 +56,8 @@ export const engineDescriptions: { [key: string]: string } = {
     "Mojeek is a UK-based search engine known for its focus on privacy and independence from other major search indexes. Established with a commitment to user privacy, Mojeek operates its own crawler-based index, setting it apart from search engines that rely on third-party search results, such as those from Google or Bing.",
   npm: "npm is a package manager for the JavaScript programming language maintained by npm, Inc., a subsidiary of GitHub. npm is the default package manager for the JavaScript runtime environment Node.js and is included as a recommended feature in the Node.js installer.",
   nyaa: "A BitTorrent community focused on Eastern Asian media including anime, manga, music, and more",
+  octen:
+    "Octen is AI search infrastructure: live web search with ranked results, highlights, and optional full content via the Octen API (requires an Octen API key in Search settings or OCTEN_API_KEY).",
   openlibrary:
     'Open Library is an online project intended to create "one web page for every book ever published". Created by Aaron Swartz, Brewster Kahle, Alexis Rossi, Anand Chitipothu, and Rebecca Hargrave Malamud, Open Library is a project of the Internet Archive, a nonprofit organization. It has been funded in part by grants from the California State Library and the Kahle/Austin Foundation. Open Library provides online digital copies in multiple formats, created from images of many public domain, out-...',
   openstreetmap:

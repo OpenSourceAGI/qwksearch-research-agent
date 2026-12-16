@@ -5,6 +5,7 @@ import {
   getConfiguredModelProviderById,
   getSearxngURL,
   getTavilyApiKey,
+  getOctenApiKey,
   getSourceScrapeCount,
   getSourceScrapeTimeout,
   getConfiguredMCPServers,
@@ -53,6 +54,11 @@ describe('serverRegistry search settings', () => {
   it('reads the tavily api key', () => {
     vi.spyOn(configManager, 'getConfig').mockReturnValue('tvly-abc')
     expect(getTavilyApiKey()).toBe('tvly-abc')
+  })
+
+  it('reads the octen api key', () => {
+    vi.spyOn(configManager, 'getConfig').mockReturnValue('octen-abc')
+    expect(getOctenApiKey()).toBe('octen-abc')
   })
 
   it('parses the source scrape count to a number', () => {
