@@ -1,0 +1,20 @@
+{
+  "name": "agent-youtube-streamer",
+  "private": true,
+  "type": "module",
+  "description": "Agent SDK assistant for 24/7 YouTube Live from owned pre-recorded videos (playlist + RTMP plan).",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "agent-sdk dev",
+    "validate": "agent-sdk validate --dir .",
+    "eval:list": "agent-sdk eval --dir . --list"
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.8.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "6.0.3"
+  }
+}
