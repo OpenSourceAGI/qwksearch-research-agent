@@ -1,0 +1,90 @@
+{
+  "name": "use-voice-control",
+  "version": "0.1.325",
+  "description": "React voice control with speech transcription, vocalization, and interruption (STT/TTS/VAD) support, plus a CLI that reads Markdown and text files aloud to audio files.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenSourceAGI/qwksearch-research-agent.git",
+    "directory": "packages/ui/use-voice-control"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "use-voice-control": "bin/use-voice-control.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./node": {
+      "types": "./dist/node/index.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./markdown": {
+      "types": "./dist/utils/markdown-to-speech.d.ts",
+      "import": "./dist/markdown.js"
+    },
+    "./api-client": {
+      "types": "./speech/api-client.ts",
+      "import": "./speech/api-client.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "speech",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc && vite build",
+    "dev": "vite build --watch",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "lucide-react": "^1.43.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.5.0",
+    "@types/react": "^19.2.18",
+    "@vitejs/plugin-react": "^6.1.1",
+    "@types/react-dom": "^19.2.7",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "@vitest/coverage-v8": "^5.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2",
+    "vite-plugin-dts": "^5.1.0",
+    "vitest": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "@moonshine-ai/moonshine-js": "^0.1.29",
+    "kokoro-js": "^1.2.1"
+  },
+  "peerDependenciesMeta": {
+    "@moonshine-ai/moonshine-js": {
+      "optional": true
+    },
+    "kokoro-js": {
+      "optional": true
+    }
+  },
+  "optionalDependencies": {
+    "@moonshine-ai/moonshine-js": "^0.1.29",
+    "kokoro-js": "^1.2.1"
+  },
+  "license": "rights.institute/PROSPER"
+}

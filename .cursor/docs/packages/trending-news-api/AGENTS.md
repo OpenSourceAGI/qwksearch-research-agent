@@ -26,5 +26,5 @@ A React trending-news widget backed by **Wikipedia pageview** data. Published.
 - Data is per-language-wiki. Don't hardcode English.
 
 ```bash
-cd packages/trending-news-api && bun run test
+cd packages/widgets/trending-news-api && bun run test
 ```

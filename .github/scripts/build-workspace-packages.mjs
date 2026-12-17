@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build every `packages/*` that has a `build` script, in dependency order.
+ * Build every `packages/<category>/*` that has a `build` script, in dependency order.
  *
  * `apps/qwksearch-web` consumes its siblings through their built `dist/`, and
  * its `prebuild` used to name them in a hand-written `cd ... && bun run build`
@@ -46,12 +46,21 @@ export const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
  * @returns {string[]} directories relative to the repository root
  */
 export function buildablePackages(root = 'packages') {
-  return workspaceBuildOrder(path.join(repoRoot, root)).map((dir) => path.join(root, path.basename(path.normalize(dir)))).filter((dir) => {
-    const manifest = path.join(repoRoot, dir, 'package.json');
-    if (!fs.existsSync(manifest)) return false;
+  const packagesRoot = path.join(repoRoot, root);
+  return workspaceBuildOrder(packagesRoot)
+    .map((dir) => {
+      // `dir` is absolute-ish like `…/packages/ui/research-agent-ui/` — keep the
+      // category/<name> relative path, not just the basename.
+      const normalized = path.normalize(dir).replace(/[\\/]+$/, '');
+      const rel = path.relative(packagesRoot, normalized);
+      return path.join(root, rel).replaceAll('\\', '/');
+    })
+    .filter((dir) => {
+      const manifest = path.join(repoRoot, dir, 'package.json');
+      if (!fs.existsSync(manifest)) return false;
 
-    return Boolean(JSON.parse(fs.readFileSync(manifest, 'utf8')).scripts?.build);
-  });
+      return Boolean(JSON.parse(fs.readFileSync(manifest, 'utf8')).scripts?.build);
+    });
 }
 
 function main() {

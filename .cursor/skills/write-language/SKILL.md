@@ -1,11 +1,11 @@
 ---
 name: write-language
-description: Guide to write-language (packages/write-language), the one-call multi-provider text generation toolkit built on the Vercel AI SDK — writeLanguageResponse(), the AGENT_PROMPTS template registry, the LANGUAGE_MODELS registry, createLLMProvider() and the packed apiKey formats for Cloudflare/Bedrock/Vertex, tool calling, attachments, and HTML vs Markdown output. Use when adding or debugging an LLM provider or model, when a call returns `{ error }` instead of content, when a prompt template needs a new variable or a structured `after` extractor, or when generation works for one provider but not another.
+description: Guide to write-language (packages/agents/write-language), the one-call multi-provider text generation toolkit built on the Vercel AI SDK — writeLanguageResponse(), the AGENT_PROMPTS template registry, the LANGUAGE_MODELS registry, createLLMProvider() and the packed apiKey formats for Cloudflare/Bedrock/Vertex, tool calling, attachments, and HTML vs Markdown output. Use when adding or debugging an LLM provider or model, when a call returns `{ error }` instead of content, when a prompt template needs a new variable or a structured `after` extractor, or when generation works for one provider but not another.
 ---
 
 # Working With write-language
 
-`packages/write-language`, published as **write-language**. One async call,
+`packages/agents/write-language`, published as **write-language**. One async call,
 `writeLanguageResponse(options)`, wraps the Vercel AI SDK's `generateText` behind a
 registry of providers, models and named prompt templates. `chat-agent-toolkit`
 re-exports all of it, so agent code usually reaches it indirectly. Full option and

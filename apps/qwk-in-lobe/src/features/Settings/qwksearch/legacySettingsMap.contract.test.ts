@@ -36,7 +36,7 @@ import {
 const ENGINE_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const REPO_ROOT = path.join(ENGINE_ROOT, '../..');
 const SETTINGS_FEATURES = path.join(ENGINE_ROOT, 'src/features/Settings');
-const SCHEMA_DIR = path.join(REPO_ROOT, 'packages/research-agent-ui/src/settings');
+const SCHEMA_DIR = path.join(REPO_ROOT, 'packages/ui/research-agent-ui/src/settings');
 
 const readJson = <T>(file: string): T => JSON.parse(readFileSync(file, 'utf8')) as T;
 

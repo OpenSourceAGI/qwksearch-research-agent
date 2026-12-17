@@ -25,4 +25,4 @@ bot-blocking. Published.
 - Workers constraints apply — no Node-only APIs, no filesystem. A passing Node
   test does not prove it runs; exercise it with wrangler.
 
-The self-hosted, non-Worker variants live in `packages/render-url-to-html`.
+The self-hosted, non-Worker variants live in `packages/render/render-url-to-html`.

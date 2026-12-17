@@ -1,6 +1,6 @@
 /**
  * The OpenAPI spec served at `/api/openapi` (and rendered at `/api`) is
- * hand-maintained in `packages/qwksearch-api-client/qwksearch-openapi.json`,
+ * hand-maintained in `packages/platform/qwksearch-api-client/qwksearch-openapi.json`,
  * and the typed client is generated from it. Nothing else notices when a route
  * is added, removed or loses a method — the spec just quietly drifts, which is
  * how it ended up missing 43 operations. This test is that notice.
@@ -14,7 +14,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import spec from '../../../../../packages/qwksearch-api-client/qwksearch-openapi.json'
+import spec from '../../../../../packages/platform/qwksearch-api-client/qwksearch-openapi.json'
 
 const API_DIR = fileURLToPath(new URL('..', import.meta.url))
 const HTTP = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const

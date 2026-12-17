@@ -81,5 +81,5 @@ the sources and the ranking be tested without mounting the app.
   siblings resolve to the `dist/*.d.ts` they publish.
 
 ```bash
-cd packages/research-agent-ui && bun run test
+cd packages/ui/research-agent-ui && bun run test
 ```

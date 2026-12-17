@@ -17,5 +17,5 @@ turns a bare URL into a labelled, ranked source in search results. Published.
   changes which results collapse together.
 
 ```bash
-cd packages/domain-rank && bun run test
+cd packages/search/domain-rank && bun run test
 ```

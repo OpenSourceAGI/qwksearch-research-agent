@@ -1,11 +1,11 @@
 ---
 name: extract-youtube
-description: Guide to extract-youtube (packages/extract-youtube), the browserless YouTube transcript extractor — the YouTubeTranscriptApi class, language selection and translation, the typed error hierarchy (RequestBlocked, IpBlocked, TranscriptsDisabled, AgeRestricted, PoTokenRequired…), Webshare and generic proxy configs, the JSON/text/SRT/WebVTT/article formatters, the reading-speed encoder, the CLI, the video library admin API (extract-youtube/library: memory or D1 store, createVideoLibraryHandler, client, stacks, custom fields, resync, auto-fill) and the React UI (floating player, transcript modal, VideoGrid/VideoList/VideoCard, VideoLibraryAdmin). Use when a transcript fetch fails or returns the wrong language, when a video has no captions and its audio must be downloaded (MP3) for speech-to-text, when YouTube blocks a datacenter IP, when picking an output format, when building or serving a video library with the grid or admin screens, or when the multi-target build (lib/cli/react/library) misbehaves.
+description: Guide to extract-youtube (packages/extract/extract-youtube), the browserless YouTube transcript extractor — the YouTubeTranscriptApi class, language selection and translation, the typed error hierarchy (RequestBlocked, IpBlocked, TranscriptsDisabled, AgeRestricted, PoTokenRequired…), Webshare and generic proxy configs, the JSON/text/SRT/WebVTT/article formatters, the reading-speed encoder, the CLI, the video library admin API (extract-youtube/library: memory or D1 store, createVideoLibraryHandler, client, stacks, custom fields, resync, auto-fill) and the React UI (floating player, transcript modal, VideoGrid/VideoList/VideoCard, VideoLibraryAdmin). Use when a transcript fetch fails or returns the wrong language, when a video has no captions and its audio must be downloaded (MP3) for speech-to-text, when YouTube blocks a datacenter IP, when picking an output format, when building or serving a video library with the grid or admin screens, or when the multi-target build (lib/cli/react/library) misbehaves.
 ---
 
 # Working With extract-youtube
 
-`packages/extract-youtube`, published as **extract-youtube**. Fetches YouTube subtitle
+`packages/extract/extract-youtube`, published as **extract-youtube**. Fetches YouTube subtitle
 tracks over plain HTTP — no headless browser, no API key — so it runs on serverless and
 edge platforms. Full class and error reference: [API.md](API.md).
 
@@ -96,10 +96,10 @@ the affected card re-renders. The admin table loads custom fields from `GET /fie
 when not given them and disables Resync when the server has no YouTube API key.
 
 Live demo: https://extract.js.org/demo#youtube (docs at
-https://extract.js.org/docs/youtube), served by `packages/extract-pdf/site`
+https://extract.js.org/docs/youtube), served by `packages/extract/extract-pdf/site`
 with the transcript route at `/api/youtube/transcript`. The package also keeps
 its own docs, demo and a story per component, as one Worker:
-`packages/extract-youtube/site` (demo at `/demo`, Storybook at `/storybook/`).
+`packages/extract/extract-youtube/site` (demo at `/demo`, Storybook at `/storybook/`).
 
 ## Troubleshooting
 

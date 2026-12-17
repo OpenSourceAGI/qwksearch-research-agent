@@ -23,7 +23,7 @@ SvelteKit for the (barely visible) UI, **Tauri 2** for everything that matters.
 > autostart and the popup all live in `src-tauri/`. Looking for them in the
 > SvelteKit `src/` is the usual wrong turn.
 
-It renders `packages/research-agent-ui`, so a change there ships here too.
+It renders `packages/ui/research-agent-ui`, so a change there ships here too.
 
 ## Configuration
 

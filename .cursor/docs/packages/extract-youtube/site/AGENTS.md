@@ -1,4 +1,4 @@
-# AGENTS.md — `packages/extract-youtube/site`
+# AGENTS.md — `packages/extract/extract-youtube/site`
 
 `extract-youtube`'s docs, live demo and Storybook as **one Cloudflare
 Worker** (`extract-youtube-docs`, domain youtube.js.org). Fumadocs on vinext,
@@ -42,7 +42,7 @@ for the package itself.
   stories.
 - `zod` is pinned to fumadocs-mdx's own range on purpose. With two zods, bun
   links two copies of `fumadocs-core` and typecheck fails on `PageData`.
-- When `packages/extract-youtube` changes public behaviour, the matching page
+- When `packages/extract/extract-youtube` changes public behaviour, the matching page
   changes with it: `react/video-grid`, `admin/library-api`,
   `admin/custom-fields`, `admin/admin-components`, `live-demo`.
 

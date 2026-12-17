@@ -27,21 +27,21 @@ const cloudflareWorkersStub = fileURLToPath(
 const workspaceServerStub = fileURLToPath(
   new URL("./lib/workspace/server-stub.ts", import.meta.url),
 );
-const workspaceEntrySource = resolve(__dirname, "../../packages/research-agent-ui/src/workspace.ts");
+const workspaceEntrySource = resolve(__dirname, "../../packages/ui/research-agent-ui/src/workspace.ts");
 
 export default defineConfig(({ command }) => ({
   customLogger: logger,
   resolve: {
     alias: {
-      "shadcn-app-dock": resolve(__dirname, "../../packages/shadcn-app-dock/src/index.ts"),
-      "extract-webpage": resolve(__dirname, "../../packages/extract-webpage/src"),
-      "chat-agent-toolkit": resolve(__dirname, "../../packages/chat-agent-toolkit/src"),
-      "extract-pdf": resolve(__dirname, "../../packages/extract-pdf/src/pdf-to-html.ts"),
-      "extract-youtube": resolve(__dirname, "../../packages/extract-youtube/src"),
-      "qwksearch-api-client/openapi.json": resolve(__dirname, "../../packages/qwksearch-api-client/qwksearch-openapi.json"),
-      "qwksearch-api-client": resolve(__dirname, "../../packages/qwksearch-api-client/src"),
-      "write-language": resolve(__dirname, "../../packages/write-language/src"),
-      "search-web-api": resolve(__dirname, "../../packages/search-web-api/src"),
+      "shadcn-app-dock": resolve(__dirname, "../../packages/ui/shadcn-app-dock/src/index.ts"),
+      "extract-webpage": resolve(__dirname, "../../packages/extract/extract-webpage/src"),
+      "chat-agent-toolkit": resolve(__dirname, "../../packages/agents/chat-agent-toolkit/src"),
+      "extract-pdf": resolve(__dirname, "../../packages/extract/extract-pdf/src/pdf-to-html.ts"),
+      "extract-youtube": resolve(__dirname, "../../packages/extract/extract-youtube/src"),
+      "qwksearch-api-client/openapi.json": resolve(__dirname, "../../packages/platform/qwksearch-api-client/qwksearch-openapi.json"),
+      "qwksearch-api-client": resolve(__dirname, "../../packages/platform/qwksearch-api-client/src"),
+      "write-language": resolve(__dirname, "../../packages/agents/write-language/src"),
+      "search-web-api": resolve(__dirname, "../../packages/search/search-web-api/src"),
       ...lobeAliases,
     },
     // Source files imported from apps/qwk-in-lobe have no node_modules of
@@ -144,7 +144,7 @@ export default defineConfig(({ command }) => ({
         return stripped === code ? null : { code: stripped, map: null };
       },
     },
-    // Compiles the `/docs` help content (packages/qwksearch-help-docs) to modules at
+    // Compiles the `/docs` help content (packages/platform/qwksearch-help-docs) to modules at
     // build time. Without it the docs would have to compile MDX per request,
     // which needs `new Function` — workerd refuses, 500ing every docs page.
     helpDocsMdxPlugin(),

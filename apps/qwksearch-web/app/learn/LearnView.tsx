@@ -3,7 +3,7 @@
  * @fileoverview `/learn`: the full-page Education Playlists widget, and the
  * page a playlist's share link (`/learn#playlist=…`) or invite link
  * (`/learn#invite=…`) opens. The widget itself lives in
- * `packages/education-playlists`; this mounts it and, for a signed-in user,
+ * `packages/widgets/education-playlists`; this mounts it and, for a signed-in user,
  * points it at `/api/learn/playlists` so their playlists live in the account.
  * Clicking an item starts a new chat that extracts the course page, summarizes
  * it and takes questions about it (`courseChatHref`), rather than leaving for
