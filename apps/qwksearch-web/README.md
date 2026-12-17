@@ -20,6 +20,7 @@ in `app/`.
 | Library | `/library` | Saved documents, uploads and extractions, backed by D1 and R2. |
 | Extraction | `/api/doc`, `/api/scraper` | URL, PDF and YouTube extraction from `packages/extract-*`. |
 | Search API | `/api/search` | The dedupe-and-rank pipeline, described by `/api/openapi`. |
+| API playground | `/play/search` | Parallel-style Search playground (Machine JSON + Human results). `POST /api/play/search` maps onto `/api/agent/search`. Extract stub at `/play/extract`. |
 | News | `/news` | The trending-news widget, served by `/api/news/trending` so keys stay server-side. |
 | Docs | `/docs` | Fumadocs over `packages/platform/qwksearch-help-docs`. |
 | Accounts | `/login`, `/settings` | better-auth — Google, Discord and LinkedIn OAuth, plus email via Resend. |
