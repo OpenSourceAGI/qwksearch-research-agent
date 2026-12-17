@@ -14,10 +14,13 @@ QwkSearch ships a marketing blog at **`/blog`** with an admin editor at **`/admi
 | `/blog` | Posts directory: sidebar topics, search, grid/list toggle |
 | `/blog?tag=` | Filter published posts by tag |
 | `/blog/[slug]` | Article page (hero, Markdown body, author bio, related, CTA) |
+| `/blog?tag=paper` | Paper releases using the corporate research layout |
 
 Only posts with status `published` are visible. Drafts stay in the admin panel.
 
-Migration `0017_add_blog_posts.sql` seeds three sample Qwk articles so the listing looks real after migrate.
+Tag a post with **`paper`** (or `paper-release`) to render the Parallel-style paper layout: rails grid, mono metadata, Human/Machine reading toggle, optional benchmark figure + methodology aside, dark code block, and related papers grid. Ordinary marketing posts keep the Untitled-style article layout.
+
+Migrations `0017_add_blog_posts.sql` and `0018_seed_paper_release.sql` seed sample Qwk articles (including one CiteComp paper release) so the listing looks real after migrate.
 
 ## Admin
 

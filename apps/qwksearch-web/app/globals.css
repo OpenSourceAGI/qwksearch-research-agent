@@ -63,6 +63,9 @@
 @source "../../../packages/qwksearch-help-docs/src";
 
 @custom-variant dark (&:is(.dark *));
+/* Paper-release Human / Machine reading modes (descendant of [data-mode]). */
+@custom-variant machine (&:where([data-mode="machine"] *));
+@custom-variant not-machine (&:where([data-mode="human"] *));
 /* @plugin "@tailwindcss/typography"; */
 
 #article-content a {
@@ -756,5 +759,31 @@ pre:has(> code[class*="language-"]) {
   [data-qs-reveal="hidden"] {
     opacity: 1;
     transform: none;
+  }
+}
+
+
+/* ── Paper-release blog (Parallel-style rails / mono meta) ─────────────── */
+.paper-article {
+  --paper-space-24: 1.5rem;
+  --paper-bg: var(--background);
+  --paper-surface: var(--card);
+  --paper-muted: color-mix(in oklch, var(--secondary) 88%, var(--background));
+  --paper-stroke: var(--border);
+  --paper-stroke-strong: color-mix(in oklch, var(--foreground) 22%, var(--border));
+  --paper-tertiary: var(--muted-foreground);
+  --paper-accent: var(--primary);
+  --paper-display: "Source Serif 4", "Libre Baskerville", "Merriweather", Georgia, serif;
+}
+
+@media (min-width: 768px) {
+  .paper-article {
+    --paper-space-24: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .paper-article {
+    --paper-space-24: 2.5rem;
   }
 }
