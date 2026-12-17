@@ -78,9 +78,10 @@ bun run test                    # vitest, root config
 cd packages/<category>/<name> && bun run test   # much faster while iterating
 ```
 
-Workspaces are `packages/*/*` (category folders: search, extract, render, agents, ui,
-widgets, finance, platform), `packages/render/render-url-to-html/*` (the two scrapers are
-their own workspaces) and listed `apps/*` entries.
+Workspaces are per-category globs (`packages/search/*`, `packages/extract/*`, … ui,
+widgets, finance, platform), `packages/render/render-url-to-html/*` (the two scrapers
+are their own workspaces) and listed `apps/*` entries. Flat `packages/<name>` symlinks
+exist only for Vercel Root Directory compatibility.
 
 ## Recipes
 
