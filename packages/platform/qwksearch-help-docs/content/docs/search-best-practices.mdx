@@ -1,0 +1,41 @@
+---
+title: "Search best practices"
+description: "How to write queries, objectives, and filters for reliable QwkSearch results."
+icon: "Sparkles"
+---
+
+## Write a clear primary query
+
+Prefer a concrete objective over a single keyword:
+
+- Good: `latest LLM coding benchmarks SWE-bench Verified`
+- Weak: `benchmarks`
+
+The playground **objective** field is for natural-language instructions; the
+**search_queries** list is for short keyword variants. The route merges them
+into one effective `q` for SearXNG.
+
+## Use surfaces intentionally
+
+| Surface | When |
+|---|---|
+| Web | Default research |
+| News | Time-sensitive coverage |
+| Images | Visual results only |
+| Academic | Science / paper-oriented engines |
+
+## Filters that help
+
+- **Recency** (`day` / `week` / `month` / `year`) → SearXNG `time_range`
+- **Domains** → appended as `site:` clauses
+- **Deep mode** → broader public engine fan-out (higher latency)
+
+## Evaluate fairly
+
+When comparing engines, pin the same query, category, and page size. Guest
+keys and cold caches skew timing — warm once before measuring.
+
+## Next
+
+- [Search API quickstart](/docs/search-quickstart)
+- [Playground](/play/search)

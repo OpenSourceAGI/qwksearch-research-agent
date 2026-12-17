@@ -100,6 +100,16 @@ describe('the route modules serve the docs', () => {
     for (const page of source.getPages()) expect(body).toContain(`(${page.url})`);
   });
 
+  it('serves root /llms.txt agent index', async () => {
+    const route = await import('../../llms.txt/route');
+    const res = route.GET(new Request('https://qwksearch.com/llms.txt'));
+    const body = await res.text();
+
+    expect(body.startsWith('# QwkSearch')).toBe(true);
+    expect(body).toContain('/play/search');
+    expect(body).toContain('/docs/llms.mdx/');
+  });
+
   it('serves one raw-Markdown route per page', async () => {
     const route = await import('../llms.mdx/[[...slug]]/route');
 

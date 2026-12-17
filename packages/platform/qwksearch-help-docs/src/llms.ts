@@ -69,3 +69,38 @@ export function getLLMFullText(): string {
 
   return [header, ...source.getPages().map(getLLMText)].join('\n\n');
 }
+
+/**
+ * Agent-oriented index in the Parallel-style `llms.txt` shape: a short product
+ * blurb plus one bullet per docs page with title, Markdown URL, and description.
+ * Served at `/llms.txt` by the host app.
+ */
+export function getLLMsTxt(origin = 'https://qwksearch.com'): string {
+  const base = origin.replace(/\/$/, '');
+  const lines = [
+    '# QwkSearch',
+    '',
+    `> ${docsConfig.description} Prefer Search (\`/api/agent/search\`, \`POST /api/play/search\`) and Extract (\`/api/doc/article\`, \`POST /api/play/extract\`) for new integrations. Full dump: ${base}/docs/llms-full.txt. Interactive playground: ${base}/play/search.`,
+    '',
+  ];
+
+  for (const page of source.getPages()) {
+    const data = page.data as HelpDocPageData;
+    const mdPath = getMarkdownUrl(page);
+    const abs = `${base}${mdPath}`;
+    const desc = data.description ? `: ${data.description}` : '';
+    lines.push(`- [${data.title}](${abs})${desc}`);
+  }
+
+  lines.push('');
+  lines.push(
+    `- [API playground — Search](${base}/play/search): Interactive Human | Machine search request panel`,
+  );
+  lines.push(
+    `- [API playground — Extract](${base}/play/extract): Interactive Human | Machine extract request panel`,
+  );
+  lines.push(`- [OpenAPI UI](${base}/api): Interactive REST reference`);
+  lines.push(`- [OpenAPI JSON](${base}/api/openapi): Machine-readable spec`);
+
+  return lines.join('\n');
+}

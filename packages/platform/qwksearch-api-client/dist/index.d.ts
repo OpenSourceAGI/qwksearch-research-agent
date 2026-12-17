@@ -4165,6 +4165,56 @@ export declare type PlanRequest = {
 };
 
 /**
+ * Run a playground URL extract
+ *
+ * Accepts playground JSON and maps it onto GET /doc/article (Tractor / extract-webpage).
+ */
+export declare const playExtract: <ThrowOnError extends boolean = false>(options: Options<PlayExtractData, ThrowOnError>) => RequestResult_2<PlayExtractResponses, PlayExtractErrors, ThrowOnError>;
+
+export declare type PlayExtractData = {
+    body: {
+        /**
+         * Public http(s) URL to extract
+         */
+        url: string;
+        /**
+         * Optional focus notes for agents / Machine pane
+         */
+        objective?: string;
+        mode?: 'balanced' | 'full';
+    };
+    path?: never;
+    query?: never;
+    url: '/play/extract';
+};
+
+export declare type PlayExtractError = PlayExtractErrors[keyof PlayExtractErrors];
+
+export declare type PlayExtractErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export declare type PlayExtractResponse = PlayExtractResponses[keyof PlayExtractResponses];
+
+export declare type PlayExtractResponses = {
+    /**
+     * Extracted article
+     */
+    200: {
+        cached?: boolean;
+        article?: Article;
+        isVideo?: boolean;
+    };
+};
+
+/**
  * An education playlist.
  */
 export declare type Playlist = {
@@ -4208,7 +4258,7 @@ export declare type PlaylistItem = {
 /**
  * Run a playground web search
  *
- * Accepts the Parallel-style playground JSON body and maps it onto the SearXNG meta-search used by GET /agent/search.
+ * Accepts the QwkSearch playground JSON body and maps it onto the SearXNG meta-search used by GET /agent/search.
  */
 export declare const playSearch: <ThrowOnError extends boolean = false>(options: Options<PlaySearchData, ThrowOnError>) => RequestResult_2<PlaySearchResponses, PlaySearchErrors, ThrowOnError>;
 

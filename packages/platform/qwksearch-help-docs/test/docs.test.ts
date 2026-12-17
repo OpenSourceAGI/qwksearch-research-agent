@@ -17,6 +17,7 @@ import { docsConfig } from '../src/config';
 import { getMDXComponents } from '../src/mdx-components';
 import {
   getLLMFullText,
+  getLLMsTxt,
   getMarkdownParams,
   getMarkdownUrl,
   parseMarkdownSlug,
@@ -178,6 +179,17 @@ describe('llms routes', () => {
 
     for (const page of pages) expect(full).toContain(`(${page.url})`);
   });
+
+  it('builds an agent llms.txt index with every page', () => {
+    const index = getLLMsTxt('https://qwksearch.com');
+
+    expect(index.startsWith('# QwkSearch')).toBe(true);
+    expect(index).toContain('/play/search');
+    expect(index).toContain('/play/extract');
+    for (const page of pages) {
+      expect(index).toContain(getMarkdownUrl(page));
+    }
+  });
 });
 
 describe('search', () => {
@@ -312,7 +324,14 @@ describe('landing page', () => {
     // just empty — assert on what each one actually draws.
     const markup = html();
 
-    for (const href of ['/docs/quickstart', '/docs/search', '/docs/reader', '/docs/api']) {
+    for (const href of [
+      '/docs/quickstart',
+      '/docs/choose-an-api',
+      '/docs/search-quickstart',
+      '/docs/extract-quickstart',
+      '/docs/api',
+      '/docs/api-playground',
+    ]) {
       expect(markup, href).toContain(`href="${href}"`);
     }
 

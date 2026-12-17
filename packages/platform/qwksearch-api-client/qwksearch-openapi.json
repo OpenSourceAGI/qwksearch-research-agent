@@ -416,7 +416,7 @@
           "Search"
         ],
         "summary": "Run a playground web search",
-        "description": "Accepts the Parallel-style playground JSON body and maps it onto the SearXNG meta-search used by GET /agent/search.",
+        "description": "Accepts the QwkSearch playground JSON body and maps it onto the SearXNG meta-search used by GET /agent/search.",
         "operationId": "playSearch",
         "requestBody": {
           "required": true,
@@ -525,6 +525,77 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/play/extract": {
+      "post": {
+        "tags": [
+          "Extract"
+        ],
+        "summary": "Run a playground URL extract",
+        "description": "Accepts playground JSON and maps it onto GET /doc/article (Tractor / extract-webpage).",
+        "operationId": "playExtract",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "url"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Public http(s) URL to extract"
+                  },
+                  "objective": {
+                    "type": "string",
+                    "description": "Optional focus notes for agents / Machine pane"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "balanced",
+                      "full"
+                    ],
+                    "default": "balanced"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Extracted article",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "article": {
+                      "$ref": "#/components/schemas/Article"
+                    },
+                    "isVideo": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
           }
         }
       }

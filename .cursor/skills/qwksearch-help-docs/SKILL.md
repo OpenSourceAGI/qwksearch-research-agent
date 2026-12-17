@@ -53,10 +53,12 @@ index time.
 
 ## Content
 
-`content/docs/`: `index`, `quickstart`, `features`, `search`, `chat`, `reader`,
-`reason-editor`, `blog`, `api`, `mcp-server`, `browser-extension`, `desktop-app`,
-`vscode-extension`, `self-hosting`, `comparison`, `faq`, `packages`, plus
-`architecture/` and `meta.json`.
+`content/docs/`: `index`, `quickstart`, `choose-an-api`, `rate-limits`, `pricing`,
+`features`, `search-quickstart`, `search-best-practices`, `extract-quickstart`,
+`extract-best-practices`, `chat-quickstart`, `api-playground`, `search`, `chat`,
+`reader`, `reason-editor`, `blog`, `api`, `glossary`, `mcp-server`,
+`browser-extension`, `desktop-app`, `vscode-extension`, `self-hosting`,
+`comparison`, `faq`, `packages`, plus `notebooklm/` and `meta.json`.
 
 **Add a page**: drop `content/docs/<name>.mdx` with `title` and `description`
 frontmatter, then add its slug to `meta.json` — ordering comes from `meta.json`, not the
@@ -70,7 +72,7 @@ filesystem.
 | `./config` | `docsConfig` — title, description, `baseUrl`, GitHub links, `githubEdit`, `searchApi`, favicon, `topLinks` |
 | `./vite` | `helpDocsMdxPlugin()` — the build-time MDX compile the host registers |
 | `./search` | `searchServer` for the host's search route |
-| `./llms` | `getMarkdownUrl`, `getGithubUrl`, `parseMarkdownSlug`, `getMarkdownParams`, `getLLMText`, `getLLMFullText` |
+| `./llms` | `getMarkdownUrl`, `getGithubUrl`, `parseMarkdownSlug`, `getMarkdownParams`, `getLLMText`, `getLLMFullText`, `getLLMsTxt` |
 | `./layout.config`, `./mdx-components` | Docs chrome and MDX component map |
 | `./components/docs-actions`, `./components/breadcrumb`, `./components/theme-dropdown` | Individual chrome components |
 
@@ -106,7 +108,8 @@ site renders as one unstyled column with no sidebar and no navigation.
 — the trailing extension is what makes a copied or downloaded file land as Markdown.
 `parseMarkdownSlug` is its inverse (both `undefined` and `['index']` mean the root),
 `getMarkdownParams()` feeds `generateStaticParams`, and `getLLMFullText()` produces
-`${baseUrl}/llms-full.txt`.
+`${baseUrl}/llms-full.txt`. `getLLMsTxt(origin)` builds the Parallel-style agent
+index served at `/llms.txt` (one bullet per page + playground / OpenAPI links).
 
 **Search.** Mount `searchServer` at the route named by `docsConfig.searchApi`; the
 client-side search UI points there.

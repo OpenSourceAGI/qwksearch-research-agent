@@ -539,6 +539,49 @@ export type PlaySearchResponses = {
 
 export type PlaySearchResponse = PlaySearchResponses[keyof PlaySearchResponses];
 
+export type PlayExtractData = {
+    body: {
+        /**
+         * Public http(s) URL to extract
+         */
+        url: string;
+        /**
+         * Optional focus notes for agents / Machine pane
+         */
+        objective?: string;
+        mode?: 'balanced' | 'full';
+    };
+    path?: never;
+    query?: never;
+    url: '/play/extract';
+};
+
+export type PlayExtractErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type PlayExtractError = PlayExtractErrors[keyof PlayExtractErrors];
+
+export type PlayExtractResponses = {
+    /**
+     * Extracted article
+     */
+    200: {
+        cached?: boolean;
+        article?: Article;
+        isVideo?: boolean;
+    };
+};
+
+export type PlayExtractResponse = PlayExtractResponses[keyof PlayExtractResponses];
+
 export type ListSearchEnginesData = {
     body?: never;
     path?: never;

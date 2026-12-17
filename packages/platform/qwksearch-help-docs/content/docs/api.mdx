@@ -10,6 +10,8 @@ yourself.
 - **Base URL** — `https://qwksearch.com/api`
 - **Interactive reference** — [/api](/api), rendered from the OpenAPI spec
 - **Raw spec** — [/api/openapi](/api/openapi)
+- **API playground** — [/play/search](/play/search) and [/play/extract](/play/extract)
+- **Agent docs index** — [`/llms.txt`](https://qwksearch.com/llms.txt) (full dump: [`/docs/llms-full.txt`](https://qwksearch.com/docs/llms-full.txt))
 
 ## Authentication
 
@@ -51,7 +53,16 @@ client.setConfig({
 | `POST` | `/search/engines/status` | Update enabled engines |
 | `POST` | `/search/engines/test` | Probe which engines are responding |
 | `GET` | `/agent/search` | Meta-search via SearXNG |
+| `POST` | `/play/search` | Playground search body → agent search |
 | `GET` | `/agent/autocomplete` | Query autocomplete suggestions |
+
+### Extract
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/doc/article` | Fetch and cache article from URL |
+| `POST` | `/play/extract` | Playground extract body → `/doc/article` |
+| `GET` / `POST` | `/scraper` | Scrape and extract a URL |
 
 ### Research agent
 
@@ -108,12 +119,10 @@ curl https://qwksearch.com/api/v1/audio/transcriptions \
 | `PATCH` / `DELETE` | `/agent/mcpservers/{id}` | Update / remove |
 | `POST` | `/agent/mcpservers/{id}/toggle` | Enable or disable |
 
-### Documents & extraction
+### Documents & article Q&A
 
 | Method | Path | Purpose |
 |---|---|---|
-| `GET` / `POST` | `/scraper` | Scrape and extract a URL |
-| `GET` | `/doc/article` | Fetch and cache an article |
 | `POST` | `/doc/article` | Store article Q&A or follow-ups |
 | `POST` | `/agent/article-qa` | Answer a question from one article |
 | `POST` | `/agent/article-followups` | Follow-up questions for an article |
