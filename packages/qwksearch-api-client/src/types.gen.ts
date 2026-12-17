@@ -484,6 +484,61 @@ export type AgentSearchResponses = {
 
 export type AgentSearchResponse = AgentSearchResponses[keyof AgentSearchResponses];
 
+export type PlaySearchData = {
+    body: {
+        /**
+         * Primary search query / objective
+         */
+        query?: string;
+        /**
+         * Optional extra keyword queries
+         */
+        search_queries?: Array<string>;
+        /**
+         * Optional natural-language instructions
+         */
+        objective?: string;
+        category?: 'general' | 'news' | 'images' | 'videos' | 'it' | 'science';
+        /**
+         * Latency/depth hint; deep enables public SearXNG fan-out
+         */
+        mode?: 'fast' | 'balanced' | 'deep';
+        recency?: 'day' | 'week' | 'month' | 'year';
+        /**
+         * Allow-list appended as site: filters
+         */
+        domains?: Array<string>;
+        safesearch?: boolean;
+        page?: number;
+        lang?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/play/search';
+};
+
+export type PlaySearchErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+};
+
+export type PlaySearchError = PlaySearchErrors[keyof PlaySearchErrors];
+
+export type PlaySearchResponses = {
+    /**
+     * Search results
+     */
+    200: {
+        results?: Array<SearchResult>;
+        suggestions?: Array<string>;
+        elapsedTime?: number;
+    };
+};
+
+export type PlaySearchResponse = PlaySearchResponses[keyof PlaySearchResponses];
+
 export type ListSearchEnginesData = {
     body?: never;
     path?: never;
@@ -3764,6 +3819,10 @@ export type DescribeConnectRequestData = {
     path?: never;
     query: {
         redirect_uri: string;
+        /**
+         * Space-delimited scopes (profile, plan, research, chat_history, credentials:qwksearch, credentials:google_drive, credentials:notebooklm). Omit for the default full set.
+         */
+        scope?: string;
     };
     url: '/connect/authorize';
 };
@@ -4833,3 +4892,358 @@ export type ReviewAdminCardTextSubmissionResponses = {
 };
 
 export type ReviewAdminCardTextSubmissionResponse = ReviewAdminCardTextSubmissionResponses[keyof ReviewAdminCardTextSubmissionResponses];
+
+export type ListBlogPostsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        limit?: number;
+        /**
+         * Search title, excerpt, or slug
+         */
+        q?: string;
+        /**
+         * Filter by tag
+         */
+        tag?: string;
+    };
+    url: '/blog';
+};
+
+export type ListBlogPostsErrors = {
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type ListBlogPostsError = ListBlogPostsErrors[keyof ListBlogPostsErrors];
+
+export type ListBlogPostsResponses = {
+    /**
+     * Published posts page
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type ListBlogPostsResponse = ListBlogPostsResponses[keyof ListBlogPostsResponses];
+
+export type GetBlogPostData = {
+    body?: never;
+    path: {
+        slug: string;
+    };
+    query?: never;
+    url: '/blog/{slug}';
+};
+
+export type GetBlogPostErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type GetBlogPostError = GetBlogPostErrors[keyof GetBlogPostErrors];
+
+export type GetBlogPostResponses = {
+    /**
+     * Post
+     */
+    200: {
+        post: {
+            id?: string;
+            slug?: string;
+            title?: string;
+            excerpt?: string | null;
+            content?: string;
+            coverImageUrl?: string | null;
+            authorName?: string;
+            authorRole?: string | null;
+            authorBio?: string | null;
+            tags?: Array<string>;
+            status?: 'draft' | 'published';
+            publishedAt?: string | null;
+            createdAt?: string;
+            updatedAt?: string;
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type GetBlogPostResponse = GetBlogPostResponses[keyof GetBlogPostResponses];
+
+export type ListAdminBlogPostsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        status?: 'all' | 'draft' | 'published';
+        page?: number;
+        limit?: number;
+        q?: string;
+        tag?: string;
+    };
+    url: '/admin/blog';
+};
+
+export type ListAdminBlogPostsErrors = {
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type ListAdminBlogPostsError = ListAdminBlogPostsErrors[keyof ListAdminBlogPostsErrors];
+
+export type ListAdminBlogPostsResponses = {
+    /**
+     * Posts plus status counts
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type ListAdminBlogPostsResponse = ListAdminBlogPostsResponses[keyof ListAdminBlogPostsResponses];
+
+export type CreateAdminBlogPostData = {
+    body: {
+        title: string;
+        slug?: string;
+        excerpt?: string | null;
+        content?: string;
+        coverImageUrl?: string | null;
+        authorName?: string;
+        authorRole?: string | null;
+        authorBio?: string | null;
+        tags?: Array<string>;
+        status?: 'draft' | 'published';
+    };
+    path?: never;
+    query?: never;
+    url: '/admin/blog';
+};
+
+export type CreateAdminBlogPostErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type CreateAdminBlogPostError = CreateAdminBlogPostErrors[keyof CreateAdminBlogPostErrors];
+
+export type CreateAdminBlogPostResponses = {
+    /**
+     * Created post
+     */
+    201: {
+        post?: {
+            id?: string;
+            slug?: string;
+            title?: string;
+            excerpt?: string | null;
+            content?: string;
+            coverImageUrl?: string | null;
+            authorName?: string;
+            authorRole?: string | null;
+            authorBio?: string | null;
+            tags?: Array<string>;
+            status?: 'draft' | 'published';
+            publishedAt?: string | null;
+            createdAt?: string;
+            updatedAt?: string;
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type CreateAdminBlogPostResponse = CreateAdminBlogPostResponses[keyof CreateAdminBlogPostResponses];
+
+export type DeleteAdminBlogPostData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/admin/blog/{id}';
+};
+
+export type DeleteAdminBlogPostErrors = {
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type DeleteAdminBlogPostError = DeleteAdminBlogPostErrors[keyof DeleteAdminBlogPostErrors];
+
+export type DeleteAdminBlogPostResponses = {
+    /**
+     * Deleted
+     */
+    200: {
+        ok?: boolean;
+    };
+};
+
+export type DeleteAdminBlogPostResponse = DeleteAdminBlogPostResponses[keyof DeleteAdminBlogPostResponses];
+
+export type GetAdminBlogPostData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/admin/blog/{id}';
+};
+
+export type GetAdminBlogPostErrors = {
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type GetAdminBlogPostError = GetAdminBlogPostErrors[keyof GetAdminBlogPostErrors];
+
+export type GetAdminBlogPostResponses = {
+    /**
+     * Post
+     */
+    200: {
+        post?: {
+            id?: string;
+            slug?: string;
+            title?: string;
+            excerpt?: string | null;
+            content?: string;
+            coverImageUrl?: string | null;
+            authorName?: string;
+            authorRole?: string | null;
+            authorBio?: string | null;
+            tags?: Array<string>;
+            status?: 'draft' | 'published';
+            publishedAt?: string | null;
+            createdAt?: string;
+            updatedAt?: string;
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type GetAdminBlogPostResponse = GetAdminBlogPostResponses[keyof GetAdminBlogPostResponses];
+
+export type UpdateAdminBlogPostData = {
+    body: {
+        [key: string]: unknown;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/admin/blog/{id}';
+};
+
+export type UpdateAdminBlogPostErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type UpdateAdminBlogPostError = UpdateAdminBlogPostErrors[keyof UpdateAdminBlogPostErrors];
+
+export type UpdateAdminBlogPostResponses = {
+    /**
+     * Updated post
+     */
+    200: {
+        post?: {
+            id?: string;
+            slug?: string;
+            title?: string;
+            excerpt?: string | null;
+            content?: string;
+            coverImageUrl?: string | null;
+            authorName?: string;
+            authorRole?: string | null;
+            authorBio?: string | null;
+            tags?: Array<string>;
+            status?: 'draft' | 'published';
+            publishedAt?: string | null;
+            createdAt?: string;
+            updatedAt?: string;
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type UpdateAdminBlogPostResponse = UpdateAdminBlogPostResponses[keyof UpdateAdminBlogPostResponses];

@@ -664,6 +664,77 @@ export declare type ConnectUser = {
     image: string | null;
 };
 
+/**
+ * Create a blog post
+ */
+export declare const createAdminBlogPost: <ThrowOnError extends boolean = false>(options: Options<CreateAdminBlogPostData, ThrowOnError>) => RequestResult_2<CreateAdminBlogPostResponses, CreateAdminBlogPostErrors, ThrowOnError>;
+
+export declare type CreateAdminBlogPostData = {
+    body: {
+        title: string;
+        slug?: string;
+        excerpt?: string | null;
+        content?: string;
+        coverImageUrl?: string | null;
+        authorName?: string;
+        authorRole?: string | null;
+        authorBio?: string | null;
+        tags?: Array<string>;
+        status?: 'draft' | 'published';
+    };
+    path?: never;
+    query?: never;
+    url: '/admin/blog';
+};
+
+export declare type CreateAdminBlogPostError = CreateAdminBlogPostErrors[keyof CreateAdminBlogPostErrors];
+
+export declare type CreateAdminBlogPostErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export declare type CreateAdminBlogPostResponse = CreateAdminBlogPostResponses[keyof CreateAdminBlogPostResponses];
+
+export declare type CreateAdminBlogPostResponses = {
+    /**
+     * Created post
+     */
+    201: {
+        post?: {
+            id?: string;
+            slug?: string;
+            title?: string;
+            excerpt?: string | null;
+            content?: string;
+            coverImageUrl?: string | null;
+            authorName?: string;
+            authorRole?: string | null;
+            authorBio?: string | null;
+            tags?: Array<string>;
+            status?: 'draft' | 'published';
+            publishedAt?: string | null;
+            createdAt?: string;
+            updatedAt?: string;
+            [key: string]: unknown;
+        };
+    };
+};
+
 export { createClient }
 
 export { createConfig }
@@ -868,6 +939,52 @@ export declare type CreateTranscriptionResponses = {
 
 /** The public deployment every client talks to unless told otherwise. */
 export declare const DEFAULT_ORIGIN = "https://opensourceagi.app";
+
+/**
+ * Delete a blog post
+ */
+export declare const deleteAdminBlogPost: <ThrowOnError extends boolean = false>(options: Options<DeleteAdminBlogPostData, ThrowOnError>) => RequestResult_2<DeleteAdminBlogPostResponses, DeleteAdminBlogPostErrors, ThrowOnError>;
+
+export declare type DeleteAdminBlogPostData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/admin/blog/{id}';
+};
+
+export declare type DeleteAdminBlogPostError = DeleteAdminBlogPostErrors[keyof DeleteAdminBlogPostErrors];
+
+export declare type DeleteAdminBlogPostErrors = {
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export declare type DeleteAdminBlogPostResponse = DeleteAdminBlogPostResponses[keyof DeleteAdminBlogPostResponses];
+
+export declare type DeleteAdminBlogPostResponses = {
+    /**
+     * Deleted
+     */
+    200: {
+        ok?: boolean;
+    };
+};
 
 /**
  * Delete a row
@@ -1373,6 +1490,8 @@ export declare type DeleteUserResponses = {
 
 /**
  * Describe a pending "Sign in with QwkSearch" request
+ *
+ * Returns the partner, signed-in user (if any), requested scopes for the consent checkboxes, and which credentials the user can share.
  */
 export declare const describeConnectRequest: <ThrowOnError extends boolean = false>(options: Options<DescribeConnectRequestData, ThrowOnError>) => RequestResult_2<DescribeConnectRequestResponses, DescribeConnectRequestErrors, ThrowOnError>;
 
@@ -1381,6 +1500,10 @@ export declare type DescribeConnectRequestData = {
     path?: never;
     query: {
         redirect_uri: string;
+        /**
+         * Space-delimited scopes (profile, plan, research, chat_history, credentials:qwksearch, credentials:google_drive, credentials:notebooklm). Omit for the default full set.
+         */
+        scope?: string;
     };
     url: '/connect/authorize';
 };
@@ -1570,9 +1693,9 @@ export declare type ErrorResponse = {
 };
 
 /**
- * Exchange a sign-in code for the user's API key
+ * Exchange a sign-in code for a scoped API key
  *
- * Server-to-server, called by the partner with the code, the same `redirect_uri` and its PKCE `code_verifier`. Accepts JSON or a form body.
+ * Server-to-server, called by the partner with the code, the same `redirect_uri` and its PKCE `code_verifier`. Returns a partner-scoped `qwk_c_…` key when the user granted API access, plus `scope`, profile, plan, and credential availability. Accepts JSON or a form body.
  */
 export declare const exchangeConnectCode: <ThrowOnError extends boolean = false>(options: Options<ExchangeConnectCodeData, ThrowOnError>) => RequestResult_2<ExchangeConnectCodeResponses, ExchangeConnectCodeErrors, ThrowOnError>;
 
@@ -1893,6 +2016,68 @@ export declare type GenerateTopicSearchesResponses = {
 };
 
 /**
+ * Get one blog post by id
+ */
+export declare const getAdminBlogPost: <ThrowOnError extends boolean = false>(options: Options<GetAdminBlogPostData, ThrowOnError>) => RequestResult_2<GetAdminBlogPostResponses, GetAdminBlogPostErrors, ThrowOnError>;
+
+export declare type GetAdminBlogPostData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/admin/blog/{id}';
+};
+
+export declare type GetAdminBlogPostError = GetAdminBlogPostErrors[keyof GetAdminBlogPostErrors];
+
+export declare type GetAdminBlogPostErrors = {
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export declare type GetAdminBlogPostResponse = GetAdminBlogPostResponses[keyof GetAdminBlogPostResponses];
+
+export declare type GetAdminBlogPostResponses = {
+    /**
+     * Post
+     */
+    200: {
+        post?: {
+            id?: string;
+            slug?: string;
+            title?: string;
+            excerpt?: string | null;
+            content?: string;
+            coverImageUrl?: string | null;
+            authorName?: string;
+            authorRole?: string | null;
+            authorBio?: string | null;
+            tags?: Array<string>;
+            status?: 'draft' | 'published';
+            publishedAt?: string | null;
+            createdAt?: string;
+            updatedAt?: string;
+            [key: string]: unknown;
+        };
+    };
+};
+
+/**
  * List browsable tables and maintenance actions
  */
 export declare const getAdminDatabase: <ThrowOnError extends boolean = false>(options?: Options<GetAdminDatabaseData, ThrowOnError>) => RequestResult_2<GetAdminDatabaseResponses, GetAdminDatabaseErrors, ThrowOnError>;
@@ -2083,6 +2268,60 @@ export declare type GetArticleResponses = {
         cached?: boolean;
         article?: Article;
         isVideo?: boolean;
+    };
+};
+
+/**
+ * Get a published blog post by slug
+ */
+export declare const getBlogPost: <ThrowOnError extends boolean = false>(options: Options<GetBlogPostData, ThrowOnError>) => RequestResult_2<GetBlogPostResponses, GetBlogPostErrors, ThrowOnError>;
+
+export declare type GetBlogPostData = {
+    body?: never;
+    path: {
+        slug: string;
+    };
+    query?: never;
+    url: '/blog/{slug}';
+};
+
+export declare type GetBlogPostError = GetBlogPostErrors[keyof GetBlogPostErrors];
+
+export declare type GetBlogPostErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export declare type GetBlogPostResponse = GetBlogPostResponses[keyof GetBlogPostResponses];
+
+export declare type GetBlogPostResponses = {
+    /**
+     * Post
+     */
+    200: {
+        post: {
+            id?: string;
+            slug?: string;
+            title?: string;
+            excerpt?: string | null;
+            content?: string;
+            coverImageUrl?: string | null;
+            authorName?: string;
+            authorRole?: string | null;
+            authorBio?: string | null;
+            tags?: Array<string>;
+            status?: 'draft' | 'published';
+            publishedAt?: string | null;
+            createdAt?: string;
+            updatedAt?: string;
+            [key: string]: unknown;
+        };
     };
 };
 
@@ -2840,6 +3079,52 @@ export declare type ImportFromGoogleDocsResponses = {
 export declare type LimitQuery = number;
 
 /**
+ * List blog posts for admin (any status)
+ */
+export declare const listAdminBlogPosts: <ThrowOnError extends boolean = false>(options?: Options<ListAdminBlogPostsData, ThrowOnError>) => RequestResult_2<ListAdminBlogPostsResponses, ListAdminBlogPostsErrors, ThrowOnError>;
+
+export declare type ListAdminBlogPostsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        status?: 'all' | 'draft' | 'published';
+        page?: number;
+        limit?: number;
+        q?: string;
+        tag?: string;
+    };
+    url: '/admin/blog';
+};
+
+export declare type ListAdminBlogPostsError = ListAdminBlogPostsErrors[keyof ListAdminBlogPostsErrors];
+
+export declare type ListAdminBlogPostsErrors = {
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export declare type ListAdminBlogPostsResponse = ListAdminBlogPostsResponses[keyof ListAdminBlogPostsResponses];
+
+export declare type ListAdminBlogPostsResponses = {
+    /**
+     * Posts plus status counts
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+/**
  * List suggested card texts
  *
  * A page of suggestions, newest first, with per-status counts for the review tabs.
@@ -3085,6 +3370,49 @@ export declare type ListAuthProvidersResponses = {
      */
     200: {
         providers: Array<'google' | 'discord' | 'linkedin'>;
+    };
+};
+
+/**
+ * List published blog posts
+ */
+export declare const listBlogPosts: <ThrowOnError extends boolean = false>(options?: Options<ListBlogPostsData, ThrowOnError>) => RequestResult_2<ListBlogPostsResponses, ListBlogPostsErrors, ThrowOnError>;
+
+export declare type ListBlogPostsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        limit?: number;
+        /**
+         * Search title, excerpt, or slug
+         */
+        q?: string;
+        /**
+         * Filter by tag
+         */
+        tag?: string;
+    };
+    url: '/blog';
+};
+
+export declare type ListBlogPostsError = ListBlogPostsErrors[keyof ListBlogPostsErrors];
+
+export declare type ListBlogPostsErrors = {
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export declare type ListBlogPostsResponse = ListBlogPostsResponses[keyof ListBlogPostsResponses];
+
+export declare type ListBlogPostsResponses = {
+    /**
+     * Published posts page
+     */
+    200: {
+        [key: string]: unknown;
     };
 };
 
@@ -3875,6 +4203,68 @@ export declare type PlaylistItem = {
     minutes: number;
     estimate: 'exact' | 'rough';
     estimateBasis?: string;
+};
+
+/**
+ * Run a playground web search
+ *
+ * Accepts the Parallel-style playground JSON body and maps it onto the SearXNG meta-search used by GET /agent/search.
+ */
+export declare const playSearch: <ThrowOnError extends boolean = false>(options: Options<PlaySearchData, ThrowOnError>) => RequestResult_2<PlaySearchResponses, PlaySearchErrors, ThrowOnError>;
+
+export declare type PlaySearchData = {
+    body: {
+        /**
+         * Primary search query / objective
+         */
+        query?: string;
+        /**
+         * Optional extra keyword queries
+         */
+        search_queries?: Array<string>;
+        /**
+         * Optional natural-language instructions
+         */
+        objective?: string;
+        category?: 'general' | 'news' | 'images' | 'videos' | 'it' | 'science';
+        /**
+         * Latency/depth hint; deep enables public SearXNG fan-out
+         */
+        mode?: 'fast' | 'balanced' | 'deep';
+        recency?: 'day' | 'week' | 'month' | 'year';
+        /**
+         * Allow-list appended as site: filters
+         */
+        domains?: Array<string>;
+        safesearch?: boolean;
+        page?: number;
+        lang?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/play/search';
+};
+
+export declare type PlaySearchError = PlaySearchErrors[keyof PlaySearchErrors];
+
+export declare type PlaySearchErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+};
+
+export declare type PlaySearchResponse = PlaySearchResponses[keyof PlaySearchResponses];
+
+export declare type PlaySearchResponses = {
+    /**
+     * Search results
+     */
+    200: {
+        results?: Array<SearchResult>;
+        suggestions?: Array<string>;
+        elapsedTime?: number;
+    };
 };
 
 export declare type Provider = {
@@ -5076,6 +5466,74 @@ export declare type TranscribeAudioResponses = {
     200: {
         text?: string;
         model?: string;
+    };
+};
+
+/**
+ * Update, publish, or unpublish a blog post
+ */
+export declare const updateAdminBlogPost: <ThrowOnError extends boolean = false>(options: Options<UpdateAdminBlogPostData, ThrowOnError>) => RequestResult_2<UpdateAdminBlogPostResponses, UpdateAdminBlogPostErrors, ThrowOnError>;
+
+export declare type UpdateAdminBlogPostData = {
+    body: {
+        [key: string]: unknown;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/admin/blog/{id}';
+};
+
+export declare type UpdateAdminBlogPostError = UpdateAdminBlogPostErrors[keyof UpdateAdminBlogPostErrors];
+
+export declare type UpdateAdminBlogPostErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Signed in, but not allowed to do this
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export declare type UpdateAdminBlogPostResponse = UpdateAdminBlogPostResponses[keyof UpdateAdminBlogPostResponses];
+
+export declare type UpdateAdminBlogPostResponses = {
+    /**
+     * Updated post
+     */
+    200: {
+        post?: {
+            id?: string;
+            slug?: string;
+            title?: string;
+            excerpt?: string | null;
+            content?: string;
+            coverImageUrl?: string | null;
+            authorName?: string;
+            authorRole?: string | null;
+            authorBio?: string | null;
+            tags?: Array<string>;
+            status?: 'draft' | 'published';
+            publishedAt?: string | null;
+            createdAt?: string;
+            updatedAt?: string;
+            [key: string]: unknown;
+        };
     };
 };
 
