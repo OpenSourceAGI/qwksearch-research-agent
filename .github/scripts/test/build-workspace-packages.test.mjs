@@ -6,9 +6,9 @@ import { buildablePackages, repoRoot } from '../build-workspace-packages.mjs';
 
 const order = buildablePackages();
 
-/** Position of a package directory in the build order, or -1. */
+/** Position of a package directory in the build order, or -1 (match by folder name). */
 function at(name) {
-  return order.indexOf(path.join('packages', name));
+  return order.findIndex((dir) => path.basename(dir) === name);
 }
 
 describe('buildablePackages', () => {

@@ -1,11 +1,11 @@
 ---
 name: legal-terms-privacy-policy
-description: Guide to legal-terms-privacy-policy (packages/legal-terms-privacy-policy), the shared Terms of Service and Privacy Policy rendered by QwkSearch, Debate AI, AI Broker, Grab URL and Rights Institute — the LegalTermsPrivacyPolicy page and its full/summary switch, the React-free root entry, the inlined stylesheet, and the raw-TypeScript exports that need transpiling. Use when editing a clause, adding the page to another site, restyling it, or when importing the package fails with a syntax error or an unresolved module.
+description: Guide to legal-terms-privacy-policy (packages/platform/legal-terms-privacy-policy), the shared Terms of Service and Privacy Policy rendered by QwkSearch, Debate AI, AI Broker, Grab URL and Rights Institute — the LegalTermsPrivacyPolicy page and its full/summary switch, the React-free root entry, the inlined stylesheet, and the raw-TypeScript exports that need transpiling. Use when editing a clause, adding the page to another site, restyling it, or when importing the package fails with a syntax error or an unresolved module.
 ---
 
 # Working With legal-terms-privacy-policy
 
-`packages/legal-terms-privacy-policy`, published as **legal-terms-privacy-policy**.
+`packages/platform/legal-terms-privacy-policy`, published as **legal-terms-privacy-policy**.
 One copy of the terms for every site that publishes them. Five sites each carried
 their own 200-line copy of the same JSX, so they could drift apart silently; here
 there is one copy, and only the product name, contact address and revision date
@@ -100,7 +100,7 @@ to come before any other rule, so **add new rules below it**, never above.
 
 ## Tests
 
-`cd packages/legal-terms-privacy-policy && bun run test` — Testing Library over
+`cd packages/platform/legal-terms-privacy-policy && bun run test` — Testing Library over
 jsdom, covering the default variant, the switch in both directions, the app name
 and contact address reaching the clauses, and the omitted back link.
 `bun run typecheck` is the package's own `tsc --noEmit`; there is no build to run.

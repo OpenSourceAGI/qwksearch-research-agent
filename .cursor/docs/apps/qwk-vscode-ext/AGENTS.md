@@ -25,5 +25,5 @@ the extension host's API proxy. So:
 - Webview HTML needs a strict CSP and nonce'd scripts — don't loosen it to make
   something load.
 
-It renders `packages/research-agent-ui` and `packages/reason-editor`; both are
+It renders `packages/ui/research-agent-ui` and `packages/ui/reason-editor`; both are
 much narrower here than in the web app.

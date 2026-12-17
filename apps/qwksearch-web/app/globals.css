@@ -39,12 +39,12 @@
 /* Workspace packages aren't covered by Tailwind's automatic source detection,
    so their responsive utilities (e.g. md:hidden on the mobile dock) must be
    registered explicitly. */
-@source "../../../packages/shadcn-app-dock/src";
-@source "../../../packages/shadcn-settings/src";
-@source "../../../packages/research-agent-ui/src";
-@source "../../../packages/search-autocomplete/src";
-@source "../../../packages/reason-editor/src";
-@source "../../../packages/reason-editor-sidebar/src";
+@source "../../../packages/ui/shadcn-app-dock/src";
+@source "../../../packages/ui/shadcn-settings/src";
+@source "../../../packages/ui/research-agent-ui/src";
+@source "../../../packages/search/search-autocomplete/src";
+@source "../../../packages/ui/reason-editor/src";
+@source "../../../packages/ui/reason-editor-sidebar/src";
 /* Fumadocs ships its own utility lists as `@source inline(…)` inside
    `css/generated/*.css`, which `preset.css` pulls in — but it `@import`s them
    *after* an `@plugin` at-rule, and Vite resolves CSS `@import`s with
@@ -60,7 +60,7 @@
 /* The docs package's own components (breadcrumb, per-page actions, the theme
    dropdown) are workspace source, so they need the same explicit registration
    as the packages above. */
-@source "../../../packages/qwksearch-help-docs/src";
+@source "../../../packages/platform/qwksearch-help-docs/src";
 
 @custom-variant dark (&:is(.dark *));
 /* @plugin "@tailwindcss/typography"; */

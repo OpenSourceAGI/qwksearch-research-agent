@@ -1,7 +1,7 @@
 /**
  * The /docs help site is assembled from two halves that nothing else checks
  * against each other: the content and the Fumadocs UI live in
- * `packages/qwksearch-help-docs`, while the routes that mount them live here.
+ * `packages/platform/qwksearch-help-docs`, while the routes that mount them live here.
  * That package has its own suite for the content itself; this one covers
  * the seam, which fails silently rather than at build time — a moved route
  * file, a `docsConfig` value the routes no longer match, a dropped

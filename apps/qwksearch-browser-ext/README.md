@@ -52,7 +52,7 @@ Open the side panel with <kbd>Ctrl</kbd>+<kbd>Q</kbd>
 ## How it is built
 
 [WXT](https://wxt.dev) over Vite and React 19. The UI is
-`packages/research-agent-ui` — the same components the web app renders —
+`packages/ui/research-agent-ui` — the same components the web app renders —
 compiled here through two shims in `lib/`, because an extension has neither
 Next.js nor a local server:
 

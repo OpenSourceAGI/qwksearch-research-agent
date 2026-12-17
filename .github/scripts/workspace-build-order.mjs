@@ -17,14 +17,19 @@
  *
  * Usage: node .github/scripts/workspace-build-order.mjs [rootDir]
  *   rootDir defaults to `packages`. Prints one directory per line, with a
- *   trailing slash, e.g. `packages/domain-rank/`.
+ *   trailing slash, e.g. `packages/search/domain-rank/`.
+ *
+ * Packages live under category folders (`packages/<category>/<name>`), so this
+ * scanner walks one level of categories and collects each package directory
+ * that has a readable `package.json`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 /**
- * Read every `<root>/<dir>/package.json` that exists.
+ * Read every `<root>/<category>/<name>/package.json` (and any leftover
+ * `<root>/<name>/package.json`) that exists.
  *
  * @param {string} root
  * @returns {{ dir: string, pkg: Record<string, any> }[]}
@@ -35,22 +40,44 @@ export function readWorkspacePackages(root) {
   for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
 
-    const manifest = path.join(root, entry.name, 'package.json');
-    if (!fs.existsSync(manifest)) continue;
+    const entryPath = path.join(root, entry.name);
+    const directManifest = path.join(entryPath, 'package.json');
 
-    let pkg;
-    try {
-      pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
-    } catch (error) {
-      console.error(`Skipping ${manifest}: ${error.message}`);
+    // Flat leftover (or a package that is itself a category folder with a
+    // package.json — uncommon). Prefer category nesting below.
+    if (fs.existsSync(directManifest)) {
+      tryPush(packages, entry.name, directManifest);
       continue;
     }
-    if (!pkg.name) continue;
 
-    packages.push({ dir: entry.name, pkg });
+    // Category folder: packages/<category>/<package-name>/
+    for (const child of fs.readdirSync(entryPath, { withFileTypes: true })) {
+      if (!child.isDirectory()) continue;
+      const rel = path.join(entry.name, child.name);
+      const manifest = path.join(root, rel, 'package.json');
+      if (!fs.existsSync(manifest)) continue;
+      tryPush(packages, rel, manifest);
+    }
   }
 
   return packages;
+}
+
+/**
+ * @param {{ dir: string, pkg: Record<string, any> }[]} packages
+ * @param {string} dir relative path under the packages root
+ * @param {string} manifest absolute package.json path
+ */
+function tryPush(packages, dir, manifest) {
+  let pkg;
+  try {
+    pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+  } catch (error) {
+    console.error(`Skipping ${manifest}: ${error.message}`);
+    return;
+  }
+  if (!pkg.name) return;
+  packages.push({ dir, pkg });
 }
 
 /**
@@ -93,7 +120,7 @@ export function localDependencyGraph(packages) {
  * allows it.
  *
  * @param {string} [root]
- * @returns {string[]} directories, e.g. `['packages/domain-rank/', ...]`
+ * @returns {string[]} directories, e.g. `['packages/search/domain-rank/', ...]`
  */
 export function workspaceBuildOrder(root = 'packages') {
   const packages = readWorkspacePackages(root);
@@ -120,7 +147,7 @@ export function workspaceBuildOrder(root = 'packages') {
 
     const [dir] = pending.splice(ready === -1 ? 0 : ready, 1);
     built.add(dir);
-    order.push(`${root}/${dir}/`);
+    order.push(`${root}/${dir}/`.replaceAll('\\', '/'));
   }
 
   return order;

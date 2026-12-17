@@ -1,11 +1,11 @@
 ---
 name: extract-webpage
-description: Guide to extract-webpage (packages/extract-webpage), the URL-to-cited-article pipeline — extractContent() for web pages, PDFs, YouTube and DOCX buffers, scrapeURL() fetching with bot detection and proxy fallback, Readability/Mercury content extraction, APA citation and author-name detection, the SEEKTOPIC keyphrase and summary-sentence extractor, and the tokenizer helpers. Use when extraction returns an empty or wrong article, when citation metadata (author, date, source) is missing or misformatted, when adding a site adapter, or when a build pulls pdfjs in unexpectedly.
+description: Guide to extract-webpage (packages/extract/extract-webpage), the URL-to-cited-article pipeline — extractContent() for web pages, PDFs, YouTube and DOCX buffers, scrapeURL() fetching with bot detection and proxy fallback, Readability/Mercury content extraction, APA citation and author-name detection, the SEEKTOPIC keyphrase and summary-sentence extractor, and the tokenizer helpers. Use when extraction returns an empty or wrong article, when citation metadata (author, date, source) is missing or misformatted, when adding a site adapter, or when a build pulls pdfjs in unexpectedly.
 ---
 
 # Working With extract-webpage
 
-`packages/extract-webpage`, published as **extract-webpage**. Give it a URL and get
+`packages/extract/extract-webpage`, published as **extract-webpage**. Give it a URL and get
 back the article body as HTML plus everything a citation needs. It composes
 `extract-pdf`, `extract-youtube` and `chat-agent-toolkit`, so one call covers pages,
 PDFs, videos and Word documents. Full surface: [API.md](API.md).

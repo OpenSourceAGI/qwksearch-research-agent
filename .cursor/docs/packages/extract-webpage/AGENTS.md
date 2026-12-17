@@ -24,7 +24,7 @@ The entire job is parsing pages written by someone else:
 
 ## Rules
 
-- Citation extraction lives in `extract-cite` (`packages/extract-cite`); this package imports
+- Citation extraction lives in `extract-cite` (`packages/extract/extract-cite`); this package imports
   it and re-exports `extractCite`. Fix citation bugs there.
 - Fan out to the specialized extractors rather than reimplementing them:
   `extract-pdf` for PDFs, `extract-youtube` for video, `domain-rank` for the
@@ -42,5 +42,5 @@ The entire job is parsing pages written by someone else:
   once died with `ReferenceError: Prism is not defined`.
 
 ```bash
-cd packages/extract-webpage && bun run test
+cd packages/extract/extract-webpage && bun run test
 ```

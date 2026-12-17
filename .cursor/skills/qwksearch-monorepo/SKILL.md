@@ -18,9 +18,9 @@ things look similar:
 
 - **`apps/qwksearch-web`** is the deployed product — routes, API, auth, D1. It mostly
   *wires together* packages; the component or business logic is rarely here.
-- **`packages/research-agent-ui`** is the actual chat/search UI. "Change how search
+- **`packages/ui/research-agent-ui`** is the actual chat/search UI. "Change how search
   results look", "add a button to the chat toolbar" belongs here → **research-agent-ui**.
-- **`packages/reason-editor`** is the separate Tiptap writing editor → **reason-editor**.
+- **`packages/ui/reason-editor`** is the separate Tiptap writing editor → **reason-editor**.
 
 | Behaviour | Package | Skill |
 |---|---|---|
@@ -75,11 +75,12 @@ bun run dev                     # turbo dev --filter=qwksearch-web
 bun run dev:editor              # the REASON editor standalone
 bun run build                   # turbo build, whole graph
 bun run test                    # vitest, root config
-cd packages/<name> && bun run test   # much faster while iterating
+cd packages/<category>/<name> && bun run test   # much faster while iterating
 ```
 
-Workspaces are `packages/*`, `packages/render-url-to-html/*` (the two scrapers are
-their own workspaces) and `apps/*`.
+Workspaces are `packages/*/*` (category folders: search, extract, render, agents, ui,
+widgets, finance, platform), `packages/render/render-url-to-html/*` (the two scrapers are
+their own workspaces) and listed `apps/*` entries.
 
 ## Recipes
 
@@ -88,7 +89,7 @@ their own workspaces) and `apps/*`.
 `node .github/scripts/build-workspace-packages.mjs` (what `qwksearch-web`'s `prebuild` runs)
 to rebuild all of them in topological order.
 
-**Adding a new package.** Create `packages/<name>/package.json`, add its
+**Adding a new package.** Create `packages/<category>/<name>/package.json`, add its
 `vitest.config.ts` to the `projects` array in the root `vitest.config.ts`, and give it
 a skill under `skills/<name>/`. Turbo picks it up from the workspace glob.
 

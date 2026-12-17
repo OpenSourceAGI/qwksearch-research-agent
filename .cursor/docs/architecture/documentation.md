@@ -6,7 +6,7 @@ and per-workspace notes live under **`.cursor/docs/`**. Do not add a root
 
 | Kind of writing | Home |
 | --- | --- |
-| Anything a user or an operator reads | `packages/qwksearch-help-docs/content/docs/**` |
+| Anything a user or an operator reads | `packages/platform/qwksearch-help-docs/content/docs/**` |
 | Package reference written for coding agents | `.cursor/skills/<name>/SKILL.md` (+ `API.md`) |
 | How to work in this repo, for coding agents | root `AGENTS.md` and `.cursor/docs/**` |
 | A package's own public API | that package's `readme.md` |
@@ -15,7 +15,7 @@ and per-workspace notes live under **`.cursor/docs/`**. Do not add a root
 `qwksearch-help-docs`; agent-only notes belong under `.cursor/docs/`. Splitting
 either into a root `docs/` directory duplicates homes and drifts.
 
-## The user guide (`packages/qwksearch-help-docs`)
+## The user guide (`packages/platform/qwksearch-help-docs`)
 
 A **Fumadocs** site served at `/docs` in `apps/qwksearch-web`. Content is MDX under
 `content/docs/`, with an `architecture/` subsection for internal design notes,
@@ -29,7 +29,7 @@ To add a page:
 2. Add the slug to the `pages` array of the `meta.json` in that directory.
    `test/docs.test.ts` fails if a `meta.json` references a page that does not
    exist, or if a top-level page is missing from the root `meta.json`.
-3. `cd packages/qwksearch-help-docs && bun run test`.
+3. `cd packages/platform/qwksearch-help-docs && bun run test`.
 
 ### Why the content pipeline looks unusual
 
@@ -73,7 +73,7 @@ the same registration for the docs package's own components:
 
 ```css
 @source "../node_modules/fumadocs-ui/dist";
-@source "../../../packages/qwksearch-help-docs/src";
+@source "../../../packages/platform/qwksearch-help-docs/src";
 ```
 
 `app/docs/__tests__/docs-wiring.test.ts` compiles those registrations through

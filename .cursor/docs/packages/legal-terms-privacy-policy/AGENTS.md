@@ -20,5 +20,5 @@ ai-broker app renders its legal pages from that one.** Changing a token name or
 an export here can diverge the two — check before renaming.
 
 ```bash
-cd packages/legal-terms-privacy-policy && bun run test
+cd packages/platform/legal-terms-privacy-policy && bun run test
 ```

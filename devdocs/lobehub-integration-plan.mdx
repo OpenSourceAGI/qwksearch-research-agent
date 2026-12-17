@@ -7,7 +7,7 @@ description: "Plan for vendoring parts of lobe-chat into packages/lobehub."
 
 Plan for vendoring the useful parts of [lobehub/lobe-chat](https://github.com/lobehub/lobe-chat)
 (v2.2.13, 90 workspace packages) into `packages/lobehub/*` and wiring them into
-`apps/qwksearch-web` + `packages/research-agent-ui`.
+`apps/qwksearch-web` + `packages/ui/research-agent-ui`.
 
 Status: **plan only — no code merged yet.**
 
@@ -63,7 +63,7 @@ QwkSearch already has. Three buckets.
 These carry `antd` + `antd-style` (CSS-in-JS) as peer deps. QwkSearch is
 Tailwind v4 + Radix/shadcn. Do **not** vendor these as-is — that pulls a second
 component library and a second theming system into the bundle. Take the
-*structure and prompts*, rewrite the views against `packages/research-agent-ui/src/ui`.
+*structure and prompts*, rewrite the views against `packages/ui/research-agent-ui/src/ui`.
 
 | Package | LOC | Take | Drop |
 |---|---|---|---|
@@ -142,7 +142,7 @@ packages/lobehub/
 ```
 
 Root `package.json` `workspaces` is
-`["packages/*", "packages/render-url-to-html/*", "apps/*"]` — `packages/*` does
+`["packages/*", "packages/render/render-url-to-html/*", "apps/*"]` — `packages/*` does
 **not** glob nested dirs, so a nested group needs its own entry. `render-url-to-html`
 already establishes that precedent; follow it and add `"packages/lobehub/*"`
 in step 0.2.
@@ -172,8 +172,8 @@ Every vendored file keeps a header:
 
 These are MIT npm packages. No vendoring, no license question.
 
-- **1.1** `bun add @lobehub/icons` in `packages/research-agent-ui`. Replace the
-  hand-rolled provider logos in `packages/chat-agent-toolkit/src/provider-logos`
+- **1.1** `bun add @lobehub/icons` in `packages/ui/research-agent-ui`. Replace the
+  hand-rolled provider logos in `packages/agents/chat-agent-toolkit/src/provider-logos`
   and the model-picker icons with `@lobehub/icons` — it covers every provider
   in `app/api/agent/providers` and stays current as new models ship.
 - **1.2** Evaluate `@lobehub/charts` (recharts wrapper, MIT) for the analytics
@@ -197,7 +197,7 @@ These are MIT npm packages. No vendoring, no license question.
   existing `extract-webpage` pipeline. Register it first in the default impl
   chain so our own extractor stays primary and lobehub's providers are fallback.
 - **2.4** Merge `urlRules.ts` with QwkSearch's own domain knowledge —
-  `packages/domain-rank` already scores domains; wire rule selection to consult it.
+  `packages/search/domain-rank` already scores domains; wire rule selection to consult it.
   Add rules for the extractors we already have: `youtube.com/watch` →
   `extract-youtube`, `*.pdf` → `extract-pdf`, arXiv → `extract-pdf` with `processor: "docling"`.
 - **2.5** Rewire `apps/qwksearch-web/app/api/scraper` to call `Crawler` instead
@@ -229,8 +229,8 @@ Steps:
   rewriting `searchCategories` from lobehub's 5 values to QwkSearch's 11
   (`academic`, `general`, `images`, `it`, `maps`, `news`, `shopping`, `social`,
   `specialized`, `torrents`, `videos`) sourced from
-  `packages/search-web-api/src/category-registry.ts`. Same for `searchTimeRange`.
-- **3.2** Register it as a tool in `packages/chat-agent-toolkit/src/tools/search`
+  `packages/search/search-web-api/src/category-registry.ts`. Same for `searchTimeRange`.
+- **3.2** Register it as a tool in `packages/agents/chat-agent-toolkit/src/tools/search`
   so the agent can call `search` / `crawlSinglePage` / `crawlMultiPages` as
   structured tool calls, backed by our 71 engines in `search-web-api/src/sources`
   and the Phase-2 `Crawler`.
@@ -272,7 +272,7 @@ Steps:
   current ad-hoc message walk. This is what makes multi-step tool chains render
   as one coherent block rather than N bubbles.
 - **5.3** Vendor `markdown-patch` (360 LOC, zero deps) and wire it into
-  `packages/reason-editor/src/features/ai-rewrite` so AI edits apply as patches
+  `packages/ui/reason-editor/src/features/ai-rewrite` so AI edits apply as patches
   rather than full-document replacements.
 - ✅ Check: a 6-step agent turn (search → crawl ×3 → synthesize) renders as one
   grouped assistant block; REASON AI-rewrite preserves cursor position and

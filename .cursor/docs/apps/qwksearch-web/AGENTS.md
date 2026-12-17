@@ -8,8 +8,8 @@ Workers**, with D1 (Drizzle), KV, R2 and Better Auth. Full notes in
 
 Route handlers under `app/api/*` are **thin**: parse, authorize, delegate to a
 `packages/*` library, serialize. The UI is not here either —
-`packages/research-agent-ui` owns the chat window, result list, reader and
-uploads; `packages/reason-editor` owns the writing surface.
+`packages/ui/research-agent-ui` owns the chat window, result list, reader and
+uploads; `packages/ui/reason-editor` owns the writing surface.
 
 If you are writing extraction, ranking, agent or editor logic inside this app,
 it belongs in a package.
@@ -78,7 +78,7 @@ itself is in `lib/collaboration/rooms.ts`, unit-tested without a socket.
 - **State is CRDT, not rows.** A Yjs document converges from concurrent edits;
   you cannot "fix" one by overwriting it. Never mutate a stored document outside
   the Yjs API.
-- **Schema changes in `packages/reason-editor` reach live rooms.** A document
+- **Schema changes in `packages/ui/reason-editor` reach live rooms.** A document
   written under the old schema still has to load. Test the upgrade path, not
   just a fresh document.
 - **A room is a permission boundary.** Anyone who can sync a room can read and

@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-import { extractContentAndCite } from "../../../packages/extract-webpage/src/html-to-content/html-to-content";
+import { extractContentAndCite } from "../../../packages/extract/extract-webpage/src/html-to-content/html-to-content";
 import { setupReadingXpForArticle } from "./reading-xp-ui";
 
 let disposeReadingXp: (() => void) | null = null;

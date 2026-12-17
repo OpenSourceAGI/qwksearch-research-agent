@@ -20,5 +20,5 @@ Both QwkSearch settings panes share these controls, so a styling or layout
 change is visible in more than one place.
 
 ```bash
-cd packages/shadcn-settings && bun run test
+cd packages/ui/shadcn-settings && bun run test
 ```

@@ -20,5 +20,5 @@ Published.
   keyboard path rather than breaking.
 
 ```bash
-cd packages/use-voice-control && bun run test
+cd packages/ui/use-voice-control && bun run test
 ```

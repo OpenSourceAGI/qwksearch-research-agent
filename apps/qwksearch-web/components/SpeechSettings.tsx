@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { KOKORO_VOICES, DEEPGRAM_SPEAKERS, type KokoroVoice, type DeepgramSpeaker } from '../../../packages/use-voice-control/speech/types';
+import { KOKORO_VOICES, DEEPGRAM_SPEAKERS, type KokoroVoice, type DeepgramSpeaker } from '../../../packages/ui/use-voice-control/speech/types';
 import { speakText } from 'use-voice-control/api-client';
 
 interface SpeechSettingsProps {

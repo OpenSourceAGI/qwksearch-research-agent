@@ -67,12 +67,12 @@ bun.lockb
 # package from it, so a bun.lock inside one is never refreshed by an install
 # here, goes stale, and then fails its own `bun install --frozen-lockfile`
 # wherever that package is installed on its own.
-packages/*/bun.lock
-packages/render-url-to-html/*/bun.lock
+packages/*/*/bun.lock
+packages/render/render-url-to-html/*/bun.lock
 apps/*/bun.lock
 
 
 # Written by search-web-api's live engine-health suite on every run
-packages/search-web-api/test/engine-health-report.json
-packages/search-web-api/test/engine-health-summary.txt
+packages/search/search-web-api/test/engine-health-report.json
+packages/search/search-web-api/test/engine-health-summary.txt
 .vercel

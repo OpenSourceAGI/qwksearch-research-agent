@@ -1,11 +1,11 @@
 ---
 name: domain-rank
-description: Guide to domain-rank (packages/domain-rank), the offline top-domain dataset and lookup API — lookupDomain / getTopDomains / searchDomains over a bundled merged Tranco + CommonCrawl JSON, the domain-to-source-title formatter, favicon lookup, URL-to-root-domain parsing, and the regeneration scripts. Use when adding a source label to search results or autocomplete, when a lookup returns null for a domain that should exist, when favicon lookup throws about a missing file, or when refreshing the bundled datasets.
+description: Guide to domain-rank (packages/search/domain-rank), the offline top-domain dataset and lookup API — lookupDomain / getTopDomains / searchDomains over a bundled merged Tranco + CommonCrawl JSON, the domain-to-source-title formatter, favicon lookup, URL-to-root-domain parsing, and the regeneration scripts. Use when adding a source label to search results or autocomplete, when a lookup returns null for a domain that should exist, when favicon lookup throws about a missing file, or when refreshing the bundled datasets.
 ---
 
 # Working With domain-rank
 
-`packages/domain-rank`, published as **domain-rank**. Turns a hostname into a
+`packages/search/domain-rank`, published as **domain-rank**. Turns a hostname into a
 human-readable source name, an influence rank and a favicon — offline, from JSON
 bundled in the package. Used for search-result source labels, URL autocomplete and
 bookmark launchers.

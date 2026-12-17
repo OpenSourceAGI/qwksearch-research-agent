@@ -5,13 +5,13 @@ on:
     paths:
       - 'apps/qwksearch-web/**'
       - 'packages/agent-toolkit/**'
-      - 'packages/extract-webpage/**'
+      - 'packages/extract/extract-webpage/**'
       - '.github/workflows/test-qwksearch-web.yml'
   pull_request:
     paths:
       - 'apps/qwksearch-web/**'
       - 'packages/agent-toolkit/**'
-      - 'packages/extract-webpage/**'
+      - 'packages/extract/extract-webpage/**'
       - '.github/workflows/test-qwksearch-web.yml'
 
 jobs:

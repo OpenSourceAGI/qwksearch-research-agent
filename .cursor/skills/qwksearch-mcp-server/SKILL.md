@@ -1,11 +1,11 @@
 ---
 name: qwksearch-mcp-server
-description: Guide to qwksearch-mcp-server (packages/qwksearch-mcp-server), the stdio MCP server exposing QwkSearch to any MCP client — the web_search, extract_page and render_page_with_javascript tools, their zod input schemas and text output shape, the lazily created shared Search instance, the SCRAPER_URL / SCRAPER_API_KEY environment, and how to register it with Claude Desktop or Claude Code. Use when adding or changing an MCP tool, when a tool returns isError, when render_page_with_javascript reports it is unavailable, or when wiring this server into an MCP client.
+description: Guide to qwksearch-mcp-server (packages/platform/qwksearch-mcp-server), the stdio MCP server exposing QwkSearch to any MCP client — the web_search, extract_page and render_page_with_javascript tools, their zod input schemas and text output shape, the lazily created shared Search instance, the SCRAPER_URL / SCRAPER_API_KEY environment, and how to register it with Claude Desktop or Claude Code. Use when adding or changing an MCP tool, when a tool returns isError, when render_page_with_javascript reports it is unavailable, or when wiring this server into an MCP client.
 ---
 
 # Working With qwksearch-mcp-server
 
-`packages/qwksearch-mcp-server`, published as **qwksearch-mcp-server**. A thin
+`packages/platform/qwksearch-mcp-server`, published as **qwksearch-mcp-server**. A thin
 `@modelcontextprotocol/sdk` server over stdio that hands three QwkSearch capabilities to
 any MCP client. It is TypeScript run directly by **bun** — there is no build step and no
 `dist/`.

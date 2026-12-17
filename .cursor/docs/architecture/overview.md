@@ -25,22 +25,22 @@ browser / extension / desktop / VS Code
 apps/qwksearch-web            Next.js on Cloudflare Workers (via vinext)
   app/api/*                   route handlers — thin
         │
-        ├─► packages/search-web-api        query 71 engine adapters, dedupe, rank
-        ├─► packages/extract-webpage       URL → cited article
-        │       ├─► packages/extract-cite      citations: regex pass + LLM pass (APA/MLA/Chicago)
-        │       ├─► packages/extract-pdf       PDF → structured HTML (+ Docling OCR)
-        │       ├─► packages/extract-youtube   transcripts, no browser
-        │       ├─► packages/domain-rank       source label, rank, favicon
-        │       └─► packages/render-url-to-html | html-renderer-api   JS-rendered pages
-        ├─► packages/chat-agent-toolkit    agent orchestration, Mastra, MCP, memory
-        │       └─► packages/write-language    one call across 10+ LLM providers
+        ├─► packages/search/search-web-api        query 71 engine adapters, dedupe, rank
+        ├─► packages/extract/extract-webpage       URL → cited article
+        │       ├─► packages/extract/extract-cite      citations: regex pass + LLM pass (APA/MLA/Chicago)
+        │       ├─► packages/extract/extract-pdf       PDF → structured HTML (+ Docling OCR)
+        │       ├─► packages/extract/extract-youtube   transcripts, no browser
+        │       ├─► packages/search/domain-rank       source label, rank, favicon
+        │       └─► packages/render/render-url-to-html | html-renderer-api   JS-rendered pages
+        ├─► packages/agents/chat-agent-toolkit    agent orchestration, Mastra, MCP, memory
+        │       └─► packages/agents/write-language    one call across 10+ LLM providers
         │
         ▼
   D1 (Drizzle) · KV · R2 · Better Auth
 ```
 
-The UI on top of that is **not** in the app either: `packages/research-agent-ui`
-owns the chat window, result list, reader and uploads; `packages/reason-editor`
+The UI on top of that is **not** in the app either: `packages/ui/research-agent-ui`
+owns the chat window, result list, reader and uploads; `packages/ui/reason-editor`
 owns the writing surface.
 
 ## Product shells (`apps/`)
@@ -58,8 +58,8 @@ by the same workflow as the apps.
 
 | Site | Stack | Owns |
 | --- | --- | --- |
-| `packages/extract-youtube/site` | Fumadocs on vinext → Cloudflare Workers, Storybook 10 | `extract-youtube`'s docs at `/docs`, the live demo at `/demo` (grid/list/admin over its library API, the floating player, `/api/transcript`), and the Storybook at `/storybook/`. Domain: youtube.js.org. |
-| `packages/extract-pdf/site` | Fumadocs on vinext → Cloudflare Workers | Docs for `extract-pdf` and `extract-webpage`, and one live demo at `/demo` with a PDF tab (`/api/convert`, Docling OCR follow-up), a Webpage tab (`/api/extract`) and a Citation tab (`/api/cite`, extract-cite). |
+| `packages/extract/extract-youtube/site` | Fumadocs on vinext → Cloudflare Workers, Storybook 10 | `extract-youtube`'s docs at `/docs`, the live demo at `/demo` (grid/list/admin over its library API, the floating player, `/api/transcript`), and the Storybook at `/storybook/`. Domain: youtube.js.org. |
+| `packages/extract/extract-pdf/site` | Fumadocs on vinext → Cloudflare Workers | Docs for `extract-pdf` and `extract-webpage`, and one live demo at `/demo` with a PDF tab (`/api/convert`, Docling OCR follow-up), a Webpage tab (`/api/extract`) and a Citation tab (`/api/cite`, extract-cite). |
 
 The Yjs rooms behind collaborative editing used to be an app of their own
 (`collaboration-server`). They are now part of `qwksearch-web`: the Hocuspocus
