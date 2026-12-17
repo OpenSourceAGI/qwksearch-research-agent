@@ -60,6 +60,7 @@ export default defineConfig({
       'packages/search-web-api',
       'packages/shadcn-app-dock',
       'packages/shadcn-settings',
+      'packages/subscribe-with-crypto',
       'packages/trending-news-api',
       'packages/use-voice-control',
       'packages/qwksearch-help-docs',
