@@ -7,13 +7,7 @@
     <a href="https://qwksearch.com/docs"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
     <a href="https://qwksearch.com/api"><img src="https://img.shields.io/badge/API-blue?logo=fastapi&logoColor=white" alt="API" /></a>
     <a href="https://youtu.be/DzykBAdrw6s"><img height="20px" src="https://img.shields.io/badge/YouTube-red?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
-   <a href="https://drive.google.com/file/d/1P5U5NdnyRqeoBzgEw0fP_fHVdSTL4Kba/view?usp=drive_link">
-      <img
-        src="https://img.shields.io/badge/%F0%9F%96%BC%EF%B8%8F_Pitch-DB2777?style=for-the-badge"
-        alt="Pitch"
-        height="20px"
-      >
-    </a>
+   <a href="https://drive.google.com/file/d/1P5U5NdnyRqeoBzgEw0fP_fHVdSTL4Kba/view?usp=drive_link">      <img        src="https://img.shields.io/badge/%F0%9F%96%BC%EF%B8%8F_Pitch-DB2777?style=for-the-badge" alt="Pitch"        height="20px"> </a>
     <br />
     <a href="https://github.com/OpenSourceAGI/qwksearch-research-agent/stargazers"><img src="https://img.shields.io/github/stars/OpenSourceAGI/qwksearch-research-agent" alt="GitHub Stars" /></a>
     <a href="https://www.npmx.dev/package/qwksearch-api-client"><img src="https://img.shields.io/npm/dm/qwksearch-api-client.svg" alt="NPM Monthly Downloads" /></a>
