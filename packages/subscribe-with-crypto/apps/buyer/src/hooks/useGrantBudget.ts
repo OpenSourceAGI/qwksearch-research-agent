@@ -11,13 +11,22 @@ import {
   createWalletClient,
   custom,
   http,
-  parseUnits,
   privateKeyToAccount,
 } from 'viem'
 import { base } from 'viem/chains'
 import { useState } from 'react'
-import { connectWallet, BASE_USDC_ADDRESS } from '@crypto-subscribe/lib'
-import type { X402PaymentOption, X402PaymentPayload } from '@crypto-subscribe/lib'
+import {
+  connectWallet,
+  BASE_USDC,
+  BASE_USDC_ADDRESS,
+  SUBSCRIPTION_PERIOD_SECONDS,
+  parseUsdc,
+  parsePaymentRequiredHeader,
+  assertBaseUsdcErc7710Option,
+  getFacilitatorAddresses,
+  buildX402PaymentPayload,
+  encodePaymentSignatureHeader,
+} from '@crypto-subscribe/lib'
 
 const chain = base
 const environment = getSmartAccountsEnvironment(chain.id)
@@ -72,21 +81,20 @@ export const useGrantBudget = (): UseGrantBudgetReturn => {
       if (!sessionAccount) throw new Error('VITE_SESSION_PK not configured')
 
       const now = Math.floor(Date.now() / 1000)
-      const thirtyDays = 60 * 60 * 24 * 30
 
       const permissions = await walletClient.requestExecutionPermissions([
         {
           chainId: chain.id,
-          expiry: now + thirtyDays,
+          expiry: now + SUBSCRIPTION_PERIOD_SECONDS,
           to: sessionAccount.address,
           permission: {
             type: 'erc20-token-periodic',
             data: {
               tokenAddress: BASE_USDC_ADDRESS,
-              periodAmount: parseUnits(usdcAmount, 6),
-              periodDuration: thirtyDays,
+              periodAmount: parseUsdc(usdcAmount),
+              periodDuration: SUBSCRIPTION_PERIOD_SECONDS,
               startTime: now,
-              justification: 'Monthly subscription payment',
+              justification: `Monthly ${BASE_USDC.symbol} subscription on Base`,
             },
             isAdjustmentAllowed: false,
           },
@@ -115,16 +123,9 @@ export const useGrantBudget = (): UseGrantBudgetReturn => {
       const header = probe.headers.get('PAYMENT-REQUIRED')
       if (!header) throw new Error('Missing PAYMENT-REQUIRED header')
 
-      const paymentRequired = JSON.parse(Buffer.from(header, 'base64').toString('utf-8'))
-      const accepted: X402PaymentOption = paymentRequired.accepts?.[0]
-      if (!accepted) throw new Error('No accepted payment terms in challenge')
-
-      if (accepted.extra?.assetTransferMethod !== 'erc7710') {
-        throw new Error('Server requires erc7710 asset transfer method')
-      }
-
-      const facilitators = accepted.extra?.facilitators ?? []
-      if (!facilitators.length) throw new Error('No facilitator addresses in challenge')
+      const paymentRequired = parsePaymentRequiredHeader(header)
+      const accepted = assertBaseUsdcErc7710Option(paymentRequired.accepts?.[0])
+      const facilitators = getFacilitatorAddresses(accepted)
 
       const { permissionContext } = await sessionWalletClient.redelegatePermissionContext({
         environment,
@@ -137,17 +138,14 @@ export const useGrantBudget = (): UseGrantBudgetReturn => {
         caveats: [{ type: CaveatType.Redeemer, redeemers: facilitators }],
       })
 
-      const payload: X402PaymentPayload = {
-        x402Version: 2,
+      const payload = buildX402PaymentPayload({
         accepted,
-        payload: {
-          delegationManager: grantedPermission.delegationManager,
-          permissionContext,
-          delegator: grantedPermission.from,
-        },
-      }
+        delegationManager: grantedPermission.delegationManager,
+        permissionContext,
+        delegator: grantedPermission.from,
+      })
 
-      const encodedPayment = Buffer.from(JSON.stringify(payload)).toString('base64')
+      const encodedPayment = encodePaymentSignatureHeader(payload)
 
       const res = await fetch(url, { headers: { 'PAYMENT-SIGNATURE': encodedPayment } })
       if (!res.ok) {
