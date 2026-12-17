@@ -7,6 +7,10 @@ Libraries live under category folders that match the sections below
 `packages/finance/…`, `packages/platform/…`). Package names on npm are
 unchanged; only the monorepo path moved.
 
+Flat `packages/<name>` entries are **symlinks** to the category path so
+existing Vercel Root Directory settings (`packages/<name>/site`, etc.) keep
+working until those projects are retargeted.
+
 ### 🔍 Search & Discovery → `packages/search/`
 
 - <a href="https://www.npmx.dev/package/search-web-api"><img src="https://img.shields.io/npm/dm/search-web-api.svg" alt="Monthly Downloads"></a> **search-web-api** — Provides access to 70+ search engines across 10 categories (web, academic, news, images, etc.) plus a scrape/extract API served via a Hono HTTP server. Includes Hugging Face Transformers integration for AI-powered processing.

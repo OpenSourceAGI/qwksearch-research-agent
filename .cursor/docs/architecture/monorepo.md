@@ -8,7 +8,7 @@ of the five things below.
 Declared in the root `package.json`:
 
 ```
-packages/*/*                            # packages/<category>/<name>
+packages/search/*                       # (and extract|render|agents|ui|widgets|finance|platform)
 packages/render/render-url-to-html/*    # the two scrapers are their own workspaces
 apps/qwk-vscode-ext
 apps/qwksearch-desktop
@@ -19,10 +19,17 @@ packages/extract/extract-pdf/site       # extract-pdf + extract-webpage docs + l
 packages/search/domain-rank/site
 ```
 
+Category globs are listed by name (not `packages/*/*`) so flat compatibility
+symlinks at `packages/<name>` are not mistaken for a second workspace copy.
+
 Packages are grouped under category folders that mirror `packages/readme.md`:
 `search/`, `extract/`, `render/`, `agents/`, `ui/`, `widgets/`, `finance/`,
-`platform/`. Put a new library in the matching category; do not add a flat
-`packages/<name>` sibling.
+`platform/`. Put a new library in the matching category.
+
+Flat `packages/<name>` paths are compatibility **symlinks** into the category
+tree (for Vercel Root Directory settings that still use the old path). Workspace
+globs list those category folders explicitly so the symlinks are not installed
+twice.
 
 The apps are listed one by one rather than globbed as `apps/*`, so that a root
 `bun install` cannot walk into `apps/qwk-in-lobe`. A new app is a new line here.
