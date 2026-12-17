@@ -80,7 +80,12 @@ export interface X402PaymentOption {
   amount?: string
   extra?: {
     assetTransferMethod?: 'erc7710' | string
+    /** MetaMask facilitator redeemers (docs / older payloads). */
     facilitators?: string[]
+    /** Published by `@metamask/x402` on Base USDC challenges. */
+    facilitatorAddresses?: string[]
+    name?: string
+    version?: string
   }
 }
 

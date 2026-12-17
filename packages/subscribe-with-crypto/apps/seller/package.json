@@ -2,23 +2,28 @@
   "name": "@crypto-subscribe/seller",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "ts-node-dev --respawn src/app.ts",
-    "build": "tsc",
-    "start": "node dist/app.js"
+    "dev": "tsx --env-file-if-exists=.env src/app.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "start": "tsx --env-file-if-exists=.env src/app.ts"
   },
   "dependencies": {
-    "@metamask/x402": "^0.1.0",
-    "@x402/core": "^0.1.0",
-    "@x402/express": "^0.1.0",
+    "@metamask/x402": "1.0.0",
+    "@x402/core": "2.12.0",
+    "@x402/evm": "2.12.0",
+    "@x402/express": "2.12.0",
+    "@x402/paywall": "2.12.0",
     "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
     "express": "^4.19.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
     "@types/node": "^20.0.0",
-    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.19.0",
     "typescript": "^5.4.0"
   }
 }
