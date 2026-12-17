@@ -9,8 +9,8 @@
     <a href="https://youtu.be/DzykBAdrw6s"><img height="20px" src="https://img.shields.io/badge/YouTube-red?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
    <a href="https://drive.google.com/file/d/1P5U5NdnyRqeoBzgEw0fP_fHVdSTL4Kba/view?usp=drive_link">
       <img
-        src="https://img.shields.io/badge/%F0%9F%96%BC%EF%B8%8F_Pitch_Deck-DB2777?style=for-the-badge"
-        alt="Pitch Deck"
+        src="https://img.shields.io/badge/%F0%9F%96%BC%EF%B8%8F_Pitch-DB2777?style=for-the-badge"
+        alt="Pitch"
         height="20px"
       >
     </a>
