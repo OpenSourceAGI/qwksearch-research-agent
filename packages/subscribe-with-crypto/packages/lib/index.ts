@@ -1,4 +1,6 @@
 export * from './src/types'
 export * from './src/text'
 export * from './src/apiError'
+export * from './src/constants'
 export * from './src/wallet'
+export * from './src/x402'

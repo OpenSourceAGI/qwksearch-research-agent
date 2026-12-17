@@ -4,7 +4,7 @@ import { Step, StepLabel, Stepper, Typography, Box, Button, TextField, Grid } fr
 import type { FC } from 'react'
 import { useState } from 'react'
 import { useGrantBudget } from '../../../hooks/useGrantBudget'
-import { formatDate, shortenAddress } from '@crypto-subscribe/lib'
+import { formatDate, formatUsdc, shortenAddress } from '@crypto-subscribe/lib'
 
 const STEPS = ['Connect Wallet', 'Grant Monthly Budget', 'Confirm Subscription']
 
@@ -15,7 +15,7 @@ const GrantBudgetModal: FC = () => {
 
   const { step, error, address, grantBudget, callPaidEndpoint } = useGrantBudget()
 
-  const usdcAmount = details ? (details.amount / 1e6).toFixed(2) : '0.00'
+  const usdcAmount = details ? formatUsdc(details.amount) : '0.00'
   const apiUrl = `${import.meta.env.VITE_API_URL ?? ''}/api/pro`
 
   const [name, setName] = useState('')
