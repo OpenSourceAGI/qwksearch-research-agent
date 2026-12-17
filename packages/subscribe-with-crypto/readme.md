@@ -96,36 +96,45 @@ http://localhost:5173/?authToken=<your-jwt-token>
 
 ## Environment variables
 
-### `apps/buyer` — create `apps/buyer/.env`
+### `apps/buyer` — copy `apps/buyer/.env.example` → `.env`
 
 ```env
 VITE_API_URL=http://localhost:4402
 VITE_SESSION_PK=0x<your-session-account-private-key>
+VITE_DEMO=true
 ```
 
 | Variable | Description |
 |---|---|
 | `VITE_API_URL` | Base URL of the seller API server |
 | `VITE_SESSION_PK` | Private key for the intermediate session account used in ERC-7710 redelegation. Generate a fresh throwaway wallet — it never holds user funds. |
+| `VITE_DEMO` | When `true`, loads checkout without a JWT (local demo only) |
 
-### `apps/seller` — create `apps/seller/.env`
+### `apps/seller` — copy `apps/seller/.env.example` → `.env`
 
 ```env
 PORT=4402
 TREASURY_ADDRESS=0x<your-wallet-address>
+# Optional:
+# SUBSCRIPTION_PRICE=$5.00
+# SUBSCRIPTION_AMOUNT_ATOMIC=5000000
+# X402_FACILITATOR_URL=https://tx-sentinel-base-mainnet.dev-api.cx.metamask.io/platform/v2/x402
 ```
 
 | Variable | Description |
 |---|---|
 | `PORT` | HTTP port for the Express server (default `4402`) |
-| `TREASURY_ADDRESS` | EVM address that receives subscription payments |
+| `TREASURY_ADDRESS` | EVM address that receives USDC subscription payments on Base |
+| `SUBSCRIPTION_PRICE` | x402 ExactEvm price string (default `$5.00` → Base USDC) |
+| `SUBSCRIPTION_AMOUNT_ATOMIC` | Plan amount in USDC atomic units for `/api/subscription` (default `5000000`) |
+| `X402_FACILITATOR_URL` | MetaMask facilitator URL (default Base mainnet) |
 
 ---
 
 ## Buyer app
 
 **Location:** `apps/buyer/`
-**Stack:** React 18, Vite 5, TypeScript 5.4, MUI v5, Zustand 4, viem 2, `@metamask/smart-accounts-kit` 0.13
+**Stack:** React 18, Vite 5, TypeScript 5.4, MUI v5, Zustand 4, viem 2, `@metamask/smart-accounts-kit` 2.x
 
 ### Entry point
 
@@ -175,7 +184,7 @@ Two Zustand stores:
 ## Seller API
 
 **Location:** `apps/seller/`
-**Stack:** Express 4, TypeScript, `@x402/express`, `@metamask/x402`
+**Stack:** Express 4, TypeScript, `@x402/express@2.12.0`, `@metamask/x402@1.0.0` (pin `@x402/*` to 2.12.x — newer 2.34+ rejects `assetTransferMethod: 'erc7710'` in route config)
 
 ### `GET /api/pro`
 
@@ -225,18 +234,27 @@ Cancels the subscription. Returns `{ ok: true }`.
 
 ### x402 middleware setup
 
+Seller config imports `BASE_NETWORK_ID`, `BASE_USDC`, and `METAMASK_X402_FACILITATOR_URL` from `@crypto-subscribe/lib` so the protected route always charges **USDC on Base** (`eip155:8453`) via ERC-7710:
+
 ```ts
+import { BASE_NETWORK_ID, METAMASK_X402_FACILITATOR_URL } from '@crypto-subscribe/lib'
+
 const facilitatorClient = new HTTPFacilitatorClient({
-  url: ‘https://tx-sentinel-base-mainnet.dev-api.cx.metamask.io/platform/v2/x402’,
+  url: METAMASK_X402_FACILITATOR_URL,
 })
 
 app.use(paymentMiddleware(
-  { ‘GET /api/pro’: { accepts: [{ scheme: ‘exact’, price: ‘$5.00’,
-      network: ‘eip155:8453’, payTo: TREASURY_ADDRESS,
-      extra: { assetTransferMethod: ‘erc7710’ } }] } },
+  { 'GET /api/pro': { accepts: [{ scheme: 'exact', price: '$5.00',
+      network: BASE_NETWORK_ID, payTo: TREASURY_ADDRESS,
+      extra: { assetTransferMethod: 'erc7710' } }] } },
   new x402ResourceServer(facilitatorClient)
-    .register(‘eip155:8453’, new x402ExactEvmErc7710ServerScheme())
+    .register(BASE_NETWORK_ID, new x402ExactEvmErc7710ServerScheme())
 ))
+```
+
+```bash
+# From packages/subscribe-with-crypto
+npm test   # lib unit tests (Base USDC constants + x402 challenge validation)
 ```
 
 ---
@@ -275,15 +293,27 @@ interface PaymentMethod {
 }
 ```
 
-#### Wallet utilities
+#### Payment constants & wallet utilities
 
 ```ts
+BASE_NETWORK_ID     // ‘eip155:8453’
+BASE_USDC           // { address, symbol, decimals, network, chainId, name }
 BASE_USDC_ADDRESS   // ‘0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913’
+METAMASK_X402_FACILITATOR_URL
+DEFAULT_SUBSCRIPTION_PRICE_USD   // ‘$5.00’
+DEFAULT_SUBSCRIPTION_AMOUNT_ATOMIC // 5_000_000n
+
 BASE_CHAIN          // viem Base chain config
 connectWallet()     // switch to Base + eth_requestAccounts
 formatUsdc(raw)     // bigint → ‘1.00’ (6 decimals)
 parseUsdc(human)    // ‘1.00’ → 1_000_000n
 shortenAddress(a)   // ‘0x1234…abcd’
+
+// x402 helpers
+assertBaseUsdcErc7710Option(accepted)  // rejects wrong chain/token/method
+parsePaymentRequiredHeader(header)
+buildX402PaymentPayload({ … })
+encodePaymentSignatureHeader(payload)
 ```
 
 ### `@crypto-subscribe/ui`
@@ -329,14 +359,16 @@ shortenAddress(a)   // ‘0x1234…abcd’
    ← 402 + PAYMENT-REQUIRED header (base64 JSON)
 
 3. Buyer parses challenge, validates:
-   - assetTransferMethod === ‘erc7710’
+   - network === BASE_NETWORK_ID (`eip155:8453`)
+   - assetTransferMethod === `erc7710`
    - accepted.asset === BASE_USDC_ADDRESS
+   - facilitatorAddresses (or facilitators) present
 
 4. Buyer redelegates to facilitator
    sessionAccountWalletClient.redelegatePermissionContext({
      permissionContext: granted.context,
      scope: { type: Erc20TransferAmount, maxAmount: accepted.amount },
-     caveats: [{ type: Redeemer, redeemers: facilitators }],
+     caveats: [{ type: Redeemer, redeemers: facilitatorAddresses }],
    })
    ← { permissionContext }  (narrowed, single-payment delegation)
 
@@ -445,7 +477,7 @@ const sessionAccountWalletClient = createWalletClient({
   transport: http(),
 }).extend(erc7710WalletActions())
 
-const tokenAddress = '0xUSDC_ON_BASE'
+const tokenAddress = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913' // Base USDC
 const now = Math.floor(Date.now() / 1000)
 const thirtyDays = 60 * 60 * 24 * 30
 

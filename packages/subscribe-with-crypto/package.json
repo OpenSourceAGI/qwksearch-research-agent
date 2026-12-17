@@ -1,12 +1,22 @@
 {
   "name": "crypto-subscribe",
   "private": true,
+  "type": "module",
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "dev:buyer": "npm --workspace apps/buyer run dev",
     "dev:seller": "npm --workspace apps/seller run dev",
     "demo:seller": "npm --workspace apps/seller run dev",
     "demo:buyer": "npm --workspace apps/buyer run dev",
-    "build": "npm --workspaces run build"
+    "build": "npm --workspaces run build",
+    "test": "vitest run",
+    "typecheck": "npm --workspace apps/seller run typecheck"
+  },
+  "dependencies": {
+    "viem": "^2.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^5.0.0"
   }
 }
