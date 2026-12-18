@@ -42,7 +42,7 @@ export type Orbit = {
 };
 
 /**
- * Default rings — engines from `packages/search-web-api/src/sources`, using the
+ * Default rings — engines from `packages/search/search-web-api/src/sources`, using the
  * same engine → domain mapping as `/api/search/engines`.
  */
 export const DEFAULT_ORBITS: Orbit[] = [

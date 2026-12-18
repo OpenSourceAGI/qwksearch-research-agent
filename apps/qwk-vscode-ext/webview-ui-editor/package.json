@@ -16,7 +16,7 @@
     "marked": "^18.0.12",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-reason-editor": "file:../../../packages/reason-editor",
+    "react-reason-editor": "file:../../../packages/ui/reason-editor",
     "turndown": "^7.2.4",
     "turndown-plugin-gfm": "^1.0.2"
   },

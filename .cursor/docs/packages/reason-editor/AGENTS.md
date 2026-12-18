@@ -1,4 +1,4 @@
-# AGENTS.md — `react-reason-editor` (`packages/reason-editor`)
+# AGENTS.md — `react-reason-editor` (`packages/ui/reason-editor`)
 
 **npm name:** `react-reason-editor`. **Read
 [`skills/reason-editor`](../../../skills/reason-editor/SKILL.md) and its
@@ -54,5 +54,5 @@ So:
   `react-reason-editor`).
 
 ```bash
-cd packages/reason-editor && bun run test
+cd packages/ui/reason-editor && bun run test
 ```

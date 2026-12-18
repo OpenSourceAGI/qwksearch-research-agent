@@ -115,7 +115,7 @@ console.log(order.id, order.status);
 ## Run the package's own examples
 
 The repository ships runnable scripts in
-[`packages/investing/examples`](https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/investing/examples):
+[`packages/finance/investing/examples`](https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/finance/investing/examples):
 
 | Script | What it does |
 | --- | --- |
@@ -126,7 +126,7 @@ The repository ships runnable scripts in
 ```bash
 git clone https://github.com/OpenSourceAGI/qwksearch-research-agent
 cd qwksearch-research-agent && bun install
-cd packages/investing && npx tsx examples/unified-quote-demo.ts
+cd packages/finance/investing && npx tsx examples/unified-quote-demo.ts
 ```
 
 ## Next

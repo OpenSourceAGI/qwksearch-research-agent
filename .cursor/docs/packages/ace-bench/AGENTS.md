@@ -5,7 +5,7 @@
 ACE-BENCH (Article & Cite Extraction Benchmark): Vitest fixtures and runners for
 extraction + QwkSearch cite search, plus research / queries benchmarking over
 Quora + science corpora. User-facing docs ship on extract.js.org via
-`packages/extract-pdf/site/content/docs/ace-bench/`.
+`packages/extract/extract-pdf/site/content/docs/ace-bench/`.
 
 ## Rules
 

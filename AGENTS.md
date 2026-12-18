@@ -11,8 +11,8 @@ under [`.cursor/docs/`](.cursor/docs/); package workflows live under
    own lockfiles: `apps/qwk-in-lobe/` (pnpm) and `apps/qwksearch-browser-ext`
    (also named `qwksearch-ext` in some docs).
 2. **Find the owning package first.** Apps mostly wire packages together.
-   Chat/search UI → `packages/research-agent-ui`. Document editor →
-   `packages/reason-editor`. Routes/auth/DB → `apps/qwksearch-web`.
+   Chat/search UI → `packages/ui/research-agent-ui`. Document editor →
+   `packages/ui/reason-editor`. Routes/auth/DB → `apps/qwksearch-web`.
 3. **Read the skill before re-deriving behaviour.**
    `.cursor/skills/<name>/SKILL.md` is written from source. Start at
    [qwksearch-monorepo](.cursor/skills/qwksearch-monorepo/SKILL.md) when you
@@ -33,14 +33,14 @@ bun run dev                     # turbo dev --filter=qwksearch-web
 bun run dev:editor              # REASON editor standalone
 bun run build                   # turbo build
 bun run test                    # vitest (root config)
-cd packages/<name> && bun run test   # faster while iterating
+cd packages/<category>/<name> && bun run test   # faster while iterating
 ```
 
 ## Where things live
 
 | Kind | Home |
 | --- | --- |
-| User / operator docs (served at `/docs`) | `packages/qwksearch-help-docs/content/docs/**` |
+| User / operator docs (served at `/docs`) | `packages/platform/qwksearch-help-docs/content/docs/**` |
 | Agent bootstrap (this file) | `AGENTS.md` |
 | Architecture + per-workspace agent notes | `.cursor/docs/**` |
 | Agent skills | `.cursor/skills/<name>/` |

@@ -1,0 +1,55 @@
+{
+  "name": "domain-rank",
+  "version": "0.1.643",
+  "description": "Domain Rank Top Million domains, source names, duplicates, and favicons",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenSourceAGI/qwksearch-research-agent.git",
+    "directory": "packages/search/domain-rank"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./data/*": "./data/*"
+  },
+  "files": [
+    "dist",
+    "data",
+    "readme.md"
+  ],
+  "scripts": {
+    "download": "bun src/scripts/import-domains-1m.js",
+    "info": "bun src/scripts/parse-domain-info.ts",
+    "merge": "bun src/scripts/merge-domain-lists.ts",
+    "favicons": "bun src/scripts/favicons.js",
+    "demo": "vite --open /demo/",
+    "test": "bun test",
+    "test:coverage": "bun test --coverage --coverage-reporter=lcov --coverage-reporter=text",
+    "build": "vite build && tsc --project tsconfig.build.json",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "type": "module",
+  "dependencies": {
+    "fuse.js": "^7.5.0",
+    "grab-url": "^1.6.22",
+    "tldts": "^7.4.12",
+    "unzipper": "^0.12.5",
+    "vitest": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.5.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
+  },
+  "license": "rights.institute/PROSPER"
+}

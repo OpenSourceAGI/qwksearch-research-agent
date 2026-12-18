@@ -84,7 +84,7 @@ bun run build        # turbo build across the workspace
 To work on a single package, run its tests from that package — this is exactly what CI does per package:
 
 ```bash
-cd packages/extract-pdf
+cd packages/extract/extract-pdf
 bun run test:coverage
 ```
 

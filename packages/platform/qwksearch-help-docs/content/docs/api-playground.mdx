@@ -1,0 +1,37 @@
+---
+title: "API playground"
+description: "Interactive Human | Machine request panels for Search and Extract."
+icon: "FlaskConical"
+---
+
+The QwkSearch API playground mirrors Parallel-style `/play` UX with **Qwk**
+branding and real Qwk backends.
+
+## Surfaces
+
+| Route | Status |
+|---|---|
+| [/play/search](/play/search) | Live — meta-search |
+| [/play/extract](/play/extract) | Live — URL → article |
+| Decisions / Task / Monitor / Responses | Coming soon (no Qwk API yet) |
+
+## Layout
+
+- Floating sidebar: Playground + Configure (API keys, search settings)
+- Left: define the request
+- Right: **Human** results or **Machine** JSON
+- Docs links jump to the matching quickstart
+
+Configure opens `/settings/account` and `/settings/search` — there is no fake
+billing balance.
+
+## Agent docs
+
+- Index: [`/llms.txt`](https://qwksearch.com/llms.txt)
+- Full dump: [`/docs/llms-full.txt`](https://qwksearch.com/docs/llms-full.txt)
+- Per-page Markdown: `/docs/llms.mdx/<slug>.mdx`
+
+## Next
+
+- [Search quickstart](/docs/search-quickstart)
+- [Extract quickstart](/docs/extract-quickstart)

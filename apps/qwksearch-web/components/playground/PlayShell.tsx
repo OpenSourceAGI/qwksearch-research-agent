@@ -271,7 +271,10 @@ export function PlayShell({
               >
                 <PanelLeft className="size-4" />
               </button>
-              <Link href="/play/search" className="text-sm font-semibold">
+              <Link
+                href={pathname.startsWith("/play/extract") ? "/play/extract" : "/play/search"}
+                className="text-sm font-semibold"
+              >
                 {title}
               </Link>
               <div className="ml-auto flex items-center gap-3 text-[13px]">

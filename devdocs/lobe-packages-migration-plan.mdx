@@ -56,15 +56,15 @@ plan replaces or reuses — exact seams:
 
 | Surface | Files (current system of record) | Fate |
 |---|---|---|
-| Chat UI | `packages/research-agent-ui/src/components/{ChatConversation,MessageComposer,SearchResults}/`, state in `src/hooks/useChat/` (`ChatProvider.tsx`, `sendMessage.ts`) | **Replace** with Lobe SPA chat |
-| Chat server | `apps/qwksearch-web/app/api/agent/chat/route.ts` → `lib/chat/{handler,stream-handler}.ts` (custom NDJSON protocol) → `packages/chat-agent-toolkit` `MetaSearchAgent` on Vercel AI SDK | **Replace** with Lobe `/webapi/chat/[provider]` + agent runtime |
-| Provider config | `packages/chat-agent-toolkit/src/config/*` (`ConfigManager`, in-memory + env), `app/api/agent/providers/**`, `app/api/config` | **Replace** with Lobe `aiInfra` store + key vaults (`KEY_VAULTS_SECRET`) |
-| Settings UI | `apps/qwksearch-web/components/Settings/**` (+ `packages/shadcn-settings`, `research-agent-ui/src/settings/sections.json`; persistence split in `SettingsField.tsx`: `localStorage` vs `POST /api/config`) | **Replace** with Lobe `src/features/Settings/` |
+| Chat UI | `packages/ui/research-agent-ui/src/components/{ChatConversation,MessageComposer,SearchResults}/`, state in `src/hooks/useChat/` (`ChatProvider.tsx`, `sendMessage.ts`) | **Replace** with Lobe SPA chat |
+| Chat server | `apps/qwksearch-web/app/api/agent/chat/route.ts` → `lib/chat/{handler,stream-handler}.ts` (custom NDJSON protocol) → `packages/agents/chat-agent-toolkit` `MetaSearchAgent` on Vercel AI SDK | **Replace** with Lobe `/webapi/chat/[provider]` + agent runtime |
+| Provider config | `packages/agents/chat-agent-toolkit/src/config/*` (`ConfigManager`, in-memory + env), `app/api/agent/providers/**`, `app/api/config` | **Replace** with Lobe `aiInfra` store + key vaults (`KEY_VAULTS_SECRET`) |
+| Settings UI | `apps/qwksearch-web/components/Settings/**` (+ `packages/ui/shadcn-settings`, `research-agent-ui/src/settings/sections.json`; persistence split in `SettingsField.tsx`: `localStorage` vs `POST /api/config`) | **Replace** with Lobe `src/features/Settings/` |
 | Homepage/marketing | `apps/qwksearch-web/app/page.tsx` + `components/layout/MainWorkspaceView.tsx`, `/features`, `/enterprise`, `/news`, `/legal`, `/library` | **Reuse** (keep on qwksearch-web Worker) |
-| Article extractor | `packages/extract-webpage` (`extractContent`, cite extraction), `extract-pdf`, `extract-youtube`; server route `app/api/doc/article/route.ts` with D1 `articleCache`/`articleQA` | **Reuse** — becomes the first tier of Lobe's extraction chain |
-| Article reader UI | `packages/research-agent-ui/src/components/ArticleReader/**` | **Reuse the UX**, already largely ported as `src/features/QwkSearch/ArticlePanel`; close remaining gaps |
-| REASON docs | `packages/reason-editor` (`react-reason-editor`, Tiptap 3 + Plate, `ReasonDocs` shell) syncing to `app/api/doc/documents` (D1 `documents`) | **Reuse** — mount inside Lobe's `/docs` on the same D1 data |
-| Search fan-out | `packages/search-web-api` (70+ engines, 13 categories), `domain-rank` | **Reuse** as the engine's search tool backend |
+| Article extractor | `packages/extract/extract-webpage` (`extractContent`, cite extraction), `extract-pdf`, `extract-youtube`; server route `app/api/doc/article/route.ts` with D1 `articleCache`/`articleQA` | **Reuse** — becomes the first tier of Lobe's extraction chain |
+| Article reader UI | `packages/ui/research-agent-ui/src/components/ArticleReader/**` | **Reuse the UX**, already largely ported as `src/features/QwkSearch/ArticlePanel`; close remaining gaps |
+| REASON docs | `packages/ui/reason-editor` (`react-reason-editor`, Tiptap 3 + Plate, `ReasonDocs` shell) syncing to `app/api/doc/documents` (D1 `documents`) | **Reuse** — mount inside Lobe's `/docs` on the same D1 data |
+| Search fan-out | `packages/search/search-web-api` (70+ engines, 13 categories), `domain-rank` | **Reuse** as the engine's search tool backend |
 
 License gate (unchanged from prior plans): the LobeHub Community License requires a
 commercial license for distributing derivative works. Running it is fine;
@@ -194,7 +194,7 @@ plain Markdown editor but shares the D1 `documents` table and API.
 
 - **3.1** Consume `react-reason-editor` + `react-reason-editor-sidebar` from npm
   in the Lobe workspace (they build standalone; keep source of truth in
-  `packages/reason-editor`). Mount the `ReasonDocs` shell (or just the editor +
+  `packages/ui/reason-editor`). Mount the `ReasonDocs` shell (or just the editor +
   sidebar, if the engine's nav replaces the shell's own chrome) in
   `src/features/QwkSearch/Docs`, replacing the plain editor.
 - **3.2** Point its sync hook (`useDocumentSync.ts` semantics) at the existing
@@ -280,7 +280,7 @@ Phase 5  decommission + satellites + ops gaps
 | Risk | Mitigation |
 |---|---|
 | License answer is "no" | Cutover phases halt; fall back to the cherry-pick plan (Tier-A MIT packages only); staging work is evaluation, not distribution |
-| Two UI systems bleed (antd 6 vs Tailwind 4) | Seam rule + the REASON editor's scoped CSS; no cross-imports between `apps/qwk-in-lobe/src` and `packages/research-agent-ui` |
+| Two UI systems bleed (antd 6 vs Tailwind 4) | Seam rule + the REASON editor's scoped CSS; no cross-imports between `apps/qwk-in-lobe/src` and `packages/ui/research-agent-ui` |
 | Worker size limit (10 MB gzipped, currently ~7.4) | CI size budget; lazy-load heavy SPA chunks; keep extractor code in Worker A |
 | Postgres ops burden (169 tables, pgvector) | Managed (Neon/Hyperdrive) — already the tested path in `apps/qwk-in-lobe`; D1 stays for QwkSearch tables |
 | Auth/history migration data loss | One-shot scripts with dry-runs on snapshots; D1 read-only retention window; `/c/:id` redirects |

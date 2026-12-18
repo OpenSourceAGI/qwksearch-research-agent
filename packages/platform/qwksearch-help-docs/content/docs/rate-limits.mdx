@@ -1,0 +1,36 @@
+---
+title: "Rate limits"
+description: "Guest vs signed-in limits for Search, Extract, Chat, and related QwkSearch APIs."
+icon: "Gauge"
+---
+
+QwkSearch rate-limits by identity (guest IP / session vs API key) to keep the
+shared deployment fair. Exact numbers can change; treat this page as the
+contract shape, not a billing meter.
+
+## Defaults (hosted qwksearch.com)
+
+| Surface | Guest | API key / account |
+|---|---|---|
+| Search (`/agent/search`, `/play/search`) | Lower burst + daily cap | Higher burst; subject to abuse controls |
+| Extract (`/doc/article`, `/play/extract`) | Cached-friendly; cold extracts count | Same, higher ceiling |
+| Chat (`/agent/chat`) | Shared model pool | Your provider keys bypass our model quota |
+| Speech / uploads | Tight guest caps | Account quotas apply |
+
+Admins can inspect and tune limits via the admin rate-limit API when
+self-hosting.
+
+## Headers & errors
+
+When limited, APIs return `429` with a short error body. Retry with backoff;
+do not spin the playground in a tight loop against production.
+
+## Self-hosted
+
+Self-hosted instances set their own limits (or none). See
+[Self-hosting](/docs/self-hosting).
+
+## Next
+
+- [Pricing](/docs/pricing)
+- [Choose an API](/docs/choose-an-api)

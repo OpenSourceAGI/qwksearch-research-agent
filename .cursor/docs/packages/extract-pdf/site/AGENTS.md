@@ -1,9 +1,9 @@
-# AGENTS.md — `packages/extract-pdf/site`
+# AGENTS.md — `packages/extract/extract-pdf/site`
 
 Docs for **both** `extract-pdf` and `extract-webpage`, plus one live demo,
 as one Cloudflare Worker (`extract-pdf-demo`). Fumadocs on vinext, same
-layout as [`packages/extract-youtube/site`](../../extract-youtube/site/AGENTS.md).
-It replaced the old `packages/extract-pdf/demo` Worker and keeps that
+layout as [`packages/extract/extract-youtube/site`](../../extract-youtube/site/AGENTS.md).
+It replaced the old `packages/extract/extract-pdf/demo` Worker and keeps that
 Worker's name and secret names (`DOCLING_PROCESSOR_URL`, `DOCLING_API_TOKEN`,
 `HF_SPACE_TOKEN`), so the deployed secrets carry over.
 

@@ -1,7 +1,7 @@
 /**
  * @fileoverview Serves the homepage trending-news widget from this app, so a
  * deployment only needs a `THE_NEWS_API_KEY` — not a separately deployed
- * copy of `packages/trending-news-api/worker`.
+ * copy of `packages/widgets/trending-news-api/worker`.
  *
  * Three things sit between the widget and The News API, in this order:
  *

@@ -1,11 +1,11 @@
 ---
 name: education-playlists
-description: Guide to education-playlists (packages/education-playlists), the self-paced study playlists package and the homepage Learn widget — the college-catalog taxonomy (category, major, program), the MIT OpenCourseWare seed catalog and its provenance, progress checkmarks and time estimates, private/public playlists with invites and share links, the LLM planner that asks follow-up questions and builds a custom playlist, the NotebookLM quiz hook, and qwksearch-web's /api/learn route and /learn page. Use when adding courses or data sources, changing the widget, wiring a model or search into the planner, or changing server-side playlist storage (/api/learn/playlists, invites).
+description: Guide to education-playlists (packages/widgets/education-playlists), the self-paced study playlists package and the homepage Learn widget — the college-catalog taxonomy (category, major, program), the MIT OpenCourseWare seed catalog and its provenance, progress checkmarks and time estimates, private/public playlists with invites and share links, the LLM planner that asks follow-up questions and builds a custom playlist, the NotebookLM quiz hook, and qwksearch-web's /api/learn route and /learn page. Use when adding courses or data sources, changing the widget, wiring a model or search into the planner, or changing server-side playlist storage (/api/learn/playlists, invites).
 ---
 
 # Working With education-playlists
 
-`packages/education-playlists`. A React widget plus plain-TS logic, with a
+`packages/widgets/education-playlists`. A React widget plus plain-TS logic, with a
 Worker-safe planner handler on `education-playlists/server`.
 
 ## The model
@@ -97,5 +97,5 @@ about it, so a click lands on something to ask rather than on another site.
   better-auth user. No `notifyInvite` yet — the app has no mail sender.
 
 ```bash
-cd packages/education-playlists && bun run test
+cd packages/widgets/education-playlists && bun run test
 ```

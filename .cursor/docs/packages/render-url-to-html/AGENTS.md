@@ -24,4 +24,4 @@ inside the renderer you are changing.
 - Puppeteer must not leak browser instances — a renderer that keeps a page open
   on an error exhausts the host.
 
-For the hosted, always-warm variant see `packages/html-renderer-api`.
+For the hosted, always-warm variant see `packages/render/html-renderer-api`.

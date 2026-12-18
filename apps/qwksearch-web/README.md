@@ -15,18 +15,18 @@ in `app/`.
 
 | Area | Route | What you get |
 | --- | --- | --- |
-| Research chat | `/`, `/c/[id]` | The agent loop from `packages/chat-agent-toolkit`, over 75+ engines via `packages/search-web-api`, rendered by `packages/research-agent-ui`. |
-| Document editor | `/workspace` | REASON — `packages/reason-editor` and its sidebar, with optional live collaboration against [`collaboration/`](collaboration/). |
+| Research chat | `/`, `/c/[id]` | The agent loop from `packages/agents/chat-agent-toolkit`, over 75+ engines via `packages/search/search-web-api`, rendered by `packages/ui/research-agent-ui`. |
+| Document editor | `/workspace` | REASON — `packages/ui/reason-editor` and its sidebar, with optional live collaboration against [`collaboration/`](collaboration/). |
 | Library | `/library` | Saved documents, uploads and extractions, backed by D1 and R2. |
 | Extraction | `/api/doc`, `/api/scraper` | URL, PDF and YouTube extraction from `packages/extract-*`. |
 | Search API | `/api/search` | The dedupe-and-rank pipeline, described by `/api/openapi`. |
-| API playground | `/play/search` | Parallel-style Search playground (Machine JSON + Human results). `POST /api/play/search` maps onto `/api/agent/search`. Extract stub at `/play/extract`. |
+| API playground | `/play/search`, `/play/extract` | QwkSearch Search + Extract playgrounds (Human \| Machine). `POST /api/play/search` → `/api/agent/search`; `POST /api/play/extract` → `/api/doc/article`. Agent index at `/llms.txt`. |
 | News | `/news` | The trending-news widget, served by `/api/news/trending` so keys stay server-side. |
-| Docs | `/docs` | Fumadocs over `packages/qwksearch-help-docs`. |
+| Docs | `/docs` | Fumadocs over `packages/platform/qwksearch-help-docs`. |
 | Accounts | `/login`, `/settings` | better-auth — Google, Discord and LinkedIn OAuth, plus email via Resend. |
 | Admin | `/admin` | Gated on `ADMIN_EMAILS`; nobody is an admin when it is unset. |
 | Marketing | `/features`, `/enterprise` | Static pages. |
-| Legal | `/terms`, `/privacy` | Terms of Service and Privacy Policy, from `packages/legal-terms-privacy-policy`. `/legal/privacy` (the old combined page) redirects to `/privacy`. |
+| Legal | `/terms`, `/privacy` | Terms of Service and Privacy Policy, from `packages/platform/legal-terms-privacy-policy`. `/legal/privacy` (the old combined page) redirects to `/privacy`. |
 
 ## Stack
 
@@ -122,7 +122,7 @@ At least one model provider is needed for the agent to answer.
 | `DEEPSEEK_API_KEY` | DeepSeek models. | [platform.deepseek.com](https://platform.deepseek.com/api_keys) |
 | `NVIDIA_API_KEY` | Models on the NVIDIA API catalog. | [build.nvidia.com](https://build.nvidia.com) |
 | `OOMOL_API_KEY` | OOMOL models. | Your OOMOL account dashboard. |
-| `TAVILY_API_KEY` | Tavily as a search backend. The other engines in `packages/search-web-api` need no key. | [app.tavily.com](https://app.tavily.com/) · [docs](https://docs.tavily.com/documentation/quickstart) |
+| `TAVILY_API_KEY` | Tavily as a search backend. The other engines in `packages/search/search-web-api` need no key. | [app.tavily.com](https://app.tavily.com/) · [docs](https://docs.tavily.com/documentation/quickstart) |
 | `OCTEN_API_KEY` | Octen web search/extract engine (`octen` in search-web-api). Users can override in **Settings → Search**. | [octen.ai/platform/api-keys](https://octen.ai/platform/api-keys) · [docs](https://docs.octen.ai/overview/quickstart) |
 | `THE_NEWS_API_KEY` | The homepage trending-news widget. Without it the widget does not render; nothing else changes. | [thenewsapi.com](https://www.thenewsapi.com/) |
 
@@ -130,7 +130,7 @@ At least one model provider is needed for the agent to answer.
 
 | Variable | Enables | Where to get it |
 | --- | --- | --- |
-| `SCRAPER_URL` / `SCRAPER_API_KEY` | Points extraction at a self-hosted scraper Worker instead of the default. Both optional. | Your own deployment of `packages/render-url-to-html`. |
+| `SCRAPER_URL` / `SCRAPER_API_KEY` | Points extraction at a self-hosted scraper Worker instead of the default. Both optional. | Your own deployment of `packages/render/render-url-to-html`. |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Uploads over R2's S3-compatible API, used only when the native `R2` binding is unavailable (that is, outside Workers). On Workers the binding handles it and none of these are needed. | [Cloudflare dashboard](https://dash.cloudflare.com) → R2 → **Manage R2 API Tokens** (Object Read & Write); the account ID is in any zone's sidebar. |
 | `R2_UPLOADS_BUCKET` | A bucket other than `qwksearch-uploads`. | The name you created. |
 | `DATABASE_URL` | A libSQL/SQLite file outside Workers. Defaults to `file:./data/qwksearch.db`. On Workers the `DB` binding is used instead. | — |

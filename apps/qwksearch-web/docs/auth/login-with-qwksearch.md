@@ -159,4 +159,4 @@ per-user shareable credentials. Partners use QwkSearch models through
 - `lib/auth/connect-scopes.ts` — scope catalog
 - `lib/auth/connect-grants.ts` — partner keys
 - `app/connect/page.tsx` — consent UI
-- `packages/research-agent-ui` — embed client
+- `packages/ui/research-agent-ui` — embed client

@@ -656,7 +656,7 @@ Reproduce today's chat-mode behavior on the engine and record each gap:
 ## Phase 3 — REASON docs inside the engine
 
 - ⬜ **3.1** Consume `react-reason-editor` + `react-reason-editor-sidebar` from
-  npm in the pnpm workspace (source of truth stays `packages/reason-editor`) and
+  npm in the pnpm workspace (source of truth stays `packages/ui/reason-editor`) and
   mount the shell in `src/features/QwkSearch/Docs`, replacing the plain editor.
 - ⬜ **3.2** Point its sync hook at `/api/doc/documents` — already served by the
   same Worker against the same D1 `documents` table, so documents carry over with
@@ -720,7 +720,7 @@ Blocked on the LobeHub Community License answer, recorded in
     without a `.js` extension, which Node's ESM resolver rejects — Vite/rolldown
     resolve it, so the Worker build is fine, but the package cannot be loaded by
     plain Node. Fixed at source in
-    `packages/extract-webpage/src/html-to-content/html-utils.ts`; the fix reaches
+    `packages/extract/extract-webpage/src/html-to-content/html-utils.ts`; the fix reaches
     the engine on the next `npm publish` of that package.
   - ⬜ OIDC (`/oidc/*` returns 501) — blocks CLI and desktop sign-in.
   - ⬜ SEO strings in the HTML shell are English-only (`worker/shims/serverTranslation.ts`).
@@ -989,7 +989,7 @@ on a `apps/qwk-in-lobe` change:
 - **The repo-wide install outage is fixed by handing the SDK transport back to
   fetch.** `bun install --frozen-lockfile` could not resolve two
   specifiers #422 (`d81427c7`) introduced in
-  `packages/qwksearch-api-client/package.json`, because neither version was
+  `packages/platform/qwksearch-api-client/package.json`, because neither version was
   ever published:
 
   | Specifier | Latest actually on npm |
@@ -1020,7 +1020,7 @@ on a `apps/qwk-in-lobe` change:
   `bun install` once `api2client@1.0.1` and `grab-url@1.6.23` are on npm —
   check with `npm view api2client version` before trying.
 - **One job now installs `apps/qwk-in-lobe`, and only one.** The root `workspaces`
-  are `packages/*`, `packages/render-url-to-html/*` and `apps/*`;
+  are `packages/*`, `packages/render/render-url-to-html/*` and `apps/*`;
   `apps/qwk-in-lobe` is a separate pnpm workspace outside that graph, so every
   other workflow — Coverage, API, Lockfile, npm-publish — installs with bun at
   the repo root and cannot see it. `LobeHub Engine`
@@ -1049,11 +1049,11 @@ on a `apps/qwk-in-lobe` change:
   | `search-web-api` | Three separate faults: an autocomplete *example* was named `*.test.ts` and Vitest fails a test file that declares no suite; the mocked-fetch dispatcher matched `search.yahoo.com/search` before `news.search.yahoo.com/search`, so `yahoo_news` parsed the general-search page; and four suites call the live engines, whose rate limits decided the job. |
 
   Live-network suites are now opt-in behind `RUN_LIVE_TESTS=1`
-  (`bun run test:live` in `packages/search-web-api`), so what gates CI is the
+  (`bun run test:live` in `packages/search/search-web-api`), so what gates CI is the
   mocked `sources-unit.test.ts` that covers the same engines deterministically.
   `search-web-api` was also the only package whose coverage reporters omitted
   `lcov`, which is why its Codecov upload had always logged
-  `not_found_files: packages/search-web-api/coverage/lcov.info`.
+  `not_found_files: packages/search/search-web-api/coverage/lcov.info`.
 
   **Do not treat the list as permanently fixed**: read the same job on your own
   base commit before treating a failure as yours, or you will wave through a

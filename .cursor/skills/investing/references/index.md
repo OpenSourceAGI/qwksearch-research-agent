@@ -84,5 +84,5 @@ console.log(signal.action); // "BUY" | "SELL" | "HOLD"
 ## Where it comes from
 
 The package is maintained in the
-[`qwksearch-research-agent`](https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/investing)
+[`qwksearch-research-agent`](https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/finance/investing)
 monorepo and vendored from `ai-broker-investing-agent`.

@@ -1,11 +1,11 @@
 ---
 name: html-renderer-api
-description: Guide to html-renderer-api (packages/html-renderer-api), the Cloudflare Worker page-rendering service — the /api/render, /api/login and /api/fetch routes, Bearer/query/body authentication against SCRAPER_API_KEY, the BrowserDurableObject browser pool with per-sessionId cookie persistence, Cloudflare-challenge bypass and 2captcha, resource blocking, and the Swagger/OpenAPI surface. Use when a JS-heavy or bot-protected page must be rendered, when the MCP render tool or research-agent-ui's scraper returns 401/404, when scraping content behind a login, or when deploying or configuring the worker.
+description: Guide to html-renderer-api (packages/render/html-renderer-api), the Cloudflare Worker page-rendering service — the /api/render, /api/login and /api/fetch routes, Bearer/query/body authentication against SCRAPER_API_KEY, the BrowserDurableObject browser pool with per-sessionId cookie persistence, Cloudflare-challenge bypass and 2captcha, resource blocking, and the Swagger/OpenAPI surface. Use when a JS-heavy or bot-protected page must be rendered, when the MCP render tool or research-agent-ui's scraper returns 401/404, when scraping content behind a login, or when deploying or configuring the worker.
 ---
 
 # Working With html-renderer-api
 
-`packages/html-renderer-api` is a **Cloudflare Worker**, not a library: `@cloudflare/puppeteer`
+`packages/render/html-renderer-api` is a **Cloudflare Worker**, not a library: `@cloudflare/puppeteer`
 driving Cloudflare Browser Rendering, with a Durable Object holding the browser and the
 cookie jar. This is the service behind `render_page_with_javascript` in the MCP server
 and behind `SCRAPER_URL` in the app (default deployment

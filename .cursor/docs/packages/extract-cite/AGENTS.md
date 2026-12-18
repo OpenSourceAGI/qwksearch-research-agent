@@ -25,5 +25,5 @@ built — rebuild after editing, because `extract-webpage` consumes `dist`.
   for the site's strict `tsc`: update it with the types.
 
 ```bash
-cd packages/extract-cite && bun run test
+cd packages/extract/extract-cite && bun run test
 ```

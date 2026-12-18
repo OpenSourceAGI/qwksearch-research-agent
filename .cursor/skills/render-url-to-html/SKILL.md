@@ -1,12 +1,12 @@
 ---
 name: render-url-to-html
-description: Guide to render-url-to-html (packages/render-url-to-html), the two self-hosted page-rendering services — scraper-puppeteer, a Dockerised Koa proxy running puppeteer-extra with the stealth plugin to get past Cloudflare bot checks, and scraper-jsdom, a JSDOM-based scraper with scripted automation steps and a Next.js demo. Use when extract-webpage's plain fetch gets a bot-check interstitial, when a JS-rendered page comes back empty, when choosing between the JSDOM, Puppeteer and Cloudflare rendering paths, or when running either service in Docker.
+description: Guide to render-url-to-html (packages/render/render-url-to-html), the two self-hosted page-rendering services — scraper-puppeteer, a Dockerised Koa proxy running puppeteer-extra with the stealth plugin to get past Cloudflare bot checks, and scraper-jsdom, a JSDOM-based scraper with scripted automation steps and a Next.js demo. Use when extract-webpage's plain fetch gets a bot-check interstitial, when a JS-rendered page comes back empty, when choosing between the JSDOM, Puppeteer and Cloudflare rendering paths, or when running either service in Docker.
 ---
 
 # Working With render-url-to-html
 
-`packages/render-url-to-html` is a folder of **two independent workspaces**, not one
-package (the root `package.json` globs `packages/render-url-to-html/*`). Neither is
+`packages/render/render-url-to-html` is a folder of **two independent workspaces**, not one
+package (the root `package.json` globs `packages/render/render-url-to-html/*`). Neither is
 published to npm; both are services you run.
 
 | Directory | Package name | What it is |
@@ -35,7 +35,7 @@ rendered response back, with hop-by-hop request/response headers stripped
 
 ```bash
 docker network create caddy        # the compose file joins an *external* network
-cd packages/render-url-to-html/scraper-puppeteer && docker compose up -d --build
+cd packages/render/render-url-to-html/scraper-puppeteer && docker compose up -d --build
 ```
 
 `compose.yml` runs the scraper on `:3000` behind a caddy-docker-proxy container; the
@@ -78,5 +78,5 @@ value lands in `scriptResult`. Default UA is a desktop Chrome string, default ti
 | A `waitFor` step never resolves | The element is produced by an API call JSDOM could not make. Raise `timeout`, or use a real browser. |
 | `docker compose up` fails on a missing network | The compose file declares `caddy` as `external`. Run `docker network create caddy` first. |
 | Neither package resolves as a dependency | Both are private workspaces with no `main`/`exports` for publishing. Import from source, or run them as services. |
-| `bun install` at the root seems to skip them | They match the `packages/render-url-to-html/*` workspace glob specifically, not `packages/*`. Keep that glob if you move things. |
+| `bun install` at the root seems to skip them | They match the `packages/render/render-url-to-html/*` workspace glob specifically, not `packages/*`. Keep that glob if you move things. |
 | The `scraper-jsdom` dependency list looks enormous | Most of it belongs to the shadcn-based `demo/` Next.js app; the scraper itself only needs `jsdom`. |

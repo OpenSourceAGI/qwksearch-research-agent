@@ -100,7 +100,7 @@
 - **Editor**
   - Made **Plate** the default REASON editor engine, adding the dictation and sidebar plugins it was still missing relative to the Tiptap engine (#295).
   - Layout fixes: the editable area now fills its pane without a stray border, zoom scales layout instead of applying a post-layout transform, and the Page Settings popup renders as its own portalled panel instead of clipping under a dropdown (#288).
-  - Reconstructed the `packages/reason-editor/demo/` app — documented throughout the package's README but missing from the repo — from its pre-rename history (#280).
+  - Reconstructed the `packages/ui/reason-editor/demo/` app — documented throughout the package's README but missing from the repo — from its pre-rename history (#280).
 - **Search results**
   - Video results gained inline playback via a player dialog when a safe `iframe_src` is available, instead of always opening a new tab (#282).
   - A shared, tested `mapSearchResultToDocument` helper replaced duplicated pagination-mapping logic that had been silently dropping `img_src` from paginated Images results (#283).

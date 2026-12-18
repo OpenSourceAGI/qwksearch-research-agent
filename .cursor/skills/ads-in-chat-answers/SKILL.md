@@ -1,11 +1,11 @@
 ---
 name: ads-in-chat-answers
-description: Guide to ads-in-chat-answers (packages/ads-in-chat-answers) — sponsored placements for AI chat answers. Covers the ChatAnswerAd product carousel (Ad badge, hide/about/ask/report menu), SponsoredFollowUps ("Learn more about …" row), the keyword auction (scoreCampaign, runAuction, selectChatAds — relevance gate, relevance × bid ranking, second-price CPC, one advertiser per answer), the AdvertiserPanel with LLM keyword generation (generateKeywordPlan, parseKeywordPlan, heuristicKeywordPlan), the ads-in-chat-answers/server handler and OpenAI-compatible model adapter, and the Vercel demo in demo/. Use when adding ads to a chat UI, when an ad shows on an unrelated question or never shows, when keyword generation returns heuristic results, when the demo's /api routes 404 or fail on Vercel, or when restyling the ads.
+description: Guide to ads-in-chat-answers (packages/widgets/ads-in-chat-answers) — sponsored placements for AI chat answers. Covers the ChatAnswerAd product carousel (Ad badge, hide/about/ask/report menu), SponsoredFollowUps ("Learn more about …" row), the keyword auction (scoreCampaign, runAuction, selectChatAds — relevance gate, relevance × bid ranking, second-price CPC, one advertiser per answer), the AdvertiserPanel with LLM keyword generation (generateKeywordPlan, parseKeywordPlan, heuristicKeywordPlan), the ads-in-chat-answers/server handler and OpenAI-compatible model adapter, and the Vercel demo in demo/. Use when adding ads to a chat UI, when an ad shows on an unrelated question or never shows, when keyword generation returns heuristic results, when the demo's /api routes 404 or fail on Vercel, or when restyling the ads.
 ---
 
 # Working With ads-in-chat-answers
 
-`packages/ads-in-chat-answers`, published as **ads-in-chat-answers**. Three layers:
+`packages/widgets/ads-in-chat-answers`, published as **ads-in-chat-answers**. Three layers:
 
 | Layer | File | What it does |
 | --- | --- | --- |
@@ -54,6 +54,6 @@ tried and did not follow imports outside the demo directory.
 | Two Reacts / hooks error in demo | `dedupe` removed from `demo/vite.config.js` | Keep `resolve.dedupe` |
 
 ```bash
-cd packages/ads-in-chat-answers && bun run test
-cd packages/ads-in-chat-answers/demo && bun install && bun run build
+cd packages/widgets/ads-in-chat-answers && bun run test
+cd packages/widgets/ads-in-chat-answers/demo && bun install && bun run build
 ```

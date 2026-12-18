@@ -1,11 +1,11 @@
 ---
 name: extract-pdf
-description: Guide to extract-pdf (packages/extract-pdf), the PDF-to-structured-HTML converter — convertPDFToHTML() and its two independent switches, `method` (ts-block-algorithm / liteparse / liteparse-wasm) and `processor` (frontend / hybrid / docling / a processor URL), the Granite Docling OCR path and its optional dependencies, the page-scan heuristics, and the bundled Hono OCR server. Use when a PDF converts to empty or mangled HTML, when headings/lists/code blocks come out wrong, when scanned or table-heavy pages need OCR, or when the package fails to load in Cloudflare Workers or the browser.
+description: Guide to extract-pdf (packages/extract/extract-pdf), the PDF-to-structured-HTML converter — convertPDFToHTML() and its two independent switches, `method` (ts-block-algorithm / liteparse / liteparse-wasm) and `processor` (frontend / hybrid / docling / a processor URL), the Granite Docling OCR path and its optional dependencies, the page-scan heuristics, and the bundled Hono OCR server. Use when a PDF converts to empty or mangled HTML, when headings/lists/code blocks come out wrong, when scanned or table-heavy pages need OCR, or when the package fails to load in Cloudflare Workers or the browser.
 ---
 
 # Working With extract-pdf
 
-`packages/extract-pdf`, published as **extract-pdf**. Converts a PDF URL or buffer into
+`packages/extract/extract-pdf`, published as **extract-pdf**. Converts a PDF URL or buffer into
 HTML with real structure — headings inferred from text-height statistics, lists,
 footnotes linked to their anchors, code and quote blocks, repeated headers removed, and
 each page number preserved in an invisible `<i>`. Slim by default: PDF.js is loaded at
