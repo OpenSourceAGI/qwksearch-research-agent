@@ -281,7 +281,15 @@ export default function AdminBlogEditPage() {
             value={tags}
             onChange={(e) => setTags(e.target.value)}
           />
-          <p className="text-[11px] text-gray-500">Comma-separated. Normalized to kebab-case.</p>
+          <p className="text-[11px] text-gray-500">
+            Comma-separated. Normalized to kebab-case. Include{" "}
+            <code className="rounded bg-gray-100 px-1 dark:bg-gray-900">paper</code> to use the
+            Parallel-style paper-release layout (rails, Human/Machine toggle). Seed slug{" "}
+            <code className="rounded bg-gray-100 px-1 dark:bg-gray-900">
+              qwk-citecomp-deep-research
+            </code>{" "}
+            also loads the demo benchmark figure.
+          </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">

@@ -50,8 +50,9 @@ export default async function BlogIndexPage({ searchParams }: Props) {
     <BlogShell crumbs={crumbs} tags={tags} activeTag={tag}>
       {loadError ? (
         <p className="mx-auto max-w-5xl rounded-xl border border-border bg-secondary/40 px-4 py-3 text-sm text-muted-foreground">
-          Blog posts are temporarily unavailable. Apply migration{" "}
-          <code className="rounded bg-secondary px-1 text-xs">0017_add_blog_posts</code> if this
+          Blog posts are temporarily unavailable. Apply migrations{" "}
+          <code className="rounded bg-secondary px-1 text-xs">0017_add_blog_posts</code> /{" "}
+          <code className="rounded bg-secondary px-1 text-xs">0018_seed_paper_release</code> if this
           is a fresh database.
         </p>
       ) : posts.length === 0 && !q && !tag ? (

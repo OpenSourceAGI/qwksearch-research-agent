@@ -40,12 +40,20 @@ export function BlogIndex({
     <div className="mx-auto max-w-5xl">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-xl">
-          <p className="mb-2 text-sm font-medium text-muted-foreground">Blog posts</p>
+          <p className="mb-2 text-sm font-medium text-muted-foreground">
+            {tag === "paper" ? "Paper releases" : "Blog posts"}
+          </p>
           <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            {tag ? `Topic: ${tag}` : "Latest articles"}
+            {tag === "paper"
+              ? "Research papers & benchmarks"
+              : tag
+                ? `Topic: ${tag}`
+                : "Latest articles"}
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Product updates, research notes, and how we build the research agent.
+            {tag === "paper"
+              ? "Corporate paper-release posts with rails layout, figures, and Human/Machine reading modes."
+              : "Product updates, research notes, and how we build the research agent."}
           </p>
         </div>
 
