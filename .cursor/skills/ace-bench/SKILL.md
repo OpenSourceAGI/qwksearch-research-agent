@@ -1,20 +1,20 @@
 ---
 name: ace-bench
-description: Guide to ace-bench (packages/ace-bench), the ACE-BENCH Article & Cite Extraction Benchmark — 50 Vitest fixtures for webpage, PDF and YouTube extraction plus QwkSearch cite search, plus research/queries benchmarking over Quora+science corpora (random-100 sampling, test/checked prompts). Fixture-backed CI mocks and ACE_BENCH_LIVE hooks. Use when adding extraction regression fixtures, research query bench cases, debugging cite/content/research soft matchers, wiring live agentSearch tests, or documenting extract.js.org ACE-BENCH pages.
+description: Guide to ace-bench (packages/extract/ace-bench), the ACE-BENCH Article & Cite Extraction Benchmark — 50 Vitest fixtures for webpage, PDF and YouTube extraction plus QwkSearch cite search, plus research/queries benchmarking over Quora+science corpora (random-100 sampling, test/checked prompts). Fixture-backed CI mocks and ACE_BENCH_LIVE hooks. Use when adding extraction regression fixtures, research query bench cases, debugging cite/content/research soft matchers, wiring live agentSearch tests, or documenting extract.js.org ACE-BENCH pages.
 ---
 
 # Working With ACE-BENCH
 
-`packages/ace-bench`, published as **ace-bench**. Vitest framework + catalog for
+`packages/extract/ace-bench`, published as **ace-bench**. Vitest framework + catalog for
 article and cite extraction quality across `extract-webpage`, `extract-pdf`,
 `extract-youtube` and QwkSearch `agentSearch`, plus a **research / queries**
 section over large question corpora. Docs on extract.js.org:
-`packages/extract-pdf/site/content/docs/ace-bench/`.
+`packages/extract/extract-pdf/site/content/docs/ace-bench/`.
 
 ## Setup
 
 ```bash
-cd packages/ace-bench
+cd packages/extract/ace-bench
 bun run test          # extraction fixtures + research sample, offline
 bun run test:live     # ACE_BENCH_LIVE=1
 bun run generate:fixtures
@@ -65,7 +65,7 @@ source snapshots. Research corpora are the JSON files under
 - Corpus: `quora-queries-15k.json` (15 000) + `science-queries-10k.json` (9 563)
 - Each run: Fisher–Yates sample of **100** → test prompt + checked prompt →
   assert top hits (`minResults`, title/url, query-token overlap)
-- Docs: `packages/extract-pdf/site/content/docs/ace-bench/research-queries.mdx`
+- Docs: `packages/extract/extract-pdf/site/content/docs/ace-bench/research-queries.mdx`
 
 ## Troubleshooting
 
@@ -76,4 +76,4 @@ source snapshots. Research corpora are the JSON files under
 | Live cite-search / research empty / 401 | Missing API key or wrong `NEXT_PUBLIC_BASE_URL` |
 | Research sample not reproducible | Set `seed` or `ACE_BENCH_RESEARCH_SEED` |
 | Root `bun run test` skips ace-bench | Package must stay listed in root `vitest.config.ts` `projects` |
-| Docs page missing on extract.js.org | Add MDX + `meta.json` under `packages/extract-pdf/site/content/docs/ace-bench/` and the root docs `meta.json` fold |
+| Docs page missing on extract.js.org | Add MDX + `meta.json` under `packages/extract/extract-pdf/site/content/docs/ace-bench/` and the root docs `meta.json` fold |

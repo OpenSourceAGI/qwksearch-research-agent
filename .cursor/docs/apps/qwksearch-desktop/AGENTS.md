@@ -20,4 +20,4 @@ popup window all live in **`src-tauri/`**. Looking for them in the SvelteKit
 - Per-OS behaviour genuinely differs (permissions for reading selected text on
   macOS, tray semantics on Linux). A green build on one platform says nothing
   about the others.
-- It renders `packages/research-agent-ui`, so a change there ships here too.
+- It renders `packages/ui/research-agent-ui`, so a change there ships here too.

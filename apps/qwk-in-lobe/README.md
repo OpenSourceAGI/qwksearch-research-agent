@@ -198,7 +198,7 @@ D1 also holds the **QwkSearch-specific tables** (`articleCache`, `articleQA`, `f
   document its route returns, and fails if the client's restated types fall behind.
 - **The legacy settings map** (`src/features/Settings/qwksearch/legacySettingsMap.ts`): not a
   feature — a migration artifact with a test. It carries all nine sections of the old
-  qwksearch.com settings surface (`packages/research-agent-ui/src/settings/sections.json`) and all
+  qwksearch.com settings surface (`packages/ui/research-agent-ui/src/settings/sections.json`) and all
   22 fields of its flat "Search Settings" list, each with what stores it today, the engine tabs
   that take it over, and what is still missing before the old surface can be deleted.
   `retirementBlockers()` returns the sections that are not covered yet — nine of nine today — so
@@ -577,6 +577,6 @@ Everything under `worker/`, `src/features/QwkSearch/`, `src/features/Settings/ex
 - **SEO strings** in the HTML shell are English-only on Workers (`worker/shims/serverTranslation.ts`);
   the SPA itself is fully localized.
 - **Sharp / native image processing** is unavailable; avatar processing falls back to the original image.
-- The REASON editor (the repo-root `packages/reason-editor`) is not embedded; Docs uses LobeHub's Markdown
+- The REASON editor (the repo-root `packages/ui/reason-editor`) is not embedded; Docs uses LobeHub's Markdown
   renderer with a plain editor. The D1 `documents` table and API are shared, so the REASON UI can
   be mounted on the same data later.

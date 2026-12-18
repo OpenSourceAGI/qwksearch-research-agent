@@ -41,5 +41,5 @@ program), the homepage **Learn** widget, and an LLM planner. Not yet published.
   (`estimateBasis`). Progress is measured by time, not item count.
 
 ```bash
-cd packages/education-playlists && bun run test
+cd packages/widgets/education-playlists && bun run test
 ```

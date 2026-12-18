@@ -48,7 +48,7 @@ export type FeatureTab = {
   features: Feature[];
 };
 
-/** Real engine names from `packages/search-web-api/src/sources`. */
+/** Real engine names from `packages/search/search-web-api/src/sources`. */
 export const ENGINE_NAMES = [
   "Google",
   "Bing",

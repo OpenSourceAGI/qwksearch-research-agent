@@ -47,5 +47,5 @@ live demo and Storybook as one Worker) has its own note in
 This package is also a **coverage-build dependency** in CI.
 
 ```bash
-cd packages/extract-youtube && bun run test
+cd packages/extract/extract-youtube && bun run test
 ```

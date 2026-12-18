@@ -1,0 +1,73 @@
+---
+title: "Search API quickstart"
+description: "Run a meta-search across QwkSearch engines and inspect the request in the playground."
+icon: "Search"
+---
+
+QwkSearch Search fans a query out through SearXNG / configured engines and
+returns ranked results. Use the interactive playground to learn the request
+shape, then call the same path from code.
+
+## Try it in the playground
+
+Open **[/play/search](/play/search)**. Edit the form — the **Machine** pane
+shows the live `POST /api/play/search` JSON. Hit **Run Search** and switch to
+**Human** for the result list.
+
+Surfaces map to SearXNG categories:
+
+| Playground | Category |
+|---|---|
+| Web | `general` |
+| Images | `images` |
+| News | `news` |
+| Academic | `science` |
+
+Modes: **Fast** / **Balanced** stay private-first; **Deep** enables public
+instance fan-out.
+
+## curl
+
+```bash
+curl -X POST https://qwksearch.com/api/play/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "latest LLM coding benchmarks SWE-bench",
+    "category": "general",
+    "mode": "fast"
+  }'
+```
+
+Or call the underlying agent search:
+
+```bash
+curl "https://qwksearch.com/api/agent/search?q=SWE-bench&cat=general&page=1"
+```
+
+## TypeScript client
+
+```ts
+import { playSearch, agentSearch } from 'qwksearch-api-client';
+
+const { data } = await playSearch({
+  body: {
+    query: 'AI chip startups funding',
+    category: 'news',
+    mode: 'balanced',
+    domains: ['techcrunch.com'],
+  },
+});
+```
+
+## Auth
+
+Requests work signed-out with guest rate limits. For higher limits and account
+models, send `Authorization: Bearer <your-api-key>` from
+**Settings → Account**.
+
+## Next
+
+- [Search best practices](/docs/search-best-practices)
+- [Product Search guide](/docs/search)
+- [Rate limits](/docs/rate-limits)
+- [Choose an API](/docs/choose-an-api)

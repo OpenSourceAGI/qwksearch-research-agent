@@ -1,11 +1,11 @@
 ---
 name: language-model-training
-description: Guide to language-model-training (packages/language-model-training), the from-scratch GPT-on-Tinygrad training package — the three run modes (local demo, full Wikipedia pipeline via aria2c + dumpster-dive + MongoDB, FastAPI control API), the `wikipedia` package's core/ingestion/data/architecture/runtime/inference/analysis/orchestration modules, the Vast.ai GPU rental backend and its env vars, the Next.js dashboard, and the Cloudflare Containers capacity limits. Use when running or debugging training, when a job dies on memory or a missing tool, when wiring the dashboard to the control API, or when the README's paths don't match the tree.
+description: Guide to language-model-training (packages/agents/language-model-training), the from-scratch GPT-on-Tinygrad training package — the three run modes (local demo, full Wikipedia pipeline via aria2c + dumpster-dive + MongoDB, FastAPI control API), the `wikipedia` package's core/ingestion/data/architecture/runtime/inference/analysis/orchestration modules, the Vast.ai GPU rental backend and its env vars, the Next.js dashboard, and the Cloudflare Containers capacity limits. Use when running or debugging training, when a job dies on memory or a missing tool, when wiring the dashboard to the control API, or when the README's paths don't match the tree.
 ---
 
 # Working With language-model-training
 
-`packages/language-model-training` is **Python**, not part of the JS workspace: no
+`packages/agents/language-model-training` is **Python**, not part of the JS workspace: no
 `package.json`, its own `pyproject.toml` / `requirements.txt` / `pytest.ini`, and
 deliberately absent from the root Vitest projects. A GPT-style decoder-only transformer
 built on [Tinygrad](https://github.com/tinygrad/tinygrad), trained end to end on real

@@ -1,11 +1,11 @@
 ---
 name: wallpaper-art
-description: Guide to wallpaper-art (packages/wallpaper-art) — the QwkSearch homepage Imgur wallpaper catalog (stills, GIFs, videos), list/filter/randomize helpers including polar/polaroid variants, homepage-matching rotation defaults, the WallpaperStage React preview, and the Vite demo. Use when adding or classifying homepage backgrounds, wiring a wallpaper picker, or changing how backgrounds are randomized.
+description: Guide to wallpaper-art (packages/widgets/wallpaper-art) — the QwkSearch homepage Imgur wallpaper catalog (stills, GIFs, videos), list/filter/randomize helpers including polar/polaroid variants, homepage-matching rotation defaults, the WallpaperStage React preview, and the Vite demo. Use when adding or classifying homepage backgrounds, wiring a wallpaper picker, or changing how backgrounds are randomized.
 ---
 
 # Working With wallpaper-art
 
-`packages/wallpaper-art`. Pure catalog + helpers; optional React `WallpaperStage`.
+`packages/widgets/wallpaper-art`. Pure catalog + helpers; optional React `WallpaperStage`.
 Source of the asset list is the homepage Imgur set historically kept in
 `research-agent-ui` `background-art.ts`.
 

@@ -28,6 +28,6 @@ owner's call.
   its own fetcher when requests must go through a configured client.
 
 ```bash
-cd packages/search-autocomplete && bun run test
+cd packages/search/search-autocomplete && bun run test
 bun run benchmark            # needs outbound network to the suggest APIs
 ```

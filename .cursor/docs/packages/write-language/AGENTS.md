@@ -33,5 +33,5 @@ That is the whole contract, and it is easy to erode:
   reorders them.
 
 ```bash
-cd packages/write-language && bun run test
+cd packages/agents/write-language && bun run test
 ```

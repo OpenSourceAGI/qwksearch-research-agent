@@ -8,21 +8,35 @@ of the five things below.
 Declared in the root `package.json`:
 
 ```
-packages/*
-packages/render-url-to-html/*     # the two scrapers are their own workspaces
+packages/search/*                       # (and extract|render|agents|ui|widgets|finance|platform)
+packages/render/render-url-to-html/*    # the two scrapers are their own workspaces
 apps/qwk-vscode-ext
 apps/qwksearch-desktop
 apps/qwksearch-browser-ext
 apps/qwksearch-web
-packages/extract-youtube/site   # extract-youtube's docs + live demo + Storybook (one Worker)
-packages/extract-pdf/site       # extract-pdf + extract-webpage docs + live demo (one Worker)
+packages/extract/extract-youtube/site   # extract-youtube's docs + live demo + Storybook (one Worker)
+packages/extract/extract-pdf/site       # extract-pdf + extract-webpage docs + live demo (one Worker)
+packages/search/domain-rank/site
 ```
+
+Category globs are listed by name (not `packages/*/*`) so flat compatibility
+symlinks at `packages/<name>` are not mistaken for a second workspace copy.
+
+Packages are grouped under category folders that mirror `packages/readme.md`:
+`search/`, `extract/`, `render/`, `agents/`, `ui/`, `widgets/`, `finance/`,
+`platform/`. Put a new library in the matching category.
+
+Flat `packages/<name>` paths are compatibility **symlinks** into the category
+tree (for Vercel Root Directory settings that still use the old path). Workspace
+globs list those category folders explicitly so the symlinks are not installed
+twice.
 
 The apps are listed one by one rather than globbed as `apps/*`, so that a root
 `bun install` cannot walk into `apps/qwk-in-lobe`. A new app is a new line here.
 
 A package's `site/` is its docs site and live demo as one Cloudflare Worker.
-`packages/*` does not reach two levels down, so each `site/` is listed too.
+`packages/*/*` does not reach three levels down, so each `site/` (and the
+scraper workspaces) is listed too.
 
 Not covered by that list, and deliberately separate:
 
@@ -39,7 +53,7 @@ bun run dev:editor             # the REASON editor standalone
 bun run build                  # turbo build, whole graph
 bun run test                   # vitest, root config
 bun run test:report            # vitest + HTML reporter into coverage/html
-cd packages/<name> && bun run test
+cd packages/<category>/<name> && bun run test
 ```
 
 `turbo.json` is small on purpose: `build` depends on `^build` and caches
@@ -49,8 +63,8 @@ cd packages/<name> && bun run test
 ## The `dist` trap — read this before debugging a "stale" edit
 
 **Sibling packages are consumed as built `dist/`, not as live source.** Edit
-`packages/foo`, run the web app, see no change: nothing is broken, `foo` was not
-rebuilt.
+`packages/<category>/foo`, run the web app, see no change: nothing is broken,
+`foo` was not rebuilt.
 
 ```bash
 bun run build --filter=<name>            # rebuild the one package
@@ -98,13 +112,15 @@ pnpm workspace and is ignored by root Codecov.
 
 ## Adding a package — checklist
 
-1. `packages/<name>/package.json` (match a sibling's field order and license).
+1. `packages/<category>/<name>/package.json` (match a sibling's field order and
+   license; set `repository.directory` to the new path).
 2. Its own `vitest.config.ts`, registered in the root `vitest.config.ts`.
 3. A matrix row in `.github/workflows/test-coverage.yml`.
 4. `.cursor/skills/<name>/SKILL.md`, plus rows in `.cursor/skills/README.md` and in
    `.cursor/skills/qwksearch-monorepo/SKILL.md`.
 5. Optional agent note at `.cursor/docs/packages/<name>/AGENTS.md`.
-6. A bullet in the root `README.md` package list.
+6. A bullet in `packages/readme.md` (and the root `README.md` package list when
+   the package is user-facing).
 7. Run `bun install` and commit the `bun.lock` diff.
 
 ## Lockfile

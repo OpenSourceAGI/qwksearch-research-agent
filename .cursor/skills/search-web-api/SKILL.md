@@ -1,11 +1,11 @@
 ---
 name: search-web-api
-description: Guide to search-web-api (packages/search-web-api), the 71-adapter meta-search engine — the Search class, engine and category selection, the ResultContainer dedupe/scoring model, per-engine health tracking, the autocomplete backends, the Tavily and public-SearXNG fallbacks, and the Hono demo server with Scalar docs. Use when adding a search engine adapter, when an engine silently returns nothing or gets skipped, when result ordering or dedupe looks wrong, or when wiring search into an agent, a Worker, or the MCP server.
+description: Guide to search-web-api (packages/search/search-web-api), the 71-adapter meta-search engine — the Search class, engine and category selection, the ResultContainer dedupe/scoring model, per-engine health tracking, the autocomplete backends, the Tavily and public-SearXNG fallbacks, and the Hono demo server with Scalar docs. Use when adding a search engine adapter, when an engine silently returns nothing or gets skipped, when result ordering or dedupe looks wrong, or when wiring search into an agent, a Worker, or the MCP server.
 ---
 
 # Working With search-web-api
 
-`packages/search-web-api`, published as **search-web-api**. Queries many engines in
+`packages/search/search-web-api`, published as **search-web-api**. Queries many engines in
 parallel, merges duplicates, and returns one ranked list. Engine list, category table
 and result shapes: [API.md](API.md).
 

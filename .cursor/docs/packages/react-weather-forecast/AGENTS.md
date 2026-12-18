@@ -1,4 +1,4 @@
-# AGENTS.md — `use-weather-forecast` (`packages/react-weather-forecast`)
+# AGENTS.md — `use-weather-forecast` (`packages/widgets/react-weather-forecast`)
 
 **npm name:** `use-weather-forecast`. **Read
 [`skills/weather-forecast`](../../../skills/weather-forecast/SKILL.md)
@@ -44,14 +44,14 @@ Published.
 
 
 ```bash
-cd packages/react-weather-forecast && bun run test
+cd packages/widgets/react-weather-forecast && bun run test
 ```
 
 ## The site (`site/`)
 
 Docs (Fumadocs), the `/demo` playground and Storybook (`/storybook/`) as one
-plain Next.js app on **Vercel** (root directory `packages/react-weather-forecast/site`).
-Read [`site/README.md`](../../../../packages/react-weather-forecast/site/README.md).
+plain Next.js app on **Vercel** (root directory `packages/widgets/react-weather-forecast/site`).
+Read [`site/README.md`](../../../../packages/widgets/react-weather-forecast/site/README.md).
 
 - It installs `use-weather-forecast` **from npm**, and is not a Bun workspace;
   install with `./install-vercel-deps.sh`. A package change shows up there only

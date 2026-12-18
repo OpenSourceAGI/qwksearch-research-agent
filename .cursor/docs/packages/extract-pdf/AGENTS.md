@@ -26,5 +26,5 @@ documents. Published; built.
   packages the coverage jobs build first.
 
 ```bash
-cd packages/extract-pdf && bun run test
+cd packages/extract/extract-pdf && bun run test
 ```

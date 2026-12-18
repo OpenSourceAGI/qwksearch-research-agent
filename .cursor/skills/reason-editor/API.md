@@ -1,6 +1,6 @@
 # react-reason-editor API Reference
 
-Package name **`react-reason-editor`**; directory `packages/reason-editor`.
+Package name **`react-reason-editor`**; directory `packages/ui/reason-editor`.
 
 ## Subpath exports
 

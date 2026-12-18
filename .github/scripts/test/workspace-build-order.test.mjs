@@ -97,21 +97,19 @@ describe('workspaceBuildOrder', () => {
 });
 
 describe('this workspace', () => {
-  // The regression: publishing walked `packages/*​/` alphabetically, so
+  // The regression: publishing walked package folders alphabetically, so
   // research-agent-ui was built before shadcn-app-dock, trending-news-api and
   // use-voice-control, and tsc could not resolve their type declarations.
   it('places every package after its local dependencies', () => {
-    const order = workspaceBuildOrder(path.join(repoRoot, 'packages')).map(
-      (dir) => path.basename(dir.replace(/\/$/, '')),
+    const packagesRoot = path.join(repoRoot, 'packages');
+    const order = workspaceBuildOrder(packagesRoot).map((dir) =>
+      path.relative(packagesRoot, path.normalize(dir).replace(/[\\/]+$/, '')),
     );
     const graph = localDependencyGraph(
       order.map((dir) => ({
         dir,
         pkg: JSON.parse(
-          fs.readFileSync(
-            path.join(repoRoot, 'packages', dir, 'package.json'),
-            'utf8',
-          ),
+          fs.readFileSync(path.join(packagesRoot, dir, 'package.json'), 'utf8'),
         ),
       })),
     );
@@ -127,8 +125,10 @@ describe('this workspace', () => {
   });
 
   it('builds research-agent-ui after the siblings whose types it imports', () => {
-    const order = workspaceBuildOrder(path.join(repoRoot, 'packages'));
-    const at = (dir) => order.indexOf(`${repoRoot}/packages/${dir}/`);
+    const packagesRoot = path.join(repoRoot, 'packages');
+    const order = workspaceBuildOrder(packagesRoot);
+    const at = (name) =>
+      order.findIndex((dir) => path.basename(dir.replace(/[\\/]+$/, '')) === name);
 
     for (const sibling of [
       'shadcn-app-dock',

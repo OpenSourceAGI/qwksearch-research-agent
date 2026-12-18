@@ -16,5 +16,5 @@ A prop-driven, macOS-style category dock with magnification. Published.
   a hovering pointer excludes people and breaks on touch.
 
 ```bash
-cd packages/shadcn-app-dock && bun run test
+cd packages/ui/shadcn-app-dock && bun run test
 ```

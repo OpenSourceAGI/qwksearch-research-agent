@@ -1,4 +1,4 @@
-# Dedicated Cloudflare Workers deploy for packages/notebooklm-api-client.
+# Dedicated Cloudflare Workers deploy for packages/render/notebooklm-api-client.
 # Sibling to cloudflare-workers-deploy.yml (apps/*); this package is a
 # standalone Worker + Container demo, not bundled into qwksearch-web.
 name: Deploy notebooklm-api-demo Worker
@@ -8,7 +8,7 @@ on:
     branches:
       - master
     paths:
-      - "packages/notebooklm-api-client/**"
+      - "packages/render/notebooklm-api-client/**"
       - ".github/workflows/notebooklm-api-demo-deploy.yml"
   workflow_dispatch:
 
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: packages/notebooklm-api-client
+        working-directory: packages/render/notebooklm-api-client
 
     steps:
       - name: Check out repository

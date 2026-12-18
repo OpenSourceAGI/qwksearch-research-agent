@@ -15,7 +15,7 @@ only**.
 
 ## Running it locally
 
-From this package (`packages/research-agent-ui`):
+From this package (`packages/ui/research-agent-ui`):
 
 ```bash
 # install workspace deps once, from the repo root
@@ -210,7 +210,7 @@ jobs:
       - run: pnpm --filter research-agent-ui build-storybook
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: packages/research-agent-ui/storybook-static
+          path: packages/ui/research-agent-ui/storybook-static
       - id: deploy
         uses: actions/deploy-pages@v4
 ```
@@ -240,7 +240,7 @@ npx wrangler pages deploy storybook-static --project-name qwksearch-storybook
 
 Or, in the Cloudflare Pages dashboard, set **Build command** to
 `pnpm --filter research-agent-ui build-storybook` and **Output directory** to
-`packages/research-agent-ui/storybook-static`.
+`packages/ui/research-agent-ui/storybook-static`.
 
 ### Vercel / Netlify
 
@@ -253,7 +253,7 @@ npx vercel deploy storybook-static --prod
 
 For Netlify, set the build command to
 `pnpm --filter research-agent-ui build-storybook` and the publish directory to
-`packages/research-agent-ui/storybook-static`.
+`packages/ui/research-agent-ui/storybook-static`.
 
 ---
 

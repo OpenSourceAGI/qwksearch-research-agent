@@ -53,7 +53,7 @@ export interface LegacySection {
    * legacy section. Empty exactly when `status` is `covered`.
    */
   gaps: string[];
-  /** `key` in `packages/research-agent-ui/src/settings/sections.json`. */
+  /** `key` in `packages/ui/research-agent-ui/src/settings/sections.json`. */
   key: string;
   /** The component that renders it today, repo-root-relative. */
   legacyComponent: string;
@@ -172,7 +172,7 @@ export const LEGACY_SETTINGS_SECTIONS: readonly LegacySection[] = [
     name: 'Search Settings',
     status: 'partial',
     stores:
-      'Worker A /api/config for the five scope:"server" fields (searxngURL, proxyURL, tavilyApiKey, octenApiKey, sourceScrapeTimeout); localStorage for the other fields. Field list: packages/research-agent-ui/src/settings/search.json',
+      'Worker A /api/config for the five scope:"server" fields (searxngURL, proxyURL, tavilyApiKey, octenApiKey, sourceScrapeTimeout); localStorage for the other fields. Field list: packages/ui/research-agent-ui/src/settings/search.json',
   },
   {
     engineFeatures: [],
@@ -187,7 +187,7 @@ export const LEGACY_SETTINGS_SECTIONS: readonly LegacySection[] = [
     name: 'Cloud Storage',
     status: 'gap',
     stores:
-      'localStorage: REASON-file-sources, REASON-active-file-source (packages/research-agent-ui/src/lib/file-sources.ts)',
+      'localStorage: REASON-file-sources, REASON-active-file-source (packages/ui/research-agent-ui/src/lib/file-sources.ts)',
   },
   {
     engineFeatures: [],
@@ -215,7 +215,7 @@ export const LEGACY_SETTINGS_SECTIONS: readonly LegacySection[] = [
     name: 'Voice Settings',
     status: 'partial',
     stores:
-      'localStorage: useTTSKokoro, ttsSpeaker, voice auto-start (packages/research-agent-ui VoiceSettingsPanel)',
+      'localStorage: useTTSKokoro, ttsSpeaker, voice auto-start (packages/ui/research-agent-ui VoiceSettingsPanel)',
   },
 ];
 
@@ -235,7 +235,7 @@ export type FieldDestinationKind = 'covered' | 'gap' | 'operator' | 'shell';
 export interface LegacySearchField {
   /** The engine destination, named precisely enough to act on. */
   destination: string;
-  /** `key` in `packages/research-agent-ui/src/settings/search.json`. */
+  /** `key` in `packages/ui/research-agent-ui/src/settings/search.json`. */
   key: string;
   kind: FieldDestinationKind;
 }

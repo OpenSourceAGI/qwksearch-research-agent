@@ -7,7 +7,7 @@
  * `/api/collaboration/access` — are route handlers in this same app.
  *
  * Room names are `reason-editor:<engine>:<documentId>` and are minted by
- * `packages/reason-editor/src/docs-agent/collaboration/hocuspocus-client.ts`.
+ * `packages/ui/reason-editor/src/docs-agent/collaboration/hocuspocus-client.ts`.
  * The two must agree — the parity tests assert that they do.
  */
 

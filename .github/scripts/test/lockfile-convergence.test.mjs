@@ -17,7 +17,7 @@ import { describe, expect, it } from 'vitest';
  *     nested one, and any build that installs that package on its own (a
  *     per-directory CI root, a container that copies one package) hits the
  *     same frozen-lockfile error against a lockfile years out of date --
- *     `packages/search-web-api/bun.lock` still described a root package
+ *     `packages/search/search-web-api/bun.lock` still described a root package
  *     named "honox-searx" with dependency ranges five majors behind.
  *
  * The checks are pure file reads: no network, no bun binary, no install.
@@ -39,12 +39,13 @@ const rootLockfile = readLockfile('bun.lock');
 /**
  * A workspace entry is one of two shapes.
  *
- * A glob ending in a single `*` segment (`packages/*`,
- * `packages/render-url-to-html/*`) expands to the tracked package.json files
- * exactly one level below it. A literal directory (`apps/qwksearch-web`) names
- * one workspace on its own: the apps are listed one by one rather than globbed
- * as `apps/*` so that a root install cannot walk into `apps/qwk-in-lobe`, which
- * is a pnpm workspace with its own rules.
+ * A glob ending in a single star segment (packages category globs such as
+ * `packages/<category>/<name>`, and scraper globs under render-url-to-html)
+ * expands to the tracked package.json files exactly one level below it. A
+ * literal directory (`apps/qwksearch-web`) names one workspace on its own: the
+ * apps are listed one by one rather than globbed as `apps/<name>` so that a
+ * root install cannot walk into `apps/qwk-in-lobe`, which is a pnpm workspace
+ * with its own rules.
  */
 const workspaceDirs = [
   ...new Set(
