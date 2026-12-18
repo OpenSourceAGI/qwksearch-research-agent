@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type ServerSentEventsResult, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { AcceptPlaylistInviteData, AcceptPlaylistInviteErrors, AcceptPlaylistInviteResponses, AddFavoriteData, AddFavoriteErrors, AddFavoriteResponses, AddMcpServerData, AddMcpServerResponses, AddNotebookSourceData, AddNotebookSourceErrors, AddNotebookSourceResponses, AddProviderData, AddProviderModelData, AddProviderModelResponses, AddProviderResponses, AgentChatData, AgentChatErrors, AgentChatResponse, AgentChatResponses, AgentSearchData, AgentSearchErrors, AgentSearchResponses, ApproveConnectRequestData, ApproveConnectRequestErrors, ArticleFollowupsData, ArticleFollowupsErrors, ArticleFollowupsResponses, ArticleQaData, ArticleQaErrors, ArticleQaResponses, AskNotebookData, AskNotebookErrors, AskNotebookResponses, AutocompleteData, AutocompleteResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, ClearAdminNewsData, ClearAdminNewsErrors, ClearAdminNewsResponses, CreateDocumentData, CreateDocumentResponses, CreateMemoryData, CreateMemoryErrors, CreateMemoryResponses, CreateNotebookData, CreateNotebookErrors, CreateNotebookResponses, CreateQuoteData, CreateQuoteResponses, CreateTranscriptionData, CreateTranscriptionErrors, CreateTranscriptionResponses, DeleteAdminTableRowData, DeleteAdminTableRowErrors, DeleteAdminTableRowResponses, DeleteAdminUserData, DeleteAdminUserErrors, DeleteAdminUserResponses, DeleteAllChatsData, DeleteAllChatsErrors, DeleteAllChatsResponses, DeleteChatByIdData, DeleteChatByIdErrors, DeleteChatByIdResponses, DeleteDocumentData, DeleteDocumentErrors, DeleteDocumentResponses, DeleteMcpServerData, DeleteMcpServerResponses, DeleteMemoryData, DeleteMemoryErrors, DeleteMemoryResponses, DeleteNotebookData, DeleteNotebookErrors, DeleteNotebookResponses, DeletePlaylistData, DeletePlaylistErrors, DeletePlaylistResponses, DeleteProviderData, DeleteProviderModelData, DeleteProviderModelResponses, DeleteProviderResponses, DeleteQuoteData, DeleteQuoteResponses, DeleteUploadedFileData, DeleteUploadedFileResponses, DeleteUserAccountData, DeleteUserAccountErrors, DeleteUserAccountResponses, DeleteUserData, DeleteUserErrors, DeleteUserResponses, DescribeConnectRequestData, DescribeConnectRequestErrors, DescribeConnectRequestResponses, DiagnoseFreeModelsData, DiagnoseFreeModelsErrors, DiagnoseFreeModelsResponses, DisconnectNotebooklmData, DisconnectNotebooklmErrors, DisconnectNotebooklmResponses, DiscoverContentData, DiscoverContentErrors, DiscoverContentResponses, ExchangeConnectCodeData, ExchangeConnectCodeErrors, ExchangeConnectCodeResponses, ExportToGoogleDocsData, ExportToGoogleDocsResponses, GenerateChatTitleData, GenerateChatTitleErrors, GenerateChatTitleResponses, GenerateNotebookAudioData, GenerateNotebookAudioErrors, GenerateNotebookAudioResponses, GeneratePageTipsData, GeneratePageTipsErrors, GeneratePageTipsResponses, GenerateSuggestionsData, GenerateSuggestionsErrors, GenerateSuggestionsResponses, GenerateTopicSearchesData, GenerateTopicSearchesErrors, GenerateTopicSearchesResponses, GetAdminDatabaseData, GetAdminDatabaseErrors, GetAdminDatabaseResponses, GetAdminNewsData, GetAdminNewsErrors, GetAdminNewsResponses, GetAdminOverviewData, GetAdminOverviewErrors, GetAdminOverviewResponses, GetAdminRateLimitData, GetAdminRateLimitErrors, GetAdminRateLimitResponses, GetArticleData, GetArticleErrors, GetArticleResponses, GetChatByIdData, GetChatByIdErrors, GetChatByIdResponses, GetClientLocationData, GetClientLocationErrors, GetClientLocationResponses, GetConfigData, GetConfigResponses, GetConnectedAccountData, GetConnectedAccountErrors, GetConnectedAccountResponses, GetDocumentByIdData, GetDocumentByIdErrors, GetDocumentByIdResponses, GetEngineStatusData, GetEngineStatusResponses, GetGoogleDriveContentData, GetGoogleDriveContentErrors, GetGoogleDriveContentResponses, GetGoogleDriveFileData, GetGoogleDriveFileResponses, GetGoogleDriveFolderTreeData, GetGoogleDriveFolderTreeErrors, GetGoogleDriveFolderTreeResponses, GetGoogleTokenData, GetGoogleTokenResponses, GetMemoryData, GetMemoryErrors, GetMemoryResponses, GetNewsSettingsData, GetNewsSettingsResponses, GetNotebooklmStatusData, GetNotebooklmStatusErrors, GetNotebooklmStatusResponses, GetPlaylistData, GetPlaylistErrors, GetPlaylistResponses, GetSharedDocumentData, GetSharedDocumentErrors, GetSharedDocumentResponses, GetTrendingNewsData, GetTrendingNewsErrors, GetTrendingNewsResponses, GetUploadedFileData, GetUploadedFileResponses, GetUserData, GetUserErrors, GetUserResponses, GetUserStorageData, GetUserStorageErrors, GetUserStorageResponses, GoogleDocsAuthData, GoogleDocsAuthResponses, GoogleDocsAuthStatusData, GoogleDocsAuthStatusResponses, GoogleDocsCallbackData, GoogleDocsCallbackResponses, ImportFromGoogleDocsData, ImportFromGoogleDocsResponses, ListAdminCardTextSubmissionsData, ListAdminCardTextSubmissionsErrors, ListAdminCardTextSubmissionsResponses, ListAdminTableRowsData, ListAdminTableRowsErrors, ListAdminTableRowsResponses, ListAdminUsersData, ListAdminUsersErrors, ListAdminUsersResponses, ListAgentSkillsData, ListAgentSkillsErrors, ListAgentSkillsResponses, ListAuthProvidersData, ListAuthProvidersResponses, ListChatsData, ListChatsErrors, ListChatsResponses, ListDocumentsData, ListDocumentsResponses, ListEnabledSkillsData, ListEnabledSkillsErrors, ListEnabledSkillsResponses, ListFavoritesData, ListFavoritesErrors, ListFavoritesResponses, ListGoogleDriveFoldersData, ListGoogleDriveFoldersErrors, ListGoogleDriveFoldersResponses, ListMcpServersData, ListMcpServersResponses, ListMemoriesData, ListMemoriesErrors, ListMemoriesResponses, ListNotebooksData, ListNotebooksErrors, ListNotebookSourcesData, ListNotebookSourcesErrors, ListNotebookSourcesResponses, ListNotebooksResponses, ListPlaylistsData, ListPlaylistsErrors, ListPlaylistsResponses, ListProvidersData, ListProvidersResponses, ListQuotesData, ListQuotesErrors, ListQuotesResponses, ListSearchEnginesData, ListSearchEnginesResponses, ListSessionsData, ListSessionsErrors, ListSessionsResponses, ListTranscriptionModelsData, ListTranscriptionModelsErrors, ListTranscriptionModelsResponses, ListUserAccountsData, ListUserAccountsErrors, ListUserAccountsResponses, NotebooklmLoginData, NotebooklmLoginErrors, NotebooklmLoginResponses, PlanPlaylistData, PlanPlaylistErrors, PlanPlaylistResponses, RecordMemoryUsageData, RecordMemoryUsageErrors, RecordMemoryUsageResponses, RefreshGoogleTokenData, RefreshGoogleTokenResponses, RemoveFavoriteData, RemoveFavoriteErrors, RemoveFavoriteResponses, RequestDocumentAccessData, RequestDocumentAccessErrors, RequestDocumentAccessResponses, ReviewAdminCardTextSubmissionData, ReviewAdminCardTextSubmissionErrors, ReviewAdminCardTextSubmissionResponses, RevokeOtherSessionsData, RevokeOtherSessionsErrors, RevokeOtherSessionsResponses, RevokeSessionData, RevokeSessionErrors, RevokeSessionResponses, RewriteTextData, RewriteTextErrors, RewriteTextResponses, RunAdminMaintenanceData, RunAdminMaintenanceErrors, RunAdminMaintenanceResponses, SaveConfigData, SaveConfigErrors, SaveConfigResponses, SaveMessageData, SaveMessageErrors, SaveMessageResponses, SavePlaylistData, SavePlaylistErrors, SavePlaylistResponses, ScrapeGetData, ScrapeGetResponses, ScrapePostData, ScrapePostResponses, SearchChatsData, SearchChatsErrors, SearchChatsResponses, SetAgentSkillData, SetAgentSkillErrors, SetAgentSkillResponses, ShareChatData, ShareChatErrors, ShareChatResponses, ShareDocumentData, ShareDocumentResponses, ShareGoogleDocData, ShareGoogleDocResponses, SubmitCardTextData, SubmitCardTextErrors, SubmitCardTextResponses, SubmitEnterpriseRequestData, SubmitEnterpriseRequestErrors, SubmitEnterpriseRequestResponses, SuggestLearningQuestionsData, SuggestLearningQuestionsErrors, SuggestLearningQuestionsResponses, SynthesizeSpeechData, SynthesizeSpeechErrors, SynthesizeSpeechResponses, TestModelsData, TestModelsResponses, TestSearchEnginesData, TestSearchEnginesResponses, TextToSpeechData, TextToSpeechErrors, TextToSpeechResponses, ToggleMcpServerData, ToggleMcpServerResponses, ToggleSkillData, ToggleSkillErrors, ToggleSkillResponses, ToggleSkillsData, ToggleSkillsErrors, ToggleSkillsResponses, TranscribeAudioData, TranscribeAudioResponses, UpdateAdminNewsData, UpdateAdminNewsErrors, UpdateAdminNewsResponses, UpdateAdminRateLimitData, UpdateAdminRateLimitErrors, UpdateAdminRateLimitResponses, UpdateAdminTableRowData, UpdateAdminTableRowErrors, UpdateAdminTableRowResponses, UpdateAdminUserData, UpdateAdminUserErrors, UpdateAdminUserResponses, UpdateArticleData, UpdateArticleErrors, UpdateArticleResponses, UpdateDocumentData, UpdateDocumentErrors, UpdateDocumentResponses, UpdateEngineStatusData, UpdateEngineStatusResponses, UpdateMcpServerData, UpdateMcpServerResponses, UpdateMemoryData, UpdateMemoryErrors, UpdateMemoryResponses, UpdateProviderData, UpdateProviderResponses, UpdateQuoteData, UpdateQuoteResponses, UpdateUserData, UpdateUserErrors, UpdateUserResponses, UploadFilesData, UploadFilesResponses } from './types.gen';
+import type { AcceptPlaylistInviteData, AcceptPlaylistInviteErrors, AcceptPlaylistInviteResponses, AddFavoriteData, AddFavoriteErrors, AddFavoriteResponses, AddMcpServerData, AddMcpServerResponses, AddNotebookSourceData, AddNotebookSourceErrors, AddNotebookSourceResponses, AddProviderData, AddProviderModelData, AddProviderModelResponses, AddProviderResponses, AgentChatData, AgentChatErrors, AgentChatResponse, AgentChatResponses, AgentSearchData, AgentSearchErrors, AgentSearchResponses, ApproveConnectRequestData, ApproveConnectRequestErrors, ArticleFollowupsData, ArticleFollowupsErrors, ArticleFollowupsResponses, ArticleQaData, ArticleQaErrors, ArticleQaResponses, AskNotebookData, AskNotebookErrors, AskNotebookResponses, AutocompleteData, AutocompleteResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, ClearAdminNewsData, ClearAdminNewsErrors, ClearAdminNewsResponses, CreateAdminBlogPostData, CreateAdminBlogPostErrors, CreateAdminBlogPostResponses, CreateDocumentData, CreateDocumentResponses, CreateMemoryData, CreateMemoryErrors, CreateMemoryResponses, CreateNotebookData, CreateNotebookErrors, CreateNotebookResponses, CreateQuoteData, CreateQuoteResponses, CreateTranscriptionData, CreateTranscriptionErrors, CreateTranscriptionResponses, DeleteAdminBlogPostData, DeleteAdminBlogPostErrors, DeleteAdminBlogPostResponses, DeleteAdminTableRowData, DeleteAdminTableRowErrors, DeleteAdminTableRowResponses, DeleteAdminUserData, DeleteAdminUserErrors, DeleteAdminUserResponses, DeleteAllChatsData, DeleteAllChatsErrors, DeleteAllChatsResponses, DeleteChatByIdData, DeleteChatByIdErrors, DeleteChatByIdResponses, DeleteDocumentData, DeleteDocumentErrors, DeleteDocumentResponses, DeleteMcpServerData, DeleteMcpServerResponses, DeleteMemoryData, DeleteMemoryErrors, DeleteMemoryResponses, DeleteNotebookData, DeleteNotebookErrors, DeleteNotebookResponses, DeletePlaylistData, DeletePlaylistErrors, DeletePlaylistResponses, DeleteProviderData, DeleteProviderModelData, DeleteProviderModelResponses, DeleteProviderResponses, DeleteQuoteData, DeleteQuoteResponses, DeleteUploadedFileData, DeleteUploadedFileResponses, DeleteUserAccountData, DeleteUserAccountErrors, DeleteUserAccountResponses, DeleteUserData, DeleteUserErrors, DeleteUserResponses, DescribeConnectRequestData, DescribeConnectRequestErrors, DescribeConnectRequestResponses, DiagnoseFreeModelsData, DiagnoseFreeModelsErrors, DiagnoseFreeModelsResponses, DisconnectNotebooklmData, DisconnectNotebooklmErrors, DisconnectNotebooklmResponses, DiscoverContentData, DiscoverContentErrors, DiscoverContentResponses, ExchangeConnectCodeData, ExchangeConnectCodeErrors, ExchangeConnectCodeResponses, ExportToGoogleDocsData, ExportToGoogleDocsResponses, GenerateChatTitleData, GenerateChatTitleErrors, GenerateChatTitleResponses, GenerateNotebookAudioData, GenerateNotebookAudioErrors, GenerateNotebookAudioResponses, GeneratePageTipsData, GeneratePageTipsErrors, GeneratePageTipsResponses, GenerateSuggestionsData, GenerateSuggestionsErrors, GenerateSuggestionsResponses, GenerateTopicSearchesData, GenerateTopicSearchesErrors, GenerateTopicSearchesResponses, GetAdminBlogPostData, GetAdminBlogPostErrors, GetAdminBlogPostResponses, GetAdminDatabaseData, GetAdminDatabaseErrors, GetAdminDatabaseResponses, GetAdminNewsData, GetAdminNewsErrors, GetAdminNewsResponses, GetAdminOverviewData, GetAdminOverviewErrors, GetAdminOverviewResponses, GetAdminRateLimitData, GetAdminRateLimitErrors, GetAdminRateLimitResponses, GetArticleData, GetArticleErrors, GetArticleResponses, GetBlogPostData, GetBlogPostErrors, GetBlogPostResponses, GetChatByIdData, GetChatByIdErrors, GetChatByIdResponses, GetClientLocationData, GetClientLocationErrors, GetClientLocationResponses, GetConfigData, GetConfigResponses, GetConnectedAccountData, GetConnectedAccountErrors, GetConnectedAccountResponses, GetDocumentByIdData, GetDocumentByIdErrors, GetDocumentByIdResponses, GetEngineStatusData, GetEngineStatusResponses, GetGoogleDriveContentData, GetGoogleDriveContentErrors, GetGoogleDriveContentResponses, GetGoogleDriveFileData, GetGoogleDriveFileResponses, GetGoogleDriveFolderTreeData, GetGoogleDriveFolderTreeErrors, GetGoogleDriveFolderTreeResponses, GetGoogleTokenData, GetGoogleTokenResponses, GetMemoryData, GetMemoryErrors, GetMemoryResponses, GetNewsSettingsData, GetNewsSettingsResponses, GetNotebooklmStatusData, GetNotebooklmStatusErrors, GetNotebooklmStatusResponses, GetPlaylistData, GetPlaylistErrors, GetPlaylistResponses, GetSharedDocumentData, GetSharedDocumentErrors, GetSharedDocumentResponses, GetTrendingNewsData, GetTrendingNewsErrors, GetTrendingNewsResponses, GetUploadedFileData, GetUploadedFileResponses, GetUserData, GetUserErrors, GetUserResponses, GetUserStorageData, GetUserStorageErrors, GetUserStorageResponses, GoogleDocsAuthData, GoogleDocsAuthResponses, GoogleDocsAuthStatusData, GoogleDocsAuthStatusResponses, GoogleDocsCallbackData, GoogleDocsCallbackResponses, ImportFromGoogleDocsData, ImportFromGoogleDocsResponses, ListAdminBlogPostsData, ListAdminBlogPostsErrors, ListAdminBlogPostsResponses, ListAdminCardTextSubmissionsData, ListAdminCardTextSubmissionsErrors, ListAdminCardTextSubmissionsResponses, ListAdminTableRowsData, ListAdminTableRowsErrors, ListAdminTableRowsResponses, ListAdminUsersData, ListAdminUsersErrors, ListAdminUsersResponses, ListAgentSkillsData, ListAgentSkillsErrors, ListAgentSkillsResponses, ListAuthProvidersData, ListAuthProvidersResponses, ListBlogPostsData, ListBlogPostsErrors, ListBlogPostsResponses, ListChatsData, ListChatsErrors, ListChatsResponses, ListDocumentsData, ListDocumentsResponses, ListEnabledSkillsData, ListEnabledSkillsErrors, ListEnabledSkillsResponses, ListFavoritesData, ListFavoritesErrors, ListFavoritesResponses, ListGoogleDriveFoldersData, ListGoogleDriveFoldersErrors, ListGoogleDriveFoldersResponses, ListMcpServersData, ListMcpServersResponses, ListMemoriesData, ListMemoriesErrors, ListMemoriesResponses, ListNotebooksData, ListNotebooksErrors, ListNotebookSourcesData, ListNotebookSourcesErrors, ListNotebookSourcesResponses, ListNotebooksResponses, ListPlaylistsData, ListPlaylistsErrors, ListPlaylistsResponses, ListProvidersData, ListProvidersResponses, ListQuotesData, ListQuotesErrors, ListQuotesResponses, ListSearchEnginesData, ListSearchEnginesResponses, ListSessionsData, ListSessionsErrors, ListSessionsResponses, ListTranscriptionModelsData, ListTranscriptionModelsErrors, ListTranscriptionModelsResponses, ListUserAccountsData, ListUserAccountsErrors, ListUserAccountsResponses, NotebooklmLoginData, NotebooklmLoginErrors, NotebooklmLoginResponses, PlanPlaylistData, PlanPlaylistErrors, PlanPlaylistResponses, PlayExtractData, PlayExtractErrors, PlayExtractResponses, PlaySearchData, PlaySearchErrors, PlaySearchResponses, RecordMemoryUsageData, RecordMemoryUsageErrors, RecordMemoryUsageResponses, RefreshGoogleTokenData, RefreshGoogleTokenResponses, RemoveFavoriteData, RemoveFavoriteErrors, RemoveFavoriteResponses, RequestDocumentAccessData, RequestDocumentAccessErrors, RequestDocumentAccessResponses, ReviewAdminCardTextSubmissionData, ReviewAdminCardTextSubmissionErrors, ReviewAdminCardTextSubmissionResponses, RevokeOtherSessionsData, RevokeOtherSessionsErrors, RevokeOtherSessionsResponses, RevokeSessionData, RevokeSessionErrors, RevokeSessionResponses, RewriteTextData, RewriteTextErrors, RewriteTextResponses, RunAdminMaintenanceData, RunAdminMaintenanceErrors, RunAdminMaintenanceResponses, SaveConfigData, SaveConfigErrors, SaveConfigResponses, SaveMessageData, SaveMessageErrors, SaveMessageResponses, SavePlaylistData, SavePlaylistErrors, SavePlaylistResponses, ScrapeGetData, ScrapeGetResponses, ScrapePostData, ScrapePostResponses, SearchChatsData, SearchChatsErrors, SearchChatsResponses, SetAgentSkillData, SetAgentSkillErrors, SetAgentSkillResponses, ShareChatData, ShareChatErrors, ShareChatResponses, ShareDocumentData, ShareDocumentResponses, ShareGoogleDocData, ShareGoogleDocResponses, SubmitCardTextData, SubmitCardTextErrors, SubmitCardTextResponses, SubmitEnterpriseRequestData, SubmitEnterpriseRequestErrors, SubmitEnterpriseRequestResponses, SuggestLearningQuestionsData, SuggestLearningQuestionsErrors, SuggestLearningQuestionsResponses, SynthesizeSpeechData, SynthesizeSpeechErrors, SynthesizeSpeechResponses, TestModelsData, TestModelsResponses, TestSearchEnginesData, TestSearchEnginesResponses, TextToSpeechData, TextToSpeechErrors, TextToSpeechResponses, ToggleMcpServerData, ToggleMcpServerResponses, ToggleSkillData, ToggleSkillErrors, ToggleSkillResponses, ToggleSkillsData, ToggleSkillsErrors, ToggleSkillsResponses, TranscribeAudioData, TranscribeAudioResponses, UpdateAdminBlogPostData, UpdateAdminBlogPostErrors, UpdateAdminBlogPostResponses, UpdateAdminNewsData, UpdateAdminNewsErrors, UpdateAdminNewsResponses, UpdateAdminRateLimitData, UpdateAdminRateLimitErrors, UpdateAdminRateLimitResponses, UpdateAdminTableRowData, UpdateAdminTableRowErrors, UpdateAdminTableRowResponses, UpdateAdminUserData, UpdateAdminUserErrors, UpdateAdminUserResponses, UpdateArticleData, UpdateArticleErrors, UpdateArticleResponses, UpdateDocumentData, UpdateDocumentErrors, UpdateDocumentResponses, UpdateEngineStatusData, UpdateEngineStatusResponses, UpdateMcpServerData, UpdateMcpServerResponses, UpdateMemoryData, UpdateMemoryErrors, UpdateMemoryResponses, UpdateProviderData, UpdateProviderResponses, UpdateQuoteData, UpdateQuoteResponses, UpdateUserData, UpdateUserErrors, UpdateUserResponses, UploadFilesData, UploadFilesResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -43,6 +43,36 @@ export const agentSearch = <ThrowOnError extends boolean = false>(options: Optio
     security: [{ scheme: 'bearer', type: 'http' }, { name: 'X-API-Key', type: 'apiKey' }],
     url: '/agent/search',
     ...options
+});
+
+/**
+ * Run a playground web search
+ *
+ * Accepts the QwkSearch playground JSON body and maps it onto the SearXNG meta-search used by GET /agent/search.
+ */
+export const playSearch = <ThrowOnError extends boolean = false>(options: Options<PlaySearchData, ThrowOnError>): RequestResult<PlaySearchResponses, PlaySearchErrors, ThrowOnError> => (options.client ?? client).post<PlaySearchResponses, PlaySearchErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }, { name: 'X-API-Key', type: 'apiKey' }],
+    url: '/play/search',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Run a playground URL extract
+ *
+ * Accepts playground JSON and maps it onto GET /doc/article (Tractor / extract-webpage).
+ */
+export const playExtract = <ThrowOnError extends boolean = false>(options: Options<PlayExtractData, ThrowOnError>): RequestResult<PlayExtractResponses, PlayExtractErrors, ThrowOnError> => (options.client ?? client).post<PlayExtractResponses, PlayExtractErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }, { name: 'X-API-Key', type: 'apiKey' }],
+    url: '/play/extract',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -1576,6 +1606,8 @@ export const listAuthProviders = <ThrowOnError extends boolean = false>(options?
 
 /**
  * Describe a pending "Sign in with QwkSearch" request
+ *
+ * Returns the partner, signed-in user (if any), requested scopes for the consent checkboxes, and which credentials the user can share.
  */
 export const describeConnectRequest = <ThrowOnError extends boolean = false>(options: Options<DescribeConnectRequestData, ThrowOnError>): RequestResult<DescribeConnectRequestResponses, DescribeConnectRequestErrors, ThrowOnError> => (options.client ?? client).get<DescribeConnectRequestResponses, DescribeConnectRequestErrors, ThrowOnError>({
     security: [{
@@ -1619,9 +1651,9 @@ export const getConnectedAccount = <ThrowOnError extends boolean = false>(option
 });
 
 /**
- * Exchange a sign-in code for the user's API key
+ * Exchange a sign-in code for a scoped API key
  *
- * Server-to-server, called by the partner with the code, the same `redirect_uri` and its PKCE `code_verifier`. Accepts JSON or a form body.
+ * Server-to-server, called by the partner with the code, the same `redirect_uri` and its PKCE `code_verifier`. Returns a partner-scoped `qwk_c_…` key when the user granted API access, plus `scope`, profile, plan, and credential availability. Accepts JSON or a form body.
  */
 export const exchangeConnectCode = <ThrowOnError extends boolean = false>(options: Options<ExchangeConnectCodeData, ThrowOnError>): RequestResult<ExchangeConnectCodeResponses, ExchangeConnectCodeErrors, ThrowOnError> => (options.client ?? client).post<ExchangeConnectCodeResponses, ExchangeConnectCodeErrors, ThrowOnError>({
     url: '/connect/token',
@@ -1935,6 +1967,97 @@ export const reviewAdminCardTextSubmission = <ThrowOnError extends boolean = fal
             type: 'apiKey'
         }],
     url: '/admin/card-text-submissions',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List published blog posts
+ */
+export const listBlogPosts = <ThrowOnError extends boolean = false>(options?: Options<ListBlogPostsData, ThrowOnError>): RequestResult<ListBlogPostsResponses, ListBlogPostsErrors, ThrowOnError> => (options?.client ?? client).get<ListBlogPostsResponses, ListBlogPostsErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }, { name: 'X-API-Key', type: 'apiKey' }],
+    url: '/blog',
+    ...options
+});
+
+/**
+ * Get a published blog post by slug
+ */
+export const getBlogPost = <ThrowOnError extends boolean = false>(options: Options<GetBlogPostData, ThrowOnError>): RequestResult<GetBlogPostResponses, GetBlogPostErrors, ThrowOnError> => (options.client ?? client).get<GetBlogPostResponses, GetBlogPostErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }, { name: 'X-API-Key', type: 'apiKey' }],
+    url: '/blog/{slug}',
+    ...options
+});
+
+/**
+ * List blog posts for admin (any status)
+ */
+export const listAdminBlogPosts = <ThrowOnError extends boolean = false>(options?: Options<ListAdminBlogPostsData, ThrowOnError>): RequestResult<ListAdminBlogPostsResponses, ListAdminBlogPostsErrors, ThrowOnError> => (options?.client ?? client).get<ListAdminBlogPostsResponses, ListAdminBlogPostsErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/admin/blog',
+    ...options
+});
+
+/**
+ * Create a blog post
+ */
+export const createAdminBlogPost = <ThrowOnError extends boolean = false>(options: Options<CreateAdminBlogPostData, ThrowOnError>): RequestResult<CreateAdminBlogPostResponses, CreateAdminBlogPostErrors, ThrowOnError> => (options.client ?? client).post<CreateAdminBlogPostResponses, CreateAdminBlogPostErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/admin/blog',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a blog post
+ */
+export const deleteAdminBlogPost = <ThrowOnError extends boolean = false>(options: Options<DeleteAdminBlogPostData, ThrowOnError>): RequestResult<DeleteAdminBlogPostResponses, DeleteAdminBlogPostErrors, ThrowOnError> => (options.client ?? client).delete<DeleteAdminBlogPostResponses, DeleteAdminBlogPostErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/admin/blog/{id}',
+    ...options
+});
+
+/**
+ * Get one blog post by id
+ */
+export const getAdminBlogPost = <ThrowOnError extends boolean = false>(options: Options<GetAdminBlogPostData, ThrowOnError>): RequestResult<GetAdminBlogPostResponses, GetAdminBlogPostErrors, ThrowOnError> => (options.client ?? client).get<GetAdminBlogPostResponses, GetAdminBlogPostErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/admin/blog/{id}',
+    ...options
+});
+
+/**
+ * Update, publish, or unpublish a blog post
+ */
+export const updateAdminBlogPost = <ThrowOnError extends boolean = false>(options: Options<UpdateAdminBlogPostData, ThrowOnError>): RequestResult<UpdateAdminBlogPostResponses, UpdateAdminBlogPostErrors, ThrowOnError> => (options.client ?? client).patch<UpdateAdminBlogPostResponses, UpdateAdminBlogPostErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/admin/blog/{id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',

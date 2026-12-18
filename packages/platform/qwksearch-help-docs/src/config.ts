@@ -48,6 +48,7 @@ export const docsConfig: DocsConfig = {
   favicon: '/favicon.ico',
   topLinks: [
     { text: 'Search', url: '/' },
+    { text: 'Playground', url: '/play/search' },
     { text: 'API Reference', url: '/api' },
   ],
 };

@@ -410,6 +410,196 @@
         }
       }
     },
+    "/play/search": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Run a playground web search",
+        "description": "Accepts the QwkSearch playground JSON body and maps it onto the SearXNG meta-search used by GET /agent/search.",
+        "operationId": "playSearch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Primary search query / objective"
+                  },
+                  "search_queries": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Optional extra keyword queries"
+                  },
+                  "objective": {
+                    "type": "string",
+                    "description": "Optional natural-language instructions"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "general",
+                      "news",
+                      "images",
+                      "videos",
+                      "it",
+                      "science"
+                    ],
+                    "default": "general"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "fast",
+                      "balanced",
+                      "deep"
+                    ],
+                    "default": "fast",
+                    "description": "Latency/depth hint; deep enables public SearXNG fan-out"
+                  },
+                  "recency": {
+                    "type": "string",
+                    "enum": [
+                      "day",
+                      "week",
+                      "month",
+                      "year"
+                    ]
+                  },
+                  "domains": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Allow-list appended as site: filters"
+                  },
+                  "safesearch": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "page": {
+                    "type": "integer",
+                    "default": 1
+                  },
+                  "lang": {
+                    "type": "string",
+                    "default": "en-US"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Search results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SearchResult"
+                      }
+                    },
+                    "suggestions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "elapsedTime": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/play/extract": {
+      "post": {
+        "tags": [
+          "Extract"
+        ],
+        "summary": "Run a playground URL extract",
+        "description": "Accepts playground JSON and maps it onto GET /doc/article (Tractor / extract-webpage).",
+        "operationId": "playExtract",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "url"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Public http(s) URL to extract"
+                  },
+                  "objective": {
+                    "type": "string",
+                    "description": "Optional focus notes for agents / Machine pane"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "balanced",
+                      "full"
+                    ],
+                    "default": "balanced"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Extracted article",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "article": {
+                      "$ref": "#/components/schemas/Article"
+                    },
+                    "isVideo": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
     "/search/engines": {
       "get": {
         "tags": [

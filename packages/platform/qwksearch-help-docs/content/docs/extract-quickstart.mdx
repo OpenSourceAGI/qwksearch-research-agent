@@ -1,0 +1,55 @@
+---
+title: "Extract API quickstart"
+description: "Turn a public URL into clean, citable article HTML with Tractor."
+icon: "FileText"
+---
+
+QwkSearch Extract (Tractor) pulls main-content HTML, citation metadata, and
+optional metrics from a URL. The same path powers the in-app reader.
+
+## Try it in the playground
+
+Open **[/play/extract](/play/extract)**. Paste a URL, optionally add an
+objective for your notes, and **Run Extract**. **Machine** shows
+`POST /api/play/extract`; **Human** renders the article.
+
+## curl
+
+```bash
+curl -X POST https://qwksearch.com/api/play/extract \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://en.wikipedia.org/wiki/Large_language_model",
+    "mode": "balanced"
+  }'
+```
+
+Underlying article endpoint:
+
+```bash
+curl "https://qwksearch.com/api/doc/article?url=https://en.wikipedia.org/wiki/Large_language_model"
+```
+
+## TypeScript client
+
+```ts
+import { getArticle } from 'qwksearch-api-client';
+
+const { data } = await getArticle({
+  query: { url: 'https://en.wikipedia.org/wiki/Large_language_model' },
+});
+```
+
+## What you get
+
+- `article.html` — reading-mode HTML
+- `article.cite` / author / date when parseable
+- `cached` — whether the response came from the article cache
+
+PDFs, YouTube transcripts, and uploads are covered in
+[Reading & extraction](/docs/reader).
+
+## Next
+
+- [Extract best practices](/docs/extract-best-practices)
+- [API reference](/docs/api)

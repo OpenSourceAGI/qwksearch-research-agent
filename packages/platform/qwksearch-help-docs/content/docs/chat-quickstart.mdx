@@ -1,0 +1,47 @@
+---
+title: "Chat / research agent quickstart"
+description: "Stream cited research answers with POST /api/agent/chat — QwkSearch's research agent surface."
+icon: "MessagesSquare"
+---
+
+QwkSearch does not ship a separate Parallel-style "Responses" or "Task" product.
+The product chat agent is the research surface: it searches, extracts, and
+streams a cited answer.
+
+## Endpoint
+
+```http
+POST /api/agent/chat
+```
+
+Use the interactive OpenAPI explorer at [/api](/api), or the TypeScript client:
+
+```ts
+import { agentChat } from 'qwksearch-api-client';
+
+const stream = await agentChat({
+  body: {
+    // see OpenAPI AgentChat schema for the full body
+  },
+});
+```
+
+## Related routes
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/agent/suggestions` | Follow-up suggestions |
+| `POST` | `/agent/rewrite` | Rewrite text |
+| `POST` | `/agent/article-qa` | Q&A scoped to one article |
+| `GET` | `/agent/discover` | Curated topic content |
+
+## MCP instead of HTTP
+
+If another agent should call Qwk tools, prefer the [MCP server](/docs/mcp-server)
+over re-implementing chat orchestration.
+
+## Next
+
+- [Choose an API](/docs/choose-an-api)
+- [Product chat guide](/docs/chat)
+- [API reference](/docs/api)

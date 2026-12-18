@@ -1,0 +1,35 @@
+---
+title: "Choose an API"
+description: "Pick the QwkSearch surface that matches what you're building — Search, Extract, Chat, or MCP."
+icon: "Compass"
+---
+
+QwkSearch exposes the same capabilities the product uses. Start with the surface
+that matches your job; skip Parallel-style Shopping / Flights / FindAll /
+Monitor products — those are not Qwk APIs.
+
+## Decision guide
+
+| You need… | Use | Playground |
+|---|---|---|
+| Ranked web / news / image / academic hits | [Search](/docs/search-quickstart) (`GET /api/agent/search`, `POST /api/play/search`) | [/play/search](/play/search) |
+| Clean article HTML + citation from a URL | [Extract](/docs/extract-quickstart) (`GET /api/doc/article`, `POST /api/play/extract`) | [/play/extract](/play/extract) |
+| Cited research answers with tool use | [Chat agent](/docs/chat-quickstart) (`POST /api/agent/chat`) | Product chat UI |
+| Tools inside Claude / Cursor / other MCP hosts | [MCP server](/docs/mcp-server) | — |
+| OpenAPI + typed client | [API reference](/docs/api) | [/api](/api) |
+
+## Coming soon (not available)
+
+These Parallel-style product names do **not** have Qwk counterparts today:
+
+- Decisions / FindAll / Monitor / Responses-as-a-product
+- Shopping, Flights, Hotels, Places
+
+If you need continuous monitoring or entity discovery, combine Search + your
+own scheduler, or [self-host](/docs/self-hosting) and extend the agent toolkit.
+
+## Next
+
+- [Search API quickstart](/docs/search-quickstart)
+- [Extract API quickstart](/docs/extract-quickstart)
+- [Rate limits](/docs/rate-limits)
