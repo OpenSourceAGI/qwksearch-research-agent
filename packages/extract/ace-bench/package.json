@@ -1,7 +1,7 @@
 {
   "name": "ace-bench",
-  "version": "0.2.0",
-  "description": "ACE-BENCH — Article & Cite Extraction Benchmark: Vitest fixtures and runners for extract-webpage, extract-pdf, extract-youtube and QwkSearch cite search, plus research/queries benchmarking over Quora+science corpora (fixture-backed CI, live API hooks).",
+  "version": "0.3.0",
+  "description": "ACE-BENCH — Article & Cite Extraction Benchmark: Vitest fixtures and runners for extract-webpage, extract-pdf, extract-youtube and QwkSearch cite search, plus research/queries benchmarking over Quora+science corpora and Parallel Search Evals (DSQA + text-only HLE) for hosted and fine-tuned models.",
   "type": "module",
   "author": "vtempest <grokthiscontact@gmail.com>",
   "license": "rights.institute/PROSPER",
@@ -20,10 +20,13 @@
     ".": "./src/index.ts",
     "./fixtures": "./src/fixtures/catalog.ts",
     "./research": "./src/research/index.ts",
+    "./parallel-search": "./src/parallel-search/index.ts",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "scripts",
+    "vendor",
     "README.md"
   ],
   "publishConfig": {
@@ -34,7 +37,8 @@
     "test:watch": "vitest",
     "test:live": "ACE_BENCH_LIVE=1 vitest run",
     "test:coverage": "vitest run --coverage",
-    "generate:fixtures": "bun ./scripts/generate-fixtures.ts"
+    "generate:fixtures": "bun ./scripts/generate-fixtures.ts",
+    "parallel-search-evals": "bun ./scripts/run-parallel-search-evals.ts"
   },
   "dependencies": {
     "extract-cite": "workspace:*",
@@ -53,6 +57,9 @@
     "citation",
     "benchmark",
     "research-queries",
+    "parallel-search-evals",
+    "dsqa",
+    "hle",
     "vitest",
     "extract-webpage",
     "extract-pdf",

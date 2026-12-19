@@ -44,7 +44,10 @@ default**:
   Notes are local-first; the editor's database-sync setting syncs them to `/api/doc/documents` (D1).
 - **Web search**: with no `SEARCH_PROVIDERS` set, the web-browsing tool searches through
   QwkSearch's fan-out (`https://qwksearch.com/api/agent/search`, override with
-  `QWKSEARCH_SEARCH_URL`). An explicit `SEARCH_PROVIDERS` still wins.
+  `QWKSEARCH_SEARCH_URL`). An explicit `SEARCH_PROVIDERS` still wins. Parallel is an
+  optional extra provider (`SEARCH_PROVIDERS=parallel`, or listed alongside the
+  others) and requires `PARALLEL_API_KEY`; a missing key fails the Parallel call
+  instead of falling back to anonymous Parallel access.
 - The Extraction and Search & Sources settings panes.
 
 The Worker mounts the add-ons' API (`worker/routes/qwksearch`) lazily, on first use.
@@ -355,6 +358,7 @@ Secrets take effect immediately; no redeploy is needed.
 | `DATABASE_URL` | the Postgres connection (e.g. Neon URL, `DATABASE_DRIVER=neon`); not used with `DATABASE_DRIVER=d1`, optional when a `HYPERDRIVE` binding is bound |
 | `S3_*` | uploads — point at the `qwksearch-uploads` R2 bucket via its S3 API |
 | `TAVILY_API_KEY`, `SCRAPER_API_KEY` | article extraction fallbacks |
+| `PARALLEL_API_KEY` | optional — Parallel Search (`SEARCH_PROVIDERS` includes `parallel`) and Parallel Extract (`CRAWLER_IMPLS` includes `parallel`). Store with `wrangler secret put PARALLEL_API_KEY`. Missing key fails the Parallel call. Optional `PARALLEL_SEARCH_MODE` (`turbo` / `fast` / `basic` / `advanced`, default `fast`) |
 | `COMPOSIO_API_KEY` | optional — enables Composio-connected skills (`enableComposio`). Without it, Composio TRPC routes soft-fail (`PRECONDITION_FAILED` / empty plugin list) instead of 500. Optional `COMPOSIO_AUTH_CONFIG_IDS` JSON map pins auth configs per toolkit |
 | provider keys (`OPENAI_API_KEY`, …) | server-side model providers, same as LobeHub |
 | `QSTASH_TOKEN`, `QSTASH_*_SIGNING_KEY` | LobeHub workflows (Upstash QStash) |

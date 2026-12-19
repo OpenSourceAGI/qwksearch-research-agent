@@ -1,0 +1,149 @@
+---
+title: Parallel Search Evals
+description: ACE-BENCH Parallel Search Evals — DSQA (900) and text-only HLE, Parallel modes, official GPT-6 Sol grading, local dataset terms, and resume.
+icon: Gauge
+---
+
+ACE-BENCH vendors the official [Parallel Search Evals](https://github.com/parallel-web/parallel-search-evals)
+harness and wraps it as a third section beside extraction fixtures and research
+queries. Existing benches stay in place. The wrapper does not invent scores:
+generation, tool use, grading, resume and dataset admission follow the vendored
+harness.
+
+Upstream revision: `6d29a42263c24be96211e757940c604fca941972`
+(`packages/extract/ace-bench/vendor/parallel-search-evals`). Framework code is MIT.
+Dataset terms are separate.
+
+## Suites
+
+| Suite | Questions | Source the operator supplies locally | Selection |
+| --- | ---: | --- | --- |
+| `dsqa` | 900 | `DSQA-full.csv` from [`google/deepsearchqa`](https://huggingface.co/datasets/google/deepsearchqa) revision `b2623f8653065c2672de6d941fc5434cd652376c` | First `limit` source-order rows. Pinned SHA-256 `25d48dcf7efa872e5467032e8b8eedf38d301f59a252d0da95cda584baa78396`. |
+| `hle` | 2158 text-only | User-provisioned JSONL export of gated [`cais/hle`](https://huggingface.co/datasets/cais/hle) | Only rows with `image=""`. Image rows are skipped. The published dataset has 2500 questions; 342 image questions are excluded. |
+
+No benchmark corpus is bundled or downloaded. Obtain each export under its
+upstream terms and pass a local `source` path. ACE-BENCH does not authenticate
+to Hugging Face or Kaggle and does not accept terms for you.
+
+HLE’s card restricts sharing, re-uploading and distribution. Keep local copies
+and run directories private. Do not commit DSQA or HLE files.
+
+## Modes
+
+Each invocation evaluates **one model × one suite × one mode**:
+
+| `search_engine` | Behaviour |
+| --- | --- |
+| `baseline` | Closed-book generation. Search and Extract tools are unavailable. |
+| `parallel-fast` | Parallel Search and Extract in fast mode. |
+| `parallel-basic` | Parallel Search and Extract in basic mode. |
+| `parallel-advanced` | Parallel Search and Extract in advanced mode. |
+| `parallel-turbo` | Parallel Search and Extract in turbo mode. |
+
+The CLI defaults to the first **three** eligible source-order questions and
+concurrency ten. Set `limit=N` for a sample, `limit=None` for every eligible
+row, and `max_workers=1` for a sequential smoke run. Selection is deterministic;
+it does not shuffle questions.
+
+## Providers
+
+Models beginning with `gpt` select native OpenAI Responses and models beginning
+with `claude` select native Anthropic Messages unless `provider` is explicit.
+Other routes require an explicit provider.
+
+| `provider` | Native API | Auth env var name |
+| --- | --- | --- |
+| `openai` | Responses | `OPENAI_API_KEY` |
+| `anthropic` | Messages | `ANTHROPIC_API_KEY` |
+| `openrouter` | Responses | `OPENROUTER_API_KEY` |
+| `unbiased` | Responses | `UNBIASED_API_KEY`, explicit `max_tokens` |
+| `compatible` | Responses or Chat Completions | Explicit `base_url`, `api=responses` or `api=chat`, `max_tokens`; `COMPATIBLE_API_KEY` or an `api_key_env` **name** |
+| `gemini` | Google contents/parts | `GOOGLE_API_KEY` |
+| `vertex` | Vertex contents/parts | `vertex_project`, `vertex_location`, application default credentials |
+
+Set credentials privately in the process environment. Never put values on the
+CLI, in committed files, or in docs examples.
+
+## Method
+
+Compare the same source questions, prompts, graders, tool limits and native
+model settings.
+
+- Baseline is closed-book. Parallel modes expose local Search and Extract tools.
+- Research permits 20 executed tool calls and 25 research turns, then one
+  tools-disabled final call when needed.
+- Generation deadline is 5400 seconds overall and 3600 seconds per model call.
+  Tool operations have an 1800-second deadline and 600-second HTTP timeout.
+- Official judging has an 1800-second deadline.
+- There is no automatic retry, provider fallback, or `MAX_TOKENS` recovery.
+- Default retrieval filtering removes Search/Extract hits whose URLs match known
+  benchmark source prefixes. This is not a claim of contamination-free eval.
+
+References go only to official graders, never to generation prompts.
+
+## Grading
+
+Both suites use official prompts with **GPT-6 Sol** (`gpt-6-sol`) as the judge,
+medium reasoning and 16,384 output tokens. Grading requires `OPENAI_API_KEY` on
+every route. Search-enabled runs also require `PARALLEL_API_KEY`.
+
+| Suite | Official prompt | Score |
+| --- | --- | --- |
+| `dsqa` | Pinned starter-notebook prompt | Question-level fractional F1 |
+| `hle` | Pinned upstream `JUDGE_PROMPT` | Strict correctness |
+
+Malformed grading or generation is a failed terminal, distinct from a valid
+zero. All planned tasks, including failures, remain in the denominator. A
+three-question smoke is not a reproduction of published full-benchmark scores.
+
+## Resume
+
+Each run writes `config.json` and one terminal `{task_id}.json` per question.
+Rerun the same command with the same output directory to reuse valid terminal
+results, including failures. Missing or malformed records rerun the whole
+task. A different configuration is rejected before provider requests. Use one
+writer per directory.
+
+Run records may contain restricted benchmark content. Keep them private.
+
+## Required env var names
+
+| Name | When |
+| --- | --- |
+| `OPENAI_API_KEY` | Every graded run (official judge) |
+| `PARALLEL_API_KEY` | `parallel-fast`, `parallel-basic`, `parallel-advanced`, `parallel-turbo` |
+| `COMPATIBLE_API_KEY` | Default for `provider=compatible` |
+| Other provider names | Only the selected route (`ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, …) |
+
+## Run it
+
+Install the vendored harness once (Python 3.12):
+
+```bash
+cd packages/extract/ace-bench/vendor/parallel-search-evals
+uv sync --frozen --python 3.12
+```
+
+Inspect a local export (no provider calls):
+
+```bash
+cd packages/extract/ace-bench
+bun run parallel-search-evals -- --inspect --suite dsqa --source /absolute/path/DSQA-full.csv
+bun run parallel-search-evals -- --inspect --suite hle --source /absolute/path/hle.jsonl
+```
+
+Dry-run a smoke command (prints argv; does not call providers):
+
+```bash
+bun run parallel-search-evals -- \
+  --provider anthropic --model claude-sonnet-5 \
+  --suite dsqa --search-engine parallel-fast \
+  --source /absolute/path/DSQA-full.csv --limit 3 --max-workers 2
+```
+
+Add `--execute` only after the required env vars are set in the process
+environment. Default ACE-BENCH CI stays offline: `bun run test` uses synthetic
+local fixtures and never reads HLE or DSQA.
+
+Fine-tuned checkpoints served as OpenAI-compatible endpoints:
+[Fine-tuned models](/docs/ace-bench/fine-tuned-models).
