@@ -335,7 +335,7 @@ cd qwksearch-research-agent
 bun install
 
 # extract-webpage loads these siblings through their built dist/
-for p in extract-cite extract-youtube extract-pdf; do (cd packages/$p && bun run build); done
+for p in extract-cite extract-youtube extract-pdf; do (cd packages/extract/$p && bun run build); done
 
 cd packages/platform/qwksearch-mcp-server
 bun run start          # run the server on stdio

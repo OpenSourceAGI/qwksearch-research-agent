@@ -5,11 +5,12 @@ Libraries live under category folders that match the sections below
 (`packages/search/…`, `packages/extract/…`, `packages/render/…`,
 `packages/agents/…`, `packages/ui/…`, `packages/widgets/…`,
 `packages/finance/…`, `packages/platform/…`). Package names on npm are
-unchanged; only the monorepo path moved.
-
-Flat `packages/<name>` entries are **symlinks** to the category path so
-existing Vercel Root Directory settings (`packages/<name>/site`, etc.) keep
-working until those projects are retargeted.
+unchanged; only the monorepo path moved. Use the category path
+(`packages/extract/extract-pdf`, `packages/extract/extract-pdf/site`, and so
+on). Six git-tracked redirects remain so existing Vercel Root Directory
+settings still resolve: `ads-in-chat-answers`, `extract-pdf`,
+`language-model-training`, `react-weather-forecast`, `domain-rank`, and
+`investing`.
 
 ### 🔍 Search & Discovery → `packages/search/`
 

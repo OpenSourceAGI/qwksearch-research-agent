@@ -8,7 +8,7 @@ icon: FlaskConical
 guards extraction and research-search quality for the packages behind
 [extract.js.org](/docs).
 
-It lives in `packages/extract/ace-bench` and has two sections:
+It lives in `packages/extract/ace-bench` and has three sections:
 
 ### Article & cite extraction — 50 fixtures
 
@@ -29,6 +29,21 @@ It lives in `packages/extract/ace-bench` and has two sections:
 Each research run **randomly samples 100** questions, builds a test prompt +
 checked prompt, and asserts top results (fixture mocks in CI; live
 `agentSearch` optional). See [Research queries](/docs/ace-bench/research-queries).
+
+### Parallel Search Evals — DSQA (900) and text-only HLE
+
+| Suite | Questions | What it checks |
+| --- | ---: | --- |
+| `dsqa` | 900 | DeepSearchQA multi-step web research, complete answer sets |
+| `hle` | 2158 text-only | Humanity’s Last Exam rows with `image=""` |
+
+The official harness is vendored under
+`packages/extract/ace-bench/vendor/parallel-search-evals`. Modes are
+`baseline`, `parallel-fast`, `parallel-basic`, `parallel-advanced` and
+`parallel-turbo`. Grading uses official prompts with GPT-6 Sol and
+`OPENAI_API_KEY`. Corpora stay local. See
+[Parallel Search Evals](/docs/ace-bench/parallel-search-evals) and
+[Fine-tuned models](/docs/ace-bench/fine-tuned-models).
 
 ## Why a dedicated package
 
@@ -60,5 +75,7 @@ Root `bun run test` includes the package via the Vitest project registry.
 
 - [Fixture catalog](/docs/ace-bench/fixtures) — schema and how to add cases
 - [Research queries](/docs/ace-bench/research-queries) — corpus, sampling, prompts
+- [Parallel Search Evals](/docs/ace-bench/parallel-search-evals) — DSQA, HLE, modes, grading
+- [Fine-tuned models](/docs/ace-bench/fine-tuned-models) — Vast.ai checkpoints on a compatible endpoint
 - [Live QwkSearch API](/docs/ace-bench/live-api) — env vars and hooks
 - Package README: `packages/extract/ace-bench/README.md`

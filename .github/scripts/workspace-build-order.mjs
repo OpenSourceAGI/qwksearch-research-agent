@@ -38,8 +38,7 @@ export function readWorkspacePackages(root) {
   const packages = [];
 
   for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-    // Skip compatibility symlinks at packages/<old-name> → <category>/<name>
-    // (kept so Vercel Root Directory settings that still use flat paths resolve).
+    // Skip unexpected links; real packages live in category directories.
     if (entry.isSymbolicLink() || !entry.isDirectory()) continue;
 
     const entryPath = path.join(root, entry.name);

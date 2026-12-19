@@ -1,0 +1,113 @@
+---
+title: Fine-tuned models
+description: Evaluate a Vast.ai fine-tuned checkpoint on Parallel Search Evals through an OpenAI-compatible endpoint, with custom training data kept local.
+icon: Cpu
+---
+
+ACE-BENCH can score a **fine-tuned** model on Parallel Search Evals after the
+checkpoint is already served. Training on Vast.ai and preparing custom data
+happen outside this package. This path does not start paid Vast or model jobs.
+
+## What you supply locally
+
+| Input | Role |
+| --- | --- |
+| Custom training data | The JSONL / text files used to fine-tune. Kept on disk. Not an eval corpus. |
+| Served checkpoint | An OpenAI-compatible HTTP endpoint (`base_url`) for the fine-tuned model. |
+| Benchmark export | Local DSQA CSV or text-only HLE JSONL. See [Parallel Search Evals](/docs/ace-bench/parallel-search-evals). |
+
+Do not train on DSQA or HLE. The wrapper rejects a training-data path that is
+the same file as the benchmark source.
+
+Custom training data stays on the operator machine (or the Vast instance you
+already control). ACE-BENCH inspects that the path exists and is non-empty; it
+does not upload the files and does not download replacements.
+
+Typical local layouts:
+
+```text
+/absolute/path/custom-train.jsonl
+/absolute/path/custom-train/          # directory of local files
+```
+
+A synthetic example for CI lives at
+`packages/extract/ace-bench/src/fixtures/parallel-search/synthetic-train.jsonl`.
+
+## Compatible endpoint
+
+Fine-tuned and self-hosted models use `provider=compatible`:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `base_url` | yes | Endpoint origin. HTTPS remotely; HTTP only on localhost or loopback. |
+| `api` | yes | `chat` (Chat Completions) or `responses`. |
+| `max_tokens` | yes | Explicit positive output cap. |
+| `api_key_env` | no | Environment variable **name**. Default `COMPATIBLE_API_KEY`. |
+| `model` | yes | Exact id exposed by the served checkpoint. |
+
+Serve the Vast.ai checkpoint with any OpenAI-compatible server you already run
+(for example vLLM). Point `base_url` at that server. ACE-BENCH does not rent a
+GPU and does not call the Vast.ai API.
+
+## Smoke command
+
+Default smoke uses `limit=3` and `max_workers=1`. Dry-run prints the official
+harness argv and the required env **names**:
+
+```bash
+cd packages/extract/ace-bench
+
+# Training data stays local. Benchmark export stays local.
+bun run parallel-search-evals -- --finetune \
+  --training-data /absolute/path/custom-train.jsonl \
+  --base-url https://your-served-endpoint.example/v1 \
+  --model your-finetune-id \
+  --api chat \
+  --max-tokens 4096 \
+  --api-key-env COMPATIBLE_API_KEY \
+  --suite dsqa \
+  --search-engine baseline \
+  --source /absolute/path/DSQA-full.csv \
+  --limit 3 \
+  --max-workers 1
+```
+
+`--execute` runs the vendored harness after these names are set in the
+environment (values are never passed on the command line):
+
+| Name | Smoke (`baseline`) | Search mode |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | required (GPT-6 Sol grader) | required |
+| `COMPATIBLE_API_KEY` or your `api_key_env` | required | required |
+| `PARALLEL_API_KEY` | not used | required |
+
+HLE smoke is the same shape with `--suite hle` and a local JSONL `--source`.
+HLE still requires the export SHA-256; the wrapper computes it from the local
+file when you omit `--source-sha256`.
+
+A three-question smoke is a wiring check. Full scores need `limit=None` on the
+complete local export, matched settings, and a private run directory.
+
+## Programmatic API
+
+```ts
+import { buildFineTuneEval, inspectTrainingData } from 'ace-bench';
+
+inspectTrainingData('/absolute/path/custom-train.jsonl');
+
+const { command } = buildFineTuneEval({
+  trainingData: '/absolute/path/custom-train.jsonl',
+  baseUrl: 'https://your-served-endpoint.example/v1',
+  model: 'your-finetune-id',
+  suite: 'dsqa',
+  source: '/absolute/path/DSQA-full.csv',
+  api: 'chat',
+  maxTokens: 4096,
+  apiKeyEnv: 'COMPATIBLE_API_KEY',
+  searchEngine: 'baseline',
+  limit: 3,
+});
+```
+
+`command.requiredEnv` lists names only. `executeParallelSearchEval` refuses to
+run when those names are unset.
