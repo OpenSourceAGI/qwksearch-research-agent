@@ -41,7 +41,10 @@
 			"/trpc/*",
 			"/webapi/*",
 			"/oidc/*",
-			"/f/*"
+			"/f/*",
+			"/.well-known/web-identity",
+			"/fedcm.json",
+			"/fedcm/*"
 		]
 	},
 	"vars": {
