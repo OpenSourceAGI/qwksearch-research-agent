@@ -12,7 +12,7 @@ app/                Next.js App Router
     agent/ auth/ search/ scraper/ doc/ docs/ speech/ news/
     notebooklm/ geolocation/ openapi/ admin/ config/ user/
   docs/             the help site (see documentation.md)
-  (home)/blog/      Fumadocs blog: list, post, tags (MDX in content/blog)
+  (home)/blog/      Fumadocs blog: list, announcement posts, tags (MDX in content/blog)
   admin/ c/ enterprise/ features/ legal/ library/ login/
   news/ settings/ workspace/
 lib/                the app's own logic

@@ -1,20 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { blogAuthors, blogSource } from '@/lib/source';
+import { blogSource } from '@/lib/source';
 import { findPost } from '@/lib/blog';
+import { estimateReadMinutes } from '@/lib/blog/announcement';
+import { tocFromMarkdown } from '@/lib/blog/toc';
 import { getMDXComponents } from '@/components/mdx';
-import {
-  BlogAuthors,
-  BlogBackLink,
-  BlogBody,
-  BlogDate,
-  BlogDescription,
-  BlogHeader,
-  BlogPage,
-  BlogPostNav,
-  BlogTags,
-  BlogTitle,
-} from '@/components/blog';
+import { BlogAnnouncement } from '@/components/blog/announcement';
 import { BlogArticle } from '@/components/blog/BlogArticle';
 import { PaperArticle } from '@/components/blog/paper/PaperArticle';
 import { isPaperPost } from '@/lib/blog/is-paper-post';
@@ -76,23 +67,18 @@ export default async function Page({ params }: Props) {
 
   if (page && found) {
     const { post, newer, older } = found;
-    const { body: MDX, toc } = await page.data.load();
+    const { body: MDX } = await page.data.load();
 
     return (
-      <BlogPage toc={toc}>
-        <BlogHeader>
-          <BlogBackLink href="/blog" />
-          <BlogTitle>{post.title}</BlogTitle>
-          <BlogDescription>{post.description}</BlogDescription>
-          <BlogAuthors authors={post.authors} />
-          <BlogTags tags={post.tags} />
-          {post.date && <BlogDate date={post.date} />}
-        </BlogHeader>
-        <BlogBody>
-          <MDX components={getMDXComponents()} />
-        </BlogBody>
-        <BlogPostNav newer={newer} older={older} />
-      </BlogPage>
+      <BlogAnnouncement
+        post={post}
+        toc={tocFromMarkdown(page.data.content)}
+        readMinutes={estimateReadMinutes(page.data.content)}
+        newer={newer}
+        older={older}
+      >
+        <MDX components={getMDXComponents()} />
+      </BlogAnnouncement>
     );
   }
 

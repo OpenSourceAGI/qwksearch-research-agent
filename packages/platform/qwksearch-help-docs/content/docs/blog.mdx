@@ -5,14 +5,14 @@ description: Public Fumadocs blog at /blog, with tags, authors, and the admin ed
 
 # Blog
 
-QwkSearch ships a public blog at **`/blog`**. Posts live as MDX under `apps/qwksearch-web/content/blog`. The listing, post pages, and tag pages use the Fumadocs blog layout (authors, tags, newer/older navigation). Admins can still draft extra posts at **`/admin/blog`**; published D1 posts whose slug is not already in the MDX collection remain reachable.
+QwkSearch ships a public blog at **`/blog`**. Posts live as MDX under `apps/qwksearch-web/content/blog`. The listing and tag pages use Fumadocs cards. A regular post page shows the category, date, title, author names, estimated read time, Copy Link, a heading table of contents, and the article body, with newer/older links. Admins can still draft extra posts at **`/admin/blog`**; published D1 posts whose slug is not already in the MDX collection remain reachable.
 
 ## Public routes
 
 | Route | Purpose |
 | --- | --- |
 | `/blog` | Post cards, newest first |
-| `/blog/[slug]` | Article with authors, tags, and newer/older links |
+| `/blog/[slug]` | Regular post: category, date, title, authors, read time, Copy Link, heading contents, newer/older |
 | `/blog/tags` | Every tag |
 | `/blog/tags/[tag]` | Posts for one tag |
 | `/blog/qwk-citecomp-deep-research` | CiteComp paper release (paper layout) |
