@@ -19,17 +19,12 @@ packages/extract/extract-pdf/site       # extract-pdf + extract-webpage docs + l
 packages/search/domain-rank/site
 ```
 
-Category globs are listed by name (not `packages/*/*`) so flat compatibility
-symlinks at `packages/<name>` are not mistaken for a second workspace copy.
+Category globs are listed by name (`packages/search/*`, `packages/extract/*`,
+and the other category folders) so each library is a workspace once.
 
-Packages are grouped under category folders that mirror `packages/readme.md`:
+Packages live only under the category folders that mirror `packages/readme.md`:
 `search/`, `extract/`, `render/`, `agents/`, `ui/`, `widgets/`, `finance/`,
 `platform/`. Put a new library in the matching category.
-
-Flat `packages/<name>` paths are compatibility **symlinks** into the category
-tree (for Vercel Root Directory settings that still use the old path). Workspace
-globs list those category folders explicitly so the symlinks are not installed
-twice.
 
 The apps are listed one by one rather than globbed as `apps/*`, so that a root
 `bun install` cannot walk into `apps/qwk-in-lobe`. A new app is a new line here.

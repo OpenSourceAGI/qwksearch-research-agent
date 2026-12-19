@@ -5,11 +5,8 @@ Libraries live under category folders that match the sections below
 (`packages/search/…`, `packages/extract/…`, `packages/render/…`,
 `packages/agents/…`, `packages/ui/…`, `packages/widgets/…`,
 `packages/finance/…`, `packages/platform/…`). Package names on npm are
-unchanged; only the monorepo path moved.
-
-Flat `packages/<name>` entries are **symlinks** to the category path so
-existing Vercel Root Directory settings (`packages/<name>/site`, etc.) keep
-working until those projects are retargeted.
+unchanged; only the monorepo path moved. Packages live only in those category
+folders as real directories.
 
 ### 🔍 Search & Discovery → `packages/search/`
 

@@ -80,8 +80,8 @@ cd packages/<category>/<name> && bun run test   # much faster while iterating
 
 Workspaces are per-category globs (`packages/search/*`, `packages/extract/*`, … ui,
 widgets, finance, platform), `packages/render/render-url-to-html/*` (the two scrapers
-are their own workspaces) and listed `apps/*` entries. Flat `packages/<name>` symlinks
-exist only for Vercel Root Directory compatibility.
+are their own workspaces) and listed `apps/*` entries. Packages live only at
+`packages/<category>/<name>`.
 
 ## Recipes
 
