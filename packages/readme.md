@@ -7,10 +7,8 @@ Libraries live under category folders that match the sections below
 `packages/finance/…`, `packages/platform/…`). Package names on npm are
 unchanged; only the monorepo path moved. Use the category path
 (`packages/extract/extract-pdf`, `packages/extract/extract-pdf/site`, and so
-on). Six git-tracked redirects remain so existing Vercel Root Directory
-settings still resolve: `ads-in-chat-answers`, `extract-pdf`,
-`language-model-training`, `react-weather-forecast`, `domain-rank`, and
-`investing`.
+on). Packages live only in those category folders as real directories.
+
 
 ### 🔍 Search & Discovery → `packages/search/`
 
