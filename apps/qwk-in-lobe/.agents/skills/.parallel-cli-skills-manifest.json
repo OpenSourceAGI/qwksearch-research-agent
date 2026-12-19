@@ -1,0 +1,25 @@
+{
+  "source": "https://skills.parallel.ai/index.json",
+  "ref": "main",
+  "installed_skills": [
+    "migrate-to-parallel",
+    "parallel-api",
+    "parallel-cli-setup",
+    "parallel-data-enrichment",
+    "parallel-decide",
+    "parallel-deep-research",
+    "parallel-findall",
+    "parallel-mcp-setup",
+    "parallel-memory",
+    "parallel-monitor",
+    "parallel-search-evaluation",
+    "parallel-search-setup",
+    "parallel-web-extract",
+    "parallel-web-monitor",
+    "parallel-web-search",
+    "result",
+    "status"
+  ],
+  "installed_at": 1797684773,
+  "managed_by": "parallel-cli"
+}
