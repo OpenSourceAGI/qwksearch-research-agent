@@ -76,3 +76,17 @@ apps/*/bun.lock
 packages/search/search-web-api/test/engine-health-report.json
 packages/search/search-web-api/test/engine-health-summary.txt
 .vercel
+
+# ACE-BENCH Parallel Search Evals: local corpora, run artifacts, vendor venv.
+# The harness never bundles DSQA/HLE; keep operator copies out of git.
+packages/extract/ace-bench/vendor/parallel-search-evals/.venv/
+packages/extract/ace-bench/vendor/parallel-search-evals/.uv-cache/
+packages/extract/ace-bench/vendor/parallel-search-evals/.pytest_cache/
+packages/extract/ace-bench/vendor/parallel-search-evals/**/__pycache__/
+packages/extract/ace-bench/vendor/parallel-search-evals/*.egg-info/
+packages/extract/ace-bench/vendor/parallel-search-evals/runs/
+packages/extract/ace-bench/vendor/parallel-search-evals/data/
+packages/extract/ace-bench/runs/
+packages/extract/ace-bench/**/DSQA-full.csv
+packages/extract/ace-bench/**/hle*.jsonl
+!packages/extract/ace-bench/src/fixtures/parallel-search/synthetic-hle.jsonl
