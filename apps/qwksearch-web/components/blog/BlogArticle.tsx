@@ -63,7 +63,7 @@ export function BlogArticle({
               {tags.map((tag) => (
                 <Link
                   key={tag}
-                  href={`/blog?tag=${encodeURIComponent(tag)}`}
+                  href={`/blog/tags/${encodeURIComponent(tag)}`}
                   className="rounded-full border border-border bg-secondary/60 px-2.5 py-0.5 text-xs font-medium text-muted-foreground hover:text-foreground"
                 >
                   {tag}

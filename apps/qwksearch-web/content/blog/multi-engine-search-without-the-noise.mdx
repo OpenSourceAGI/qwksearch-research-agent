@@ -1,0 +1,19 @@
+---
+title: Multi-engine search without the noise
+description: Why aggregating 75+ search adapters still needs ranking, domain signals, and a calm results UI.
+date: 2026-03-08
+tags: [search, engineering]
+authors: [morgan]
+---
+
+More engines are not automatically better answers. Without ranking and domain context, you drown in duplicates.
+
+QwkSearch fans a query out through adapters, then folds results with domain rank and source labels so the first screen stays readable.
+
+## Design principles
+
+1. **Dedupe early** — identical URLs collapse before the UI renders
+2. **Surface provenance** — engine + domain badges stay visible
+3. **Defer clutter** — filters and advanced engines stay one click away
+
+The goal is speed with accountability: you should know *where* a result came from before you open it.
