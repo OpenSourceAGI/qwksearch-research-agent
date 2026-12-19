@@ -22,9 +22,14 @@ packages/search/domain-rank/site
 Category globs are listed by name (`packages/search/*`, `packages/extract/*`,
 and the other category folders) so each library is a workspace once.
 
-Packages live only under the category folders that mirror `packages/readme.md`:
+Packages live under the category folders that mirror `packages/readme.md`:
 `search/`, `extract/`, `render/`, `agents/`, `ui/`, `widgets/`, `finance/`,
 `platform/`. Put a new library in the matching category.
+
+Six `packages/<name>` redirects remain for Vercel projects whose Root
+Directory still uses the old flat path: `ads-in-chat-answers`,
+`extract-pdf`, `language-model-training`, `react-weather-forecast`,
+`domain-rank`, and `investing`. New work should use the category path.
 
 The apps are listed one by one rather than globbed as `apps/*`, so that a root
 `bun install` cannot walk into `apps/qwk-in-lobe`. A new app is a new line here.
