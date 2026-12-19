@@ -171,7 +171,16 @@ describe('urlRules', () => {
   });
 
   describe('impl validation', () => {
-    const validImpls = ['naive', 'jina', 'browserless', 'search1api', 'exa', 'firecrawl', 'tavily'];
+    const validImpls = [
+      'naive',
+      'jina',
+      'browserless',
+      'search1api',
+      'exa',
+      'firecrawl',
+      'tavily',
+      'parallel',
+    ];
 
     it('should only use valid crawler implementations', () => {
       crawUrlRules.forEach((rule, index) => {
