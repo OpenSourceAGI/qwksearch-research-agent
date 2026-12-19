@@ -5,8 +5,10 @@ Libraries live under category folders that match the sections below
 (`packages/search/…`, `packages/extract/…`, `packages/render/…`,
 `packages/agents/…`, `packages/ui/…`, `packages/widgets/…`,
 `packages/finance/…`, `packages/platform/…`). Package names on npm are
-unchanged; only the monorepo path moved. Packages live only in those category
-folders as real directories.
+unchanged; only the monorepo path moved. Use the category path
+(`packages/extract/extract-pdf`, `packages/extract/extract-pdf/site`, and so
+on). Packages live only in those category folders as real directories.
+
 
 ### 🔍 Search & Discovery → `packages/search/`
 
