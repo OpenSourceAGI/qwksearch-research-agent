@@ -12,6 +12,15 @@ const nextConfig = {
       {
         hostname: "s2.googleusercontent.com",
       },
+      // Fumadocs blog covers and author avatars render with next/image.
+      {
+        protocol: "https",
+        hostname: "avatars.githubusercontent.com",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
     ],
   },
   typescript: {
@@ -29,6 +38,36 @@ const nextConfig = {
   transpilePackages: ["legal-terms-privacy-policy", "quantum-sphere-loading-icon", "shadcn-theme-menu", "chat-agent-toolkit", "extract-webpage", "search-web-api", "qwksearch-help-docs"],
 
   turbopack: {
+    rules: {
+      // `next dev` is Turbopack. Blog posts are `.mdx` collected with
+      // `import.meta.glob`; without a module type Turbopack 500s the route
+      // (`Unknown module type`). `?raw` stays a string so frontmatter can be
+      // parsed; every other import is compiled to a React component. The
+      // production vinext build compiles the same files with
+      // `helpDocsMdxPlugin()` instead. `@mdx-js/loader` alone leaves the YAML
+      // block in the body. Turbopack runs the loader list last-to-first, so
+      // the strip loader is listed after `@mdx-js/loader`.
+      "*.mdx": [
+        {
+          condition: { query: /[?&]raw(?:&|$)/ },
+          type: "raw",
+        },
+        {
+          loaders: ["@mdx-js/loader", "./lib/mdx/strip-frontmatter-loader.cjs"],
+          as: "*.js",
+        },
+      ],
+      "*.md": [
+        {
+          condition: { query: /[?&]raw(?:&|$)/ },
+          type: "raw",
+        },
+        {
+          loaders: ["@mdx-js/loader", "./lib/mdx/strip-frontmatter-loader.cjs"],
+          as: "*.js",
+        },
+      ],
+    },
     resolveAlias: {
       // `@moonshine-ai/moonshine-js` (reached from the root layout through
       // `use-voice-control`) contains a pre-bundled onnxruntime-web whose

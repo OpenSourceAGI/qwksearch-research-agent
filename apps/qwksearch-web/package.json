@@ -152,6 +152,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.54.6",
     "@libsql/client": "^0.18.0",
+    "@mdx-js/loader": "^3.1.1",
     "@next/bundle-analyzer": "^16.3.4",
     "@types/node": "^26.5.0",
     "@types/react": "^19.2.18",

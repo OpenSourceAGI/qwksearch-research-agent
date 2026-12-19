@@ -1,26 +1,40 @@
 ---
 title: Blog
-description: Public blog listing and admin publishing for QwkSearch product updates.
+description: Public Fumadocs blog at /blog, with tags, authors, and the admin editor.
 ---
 
 # Blog
 
-QwkSearch ships a marketing blog at **`/blog`** with an admin editor at **`/admin/blog`**.
+QwkSearch ships a public blog at **`/blog`**. Posts live as MDX under `apps/qwksearch-web/content/blog`. The listing, post pages, and tag pages use the Fumadocs blog layout (authors, tags, newer/older navigation). Admins can still draft extra posts at **`/admin/blog`**; published D1 posts whose slug is not already in the MDX collection remain reachable.
 
 ## Public routes
 
 | Route | Purpose |
 | --- | --- |
-| `/blog` | Posts directory: sidebar topics, search, grid/list toggle |
-| `/blog?tag=` | Filter published posts by tag |
-| `/blog/[slug]` | Article page (hero, Markdown body, author bio, related, CTA) |
-| `/blog?tag=paper` | Paper releases using the corporate research layout |
+| `/blog` | Post cards, newest first |
+| `/blog/[slug]` | Article with authors, tags, and newer/older links |
+| `/blog/tags` | Every tag |
+| `/blog/tags/[tag]` | Posts for one tag |
+| `/blog/qwk-citecomp-deep-research` | CiteComp paper release (paper layout) |
+| `/blog?tag=paper` | Redirects to `/blog/tags/paper` |
 
-Only posts with status `published` are visible. Drafts stay in the admin panel.
+Paper-tagged posts keep the research layout: rails grid, Human/Machine reading toggle, optional benchmark figure, and related papers.
 
-Tag a post with **`paper`** (or `paper-release`) to render the Parallel-style paper layout: rails grid, mono metadata, Human/Machine reading toggle, optional benchmark figure + methodology aside, dark code block, and related papers grid. Ordinary marketing posts keep the Untitled-style article layout.
+## Writing a post
 
-Migrations `0017_add_blog_posts.sql` and `0018_seed_paper_release.sql` seed sample Qwk articles (including one CiteComp paper release) so the listing looks real after migrate.
+Add `content/blog/<slug>.mdx` with frontmatter:
+
+```mdx
+---
+title: Cite once, write everywhere
+description: Short summary for the card.
+date: 2026-03-01
+tags: [product, research]
+authors: [alex]
+---
+```
+
+`authors` keys are registered in `lib/source.ts` (`alex`, `morgan`, `sam`, `qwksearch`). Cover images and remote avatars need their hosts in `next.config` `images.remotePatterns`.
 
 ## Admin
 
@@ -29,7 +43,7 @@ Sign in with an address listed in `ADMIN_EMAILS` (or `ADMIN_EMAIL`), then open *
 1. **New post** creates a draft.
 2. Edit title, slug, tags, excerpt, cover image URL, author / role / bio, and Markdown content.
 3. **Publish** sets status to `published` and records `published_at`.
-4. **Unpublish** returns a live post to draft (it disappears from `/blog`).
+4. **Unpublish** returns a live post to draft.
 5. **Delete** removes the row permanently.
 
 API surfaces used by the panel:
@@ -37,11 +51,11 @@ API surfaces used by the panel:
 - `GET` / `POST` `/api/admin/blog`
 - `GET` / `PATCH` / `DELETE` `/api/admin/blog/[id]`
 
-Public read APIs (no auth):
+Public read APIs (no auth) still read the D1 table:
 
 - `GET` `/api/blog`
 - `GET` `/api/blog/[slug]`
 
 ## Storage
 
-Posts live in the D1 table `blog_posts` (migration `0017_add_blog_posts.sql`). Apply migrations with the usual `db:migrate` / deploy pipeline before relying on the feature in production.
+Canonical public posts are MDX in `content/blog`. The D1 table `blog_posts` (migrations `0017_add_blog_posts.sql` and `0018_seed_paper_release.sql`) still backs the admin publisher and any extra published posts.

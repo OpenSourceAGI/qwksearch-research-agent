@@ -11,6 +11,7 @@ import '@/lib/debug/marks/research-agent-ui-end';
 import '@/lib/debug/marks/auth-client-begin';
 import { authClient } from '@/lib/auth/client';
 import '@/lib/debug/marks/auth-client-end';
+import { usePathname } from 'next/navigation';
 import { SettingsModalProvider } from '@/components/Settings/SettingsModal';
 import { config, listFooterLinks } from '@/lib/config/site';
 import { traceSsr } from '@/lib/debug/ssr-trace';
@@ -23,6 +24,11 @@ import { traceSsr } from '@/lib/debug/ssr-trace';
  * to the web app: its auth client, its site config, and its settings modal.
  */
 export function Providers({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  // The Fumadocs Home Layout already draws the `/blog` navbar. The app dock
+  // is `position: fixed` in the same corner and covered the QwkSearch mark.
+  const showDock = !pathname?.startsWith('/blog');
+
   traceSsr('providers:render', {
     hasAuthClient: Boolean(authClient),
     baseUrl: config.baseUrl,
@@ -32,6 +38,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QwkSearchProviders
       authClient={authClient}
       ChromeProvider={SettingsModalProvider}
+      showDock={showDock}
       config={{
         appName: config.appName,
         defaultSummarizePrompt: config.defaultSummarizePrompt,

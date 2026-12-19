@@ -75,7 +75,7 @@ export function PaperHero({
             {displayTags.map((tag) => (
               <Link
                 key={tag}
-                href={`/blog?tag=${encodeURIComponent(tag)}`}
+                href={`/blog/tags/${encodeURIComponent(tag)}`}
                 className="rounded border border-[var(--paper-stroke)] bg-[var(--paper-muted)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--paper-tertiary)] transition-colors hover:text-foreground"
               >
                 {tag}
