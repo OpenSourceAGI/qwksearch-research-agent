@@ -410,7 +410,7 @@
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "extract-cite": "^1.0.21",
-        "extract-pdf": "^0.1.461",
+        "extract-pdf": "workspace:*",
         "extract-webpage": "^1.2.420",
         "extract-youtube": "^1.0.539",
         "fumadocs-core": "^16.15.17",

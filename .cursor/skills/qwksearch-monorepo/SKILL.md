@@ -36,7 +36,7 @@ things look similar:
 | Full citation (APA/MLA/Chicago) with an LLM, confidence, author bios | `extract-cite` | extract-cite |
 | PDF → structured HTML, optional Docling OCR | `extract-pdf` | extract-pdf |
 | YouTube transcripts without a browser | `extract-youtube` | extract-youtube |
-| Article & cite extraction + research/queries benchmark (50 fixtures + Quora/science corpora) | `ace-bench` | ace-bench |
+| Article & cite extraction + research/queries + Parallel Search Evals (50 fixtures + Quora/science corpora + DSQA/HLE) | `ace-bench` | ace-bench |
 | Domain rank, source label, favicon | `domain-rank` | domain-rank |
 | JS-rendered page → HTML (self-hosted Puppeteer/JSDOM) | `render-url-to-html` | render-url-to-html |
 | JS-rendered page → HTML (Cloudflare Worker + sessions) | `html-renderer-api` | html-renderer-api |
@@ -80,8 +80,10 @@ cd packages/<category>/<name> && bun run test   # much faster while iterating
 
 Workspaces are per-category globs (`packages/search/*`, `packages/extract/*`, … ui,
 widgets, finance, platform), `packages/render/render-url-to-html/*` (the two scrapers
-are their own workspaces) and listed `apps/*` entries. Flat `packages/<name>` symlinks
-exist only for Vercel Root Directory compatibility.
+are their own workspaces) and listed `apps/*` entries. Packages live at
+`packages/<category>/<name>`. Six `packages/<name>` redirects remain for
+Vercel Root Directory settings: ads-in-chat-answers, extract-pdf,
+language-model-training, react-weather-forecast, domain-rank, and investing.
 
 ## Recipes
 

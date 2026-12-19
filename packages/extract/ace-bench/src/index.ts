@@ -1,6 +1,7 @@
 /**
  * ACE-BENCH — Article & Cite Extraction Benchmark, plus research / queries
- * benchmarking (Quora + science corpora, random-100 sampling).
+ * benchmarking (Quora + science corpora, random-100 sampling) and Parallel
+ * Search Evals (DSQA + text-only HLE) through the vendored official harness.
  *
  * Vitest-friendly fixtures and runners for extract.js.org packages
  * (webpage, PDF, YouTube) plus QwkSearch cite search and research queries.
@@ -84,3 +85,44 @@ export {
   runResearchQueries,
   runResearchSample,
 } from "./research/index";
+
+/** Parallel Search Evals (DSQA + text-only HLE) via the vendored official harness. */
+export type {
+  ParallelSearchSuite,
+  ParallelSearchMode,
+  ParallelSearchProvider,
+  CompatibleApi,
+  ParallelSearchEvalOptions,
+  FineTuneEvalOptions,
+  SourceInspection,
+  TrainingDataInspection,
+  BuiltEvalCommand,
+} from "./parallel-search/index";
+
+export {
+  PARALLEL_SEARCH_EVALS_UPSTREAM,
+  DSQA_PINNED_SHA256,
+  PARALLEL_SEARCH_SUITES,
+  PARALLEL_SEARCH_MODES,
+  PARALLEL_SEARCH_JUDGE,
+  PARALLEL_SEARCH_DEFAULTS,
+  PARALLEL_SEARCH_ENV,
+  isParallelSearchSuite,
+  isParallelSearchMode,
+  aceBenchRoot,
+  parallelSearchEvalsRoot,
+  parallelSearchFixtureRoot,
+  sha256File,
+  assertLocalSourcePath,
+  inspectBenchmarkSource,
+  resolveProvider,
+  requiredEnvVars,
+  validateParallelSearchEvalOptions,
+  buildParallelSearchEvalArgs,
+  buildParallelSearchEvalCommand,
+  missingRequiredEnv,
+  inspectTrainingData,
+  buildFineTuneEval,
+  executeParallelSearchEval,
+  harnessPythonPath,
+} from "./parallel-search/index";

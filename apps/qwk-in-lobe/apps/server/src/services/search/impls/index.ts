@@ -7,6 +7,7 @@ import { GoogleImpl } from './google';
 import { JinaImpl } from './jina';
 import { KagiImpl } from './kagi';
 import { OctenImpl } from './octen';
+import { ParallelImpl } from './parallel';
 import { QwkSearchImpl } from './qwksearch';
 import { Search1APIImpl } from './search1api';
 import { SearXNGImpl } from './searxng';
@@ -27,6 +28,8 @@ export enum SearchImplType {
   Kagi = 'kagi',
   /** Octen Web Search (`https://api.octen.ai/search`). */
   Octen = 'octen',
+  /** Parallel Search (`https://api.parallel.ai/v1/search`). Requires `PARALLEL_API_KEY`. */
+  Parallel = 'parallel',
   /** QwkSearch's own fan-out across 100+ engines (Worker A `/api/agent/search`). */
   QwkSearch = 'qwksearch',
   Search1API = 'search1api',
@@ -88,6 +91,10 @@ export const createSearchServiceImpl = (
 
     case SearchImplType.Octen: {
       return new OctenImpl();
+    }
+
+    case SearchImplType.Parallel: {
+      return new ParallelImpl();
     }
 
     case SearchImplType.QwkSearch: {
