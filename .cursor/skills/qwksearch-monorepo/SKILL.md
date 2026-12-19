@@ -81,9 +81,8 @@ cd packages/<category>/<name> && bun run test   # much faster while iterating
 Workspaces are per-category globs (`packages/search/*`, `packages/extract/*`, … ui,
 widgets, finance, platform), `packages/render/render-url-to-html/*` (the two scrapers
 are their own workspaces) and listed `apps/*` entries. Packages live at
-`packages/<category>/<name>`. Six `packages/<name>` redirects remain for
-Vercel Root Directory settings: ads-in-chat-answers, extract-pdf,
-language-model-training, react-weather-forecast, domain-rank, and investing.
+`packages/<category>/<name>`. Vercel Root Directory settings should use those
+same category paths.
 
 ## Recipes
 
