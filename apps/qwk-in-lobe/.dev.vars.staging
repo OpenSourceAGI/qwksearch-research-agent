@@ -1,0 +1,3 @@
+NEXT_PUBLIC_BASE_URL=https://opensourceagi.app
+WORKER_NAME_DEV=opensourceagi-app
+WORKER_NAME_PROD=lobe
