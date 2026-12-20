@@ -77,6 +77,9 @@ describe('route classification', () => {
   it('never serves the SPA shell for backend prefixes', () => {
     expect(isBackendPath('/trpc/lambda/user.getUserState')).toBe(true);
     expect(isBackendPath('/f/abc')).toBe(true);
+    expect(isBackendPath('/.well-known/web-identity')).toBe(true);
+    expect(isBackendPath('/fedcm.json')).toBe(true);
+    expect(isBackendPath('/fedcm/accounts')).toBe(true);
     expect(isBackendPath('/agent/123')).toBe(false);
   });
 });
