@@ -5,17 +5,31 @@
   "type": "module",
   "bin": {
     "share-img": "bin/share-image.mjs",
-    "share-image": "bin/share-image.mjs"
+    "share-image": "bin/share-image.mjs",
+    "share-img-api": "bin/share-image-api.mjs"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
   "files": [
-    "bin"
+    "bin",
+    "dist",
+    "README.md"
   ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "test": "node --test test/cli.test.mjs",
-    "demo": "node test/demo.mjs"
+    "build": "tsc --project tsconfig.json",
+    "pretest": "bun run build",
+    "test": "node --test test/cli.test.mjs test/api.test.mjs",
+    "demo": "bun run build && node test/demo.mjs",
+    "demo:api": "bun run build && node dist/api.js"
   },
   "engines": {
     "node": ">=18"
@@ -30,5 +44,9 @@
   "license": "UNLICENSED",
   "dependencies": {
     "sharp": "^0.35.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "typescript": "^5.9.3"
   }
 }

@@ -274,12 +274,6 @@ function EngineMarquee() {
 
   return (
     <section className="relative py-10">
-      <Reveal className="mx-auto mb-6 max-w-2xl px-4 text-center">
-        <p className="text-muted-foreground text-xs font-medium tracking-[0.2em] uppercase">
-          One query, every index
-        </p>
-      </Reveal>
-
       <div className="space-y-3">
         {rows.map((row, index) => (
           <Marquee

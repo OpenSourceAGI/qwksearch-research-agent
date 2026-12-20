@@ -79,6 +79,8 @@ category paths, for example `packages/widgets/ads-in-chat-answers/demo` and
 
 - <a href="https://www.npmx.dev/package/ads-in-chat-answers"><img src="https://img.shields.io/npm/dm/ads-in-chat-answers.svg" alt="Monthly Downloads"></a> **ads-in-chat-answers** — Sponsored placements for AI chat answers: a labelled product-carousel ad under an answer and one sponsored "Learn more about …" follow-up question, chosen by a relevance-gated, second-price keyword auction that runs after the answer is written. Ships the React components, a self-serve advertiser panel where an LLM proposes the keywords to buy, a Worker-safe handler, and a Vercel demo of how the placements work.
 
+- <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/dm/share-img.svg" alt="Monthly Downloads"></a> **share-img** — Uploads images to Imgur anonymously by URL, file, or folder and prints the Imgur link for each one. JPEG is converted to PNG. Ships a Node CLI and a local HTTP API with a Scalar demo.
+
 ### 📈 Investing & Finance → `packages/finance/`
 
 - <a href="https://www.npmx.dev/package/investing"><img src="https://img.shields.io/npm/dm/investing.svg" alt="Monthly Downloads"></a> **investing** — Investment utilities, trading agents and financial data tools: an Alpaca brokerage client, Yahoo/Finnhub/SEC stock data behind a unified quote service, XGBoost timeseries correlation, a Polymarket sync/analysis layer over Cloudflare D1, and LangGraph bull-vs-bear debate agents. Includes the PredictionAgent prediction-market core on `investing/prediction-agent` — multi-agent event analysis, Kalshi (DFlow) and Polymarket (Dome) data clients, and cross-platform arbitrage detection.
