@@ -1,0 +1,12 @@
+# Scrape resume + verbose rebuilds stay local; only scholars.csv + scholar-labels.json are committed.
+out/authors.ndjson
+out/results.json
+out/fields/
+out/subfields/
+out/.cache/
+out/cursor.json
+out/progress.json
+out/state.json
+out/run.log
+out/errors.log
+out/*.tmp
