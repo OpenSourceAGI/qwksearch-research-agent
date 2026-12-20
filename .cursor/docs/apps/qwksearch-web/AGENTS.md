@@ -4,6 +4,16 @@ The deployed product: Next.js (App Router) via **vinext** on **Cloudflare
 Workers**, with D1 (Drizzle), KV, R2 and Better Auth. Full notes in
 [`../../architecture/web-app.md`](../../architecture/web-app.md).
 
+## Public blog
+
+`/blog` is the Fumadocs blog under `app/(home)/blog`. Collection files live in
+`content/blog` and load through `lib/source.ts` (`blogSource`, `blogAuthors`).
+The Worker cannot scan the filesystem, so the source uses `import.meta.glob`
+and the same `helpDocsMdxPlugin()` compile as `/docs`. Regular posts use the
+announcement layout (category, date, title, authors, read time, Copy Link,
+heading contents). Paper-tagged posts still render the research layout.
+`/admin/blog` remains the D1 publisher.
+
 ## Wire up, don't reimplement
 
 Route handlers under `app/api/*` are **thin**: parse, authorize, delegate to a

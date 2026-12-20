@@ -174,7 +174,7 @@ component_management:
     - component_id: package-searxng-search-cloudflare
       name: "Package: searxng-search-cloudflare"
       paths:
-        - packages/searxng-search-cloudflare/**
+        - packages/search/search-web-api/searxng-service-setup/**
     - component_id: package-shadcn-app-dock
       name: "Package: shadcn-app-dock"
       paths:
@@ -218,7 +218,7 @@ ignore:
   - "**/*.d.ts"
   - "**/*.gen.ts"
   - "packages/agents/language-model-training/**"
-  - "packages/searxng-search-cloudflare/**"
+  - "packages/search/search-web-api/searxng-service-setup/**"
   # A vendored pnpm workspace that no coverage job installs or runs; without
   # this it would land in the "Apps" component via `apps/**`.
   - "apps/qwk-in-lobe/**"

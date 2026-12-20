@@ -49,6 +49,15 @@ Upload one or many images to Imgur by URL, file or folder and get the Imgur link
 
 JPEG (`.jpg`, `.jpeg`) files are converted to PNG before uploading. PNG files stay PNG — nothing is ever converted to JPEG.
 
+Shared upload logic lives in TypeScript under `src/`. The published CLI entry stays a small `bin/share-image.mjs` wrapper so flags, stdout, stderr, exit codes, and clipboard copy stay the same.
+
+From a clone of this repo, build once before running the CLI or the API demo:
+
+```sh
+cd packages/widgets/share-image
+bun run build
+```
+
 ## Install
 
 Run it without installing:
@@ -113,6 +122,7 @@ The `Scanning`, `Found`, `[n/total] Uploading` and `Done` lines are progress, pr
 | --- | --- |
 | `IMGUR_CLIENT_ID` | Imgur API client ID to use instead of the built-in one |
 | `IMGUR_CLIENT_SECRET` | Imgur API client secret to use instead of the built-in one |
+| `SHARE_IMG_PORT` | Port for the local HTTP API demo (default `3456`) |
 
 ## Output
 
@@ -174,19 +184,42 @@ The same with `--json` and [jq](https://jqlang.github.io/jq/):
 share-img --json https://example.com/a.png | jq -r '.[].imgur'
 ```
 
+## HTTP API demo
+
+The same upload path is also a local Node.js HTTP API, with a Scalar API reference for trying requests in the browser.
+
+```sh
+cd packages/widgets/share-image
+bun run demo:api
+```
+
+Then open [http://127.0.0.1:3456/docs](http://127.0.0.1:3456/docs). The OpenAPI spec is at `/openapi.json`. Upload with:
+
+```sh
+curl -s http://127.0.0.1:3456/v1/upload \
+  -H 'Content-Type: application/json' \
+  -d '{"input":"https://example.com/a.png"}'
+```
+
+`POST /v1/upload` accepts `{ "input": "..." }` or `{ "inputs": ["...", "..."] }` using the same URLs, files, and folders as the CLI. File and folder paths are read on the machine running the demo server. Set `SHARE_IMG_PORT` to listen on another port. Override Imgur credentials with `IMGUR_CLIENT_ID` and `IMGUR_CLIENT_SECRET`.
+
+This demo binds to localhost. Uploads are still public Imgur links.
+
 ## Testing
 
 Run the test suite. It mocks every request, so nothing is uploaded and no network is needed:
 
 ```sh
-npm test
+bun run test
 ```
+
+`bun test` rebuilds TypeScript first, then runs the CLI and HTTP API suites. Every request is mocked.
 
 Upload a sample image with your local copy of the CLI, or pass your own URLs, files or folders:
 
 ```sh
 bun demo
-npm run demo -- ./logo.png
+bun run demo -- ./logo.png
 ```
 
 This prints the name of each input file and its Imgur link, and exits with `1` if an upload fails or the link doesn't look like an Imgur image link:
