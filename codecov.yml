@@ -159,6 +159,10 @@ component_management:
       name: "Package: reason-editor-sidebar"
       paths:
         - packages/ui/reason-editor-sidebar/**
+    - component_id: package-wallpaper-art
+      name: "Package: wallpaper-art"
+      paths:
+        - packages/widgets/wallpaper-art/**
     - component_id: package-render-url-to-html
       name: "Package: render-url-to-html"
       paths:
