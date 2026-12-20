@@ -19,35 +19,34 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # apps/* (same pattern as packages/*; exclude apps/qwk-in-lobe —
+          # apps/* (same pattern as packages/<category>/*; exclude apps/qwk-in-lobe —
           # it is a separate pnpm workspace with its own CI)
           - { flag: qwk-vscode-ext, dir: apps/qwk-vscode-ext }
           - { flag: qwksearch-desktop, dir: apps/qwksearch-desktop }
           - { flag: qwksearch-browser-ext, dir: apps/qwksearch-browser-ext }
           - { flag: qwksearch-web, dir: apps/qwksearch-web }
-          # packages/*
-          - { flag: ads-in-chat-answers, dir: packages/ads-in-chat-answers }
-          - { flag: chat-agent-toolkit, dir: packages/chat-agent-toolkit }
-          - { flag: education-playlists, dir: packages/education-playlists }
-          - { flag: extract-cite, dir: packages/extract-cite }
-          - { flag: extract-webpage, dir: packages/extract-webpage }
-          - { flag: html-renderer-api, dir: packages/html-renderer-api }
-          - { flag: notebooklm-api-client, dir: packages/notebooklm-api-client }
-          - { flag: qwksearch-api-client, dir: packages/qwksearch-api-client }
-          - { flag: qwksearch-mcp-server, dir: packages/qwksearch-mcp-server }
-          - { flag: react-weather-forecast, dir: packages/react-weather-forecast }
-          - { flag: reason-editor, dir: packages/reason-editor }
-          - { flag: reason-editor-sidebar, dir: packages/reason-editor-sidebar }
-          - { flag: research-agent-ui, dir: packages/research-agent-ui }
-          - { flag: search-autocomplete, dir: packages/search-autocomplete }
-          - { flag: search-web-api, dir: packages/search-web-api }
-          - { flag: shadcn-app-dock, dir: packages/shadcn-app-dock }
-          - { flag: shadcn-settings, dir: packages/shadcn-settings }
-          - { flag: trending-news-api, dir: packages/trending-news-api }
-          - { flag: use-voice-control, dir: packages/use-voice-control }
-          - { flag: qwksearch-help-docs, dir: packages/qwksearch-help-docs }
-          - { flag: wallpaper-art, dir: packages/wallpaper-art }
-          - { flag: write-language, dir: packages/write-language }
+          # packages/<category>/*
+          - { flag: ads-in-chat-answers, dir: packages/widgets/ads-in-chat-answers }
+          - { flag: chat-agent-toolkit, dir: packages/agents/chat-agent-toolkit }
+          - { flag: education-playlists, dir: packages/widgets/education-playlists }
+          - { flag: extract-cite, dir: packages/extract/extract-cite }
+          - { flag: extract-webpage, dir: packages/extract/extract-webpage }
+          - { flag: html-renderer-api, dir: packages/render/html-renderer-api }
+          - { flag: notebooklm-api-client, dir: packages/render/notebooklm-api-client }
+          - { flag: qwksearch-api-client, dir: packages/platform/qwksearch-api-client }
+          - { flag: qwksearch-mcp-server, dir: packages/platform/qwksearch-mcp-server }
+          - { flag: react-weather-forecast, dir: packages/widgets/react-weather-forecast }
+          - { flag: reason-editor, dir: packages/ui/reason-editor }
+          - { flag: research-agent-ui, dir: packages/ui/research-agent-ui }
+          - { flag: search-autocomplete, dir: packages/search/search-autocomplete }
+          - { flag: search-web-api, dir: packages/search/search-web-api }
+          - { flag: shadcn-app-dock, dir: packages/ui/shadcn-app-dock }
+          - { flag: shadcn-settings, dir: packages/ui/shadcn-settings }
+          - { flag: trending-news-api, dir: packages/widgets/trending-news-api }
+          - { flag: use-voice-control, dir: packages/ui/use-voice-control }
+          - { flag: qwksearch-help-docs, dir: packages/platform/qwksearch-help-docs }
+          - { flag: wallpaper-art, dir: packages/widgets/wallpaper-art }
+          - { flag: write-language, dir: packages/agents/write-language }
           - { flag: scripts, dir: .github/scripts }
 
     steps:
@@ -89,9 +88,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { flag: domain-rank, dir: packages/domain-rank, lcov: coverage/lcov.info }
-          - { flag: extract-pdf, dir: packages/extract-pdf, lcov: coverage/lcov.info }
-          - { flag: extract-youtube, dir: packages/extract-youtube, lcov: coverage/lcov.info }
+          - { flag: domain-rank, dir: packages/search/domain-rank, lcov: coverage/lcov.info }
+          - { flag: extract-pdf, dir: packages/extract/extract-pdf, lcov: coverage/lcov.info }
+          - { flag: extract-youtube, dir: packages/extract/extract-youtube, lcov: coverage/lcov.info }
 
     steps:
       - uses: actions/checkout@v4

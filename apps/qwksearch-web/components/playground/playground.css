@@ -1,0 +1,30 @@
+/* Scoped tokens for the API playground (Parallel-inspired layout, Qwk brand). */
+.qwk-play {
+  --play-field: color-mix(in oklab, var(--background) 92%, var(--foreground) 8%);
+  --play-surface: color-mix(in oklab, var(--background) 96%, var(--foreground) 4%);
+  --play-chip: color-mix(in oklab, var(--muted) 80%, var(--foreground) 8%);
+  --play-control: color-mix(in oklab, var(--border) 85%, var(--foreground) 15%);
+  --play-hairline: color-mix(in oklab, var(--border) 90%, transparent);
+  --play-subtle: color-mix(in oklab, var(--muted-foreground) 85%, transparent);
+  --play-segment: color-mix(in oklab, var(--muted) 70%, var(--background) 30%);
+  --play-pill: var(--background);
+  --play-ink: var(--foreground);
+  --play-code: #1a1b1e;
+  --play-code-outline: color-mix(in oklab, #fff 8%, transparent);
+  --play-code-line: color-mix(in oklab, #fff 10%, transparent);
+  --play-code-muted: #8a8a8a;
+  --play-code-gutter: #4f4f4f;
+  --play-code-text: #d4d4d4;
+  --play-code-key: color-mix(in oklab, var(--primary) 55%, #7dd3fc 45%);
+  --play-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .qwk-play {
+  --play-field: color-mix(in oklab, var(--background) 80%, var(--foreground) 6%);
+  --play-surface: color-mix(in oklab, var(--background) 88%, var(--foreground) 4%);
+  --play-code: #121316;
+}
+
+.qwk-play-sidebar {
+  --sidebar-width: 15.5rem;
+}

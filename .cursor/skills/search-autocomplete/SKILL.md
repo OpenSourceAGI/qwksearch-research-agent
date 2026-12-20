@@ -1,11 +1,11 @@
 ---
 name: search-autocomplete
-description: Guide to search-autocomplete (packages/search-autocomplete), the QwkSearch search box and its query autocomplete — single-engine completion with DEFAULT_ENGINE chosen by the bundled latency benchmark, the word-dropping fallback, Fuse.js site suggestions over domain-rank, createAutocompleteHandler for /api/agent/autocomplete, and the React SearchBox, AutocompleteDropdown and useAutocomplete hook. Use when autocomplete is slow or empty, when changing or benchmarking the suggest engine, when adding an engine adapter, or when putting the search box or its dropdown into another input.
+description: Guide to search-autocomplete (packages/search/search-autocomplete), the QwkSearch search box and its query autocomplete — single-engine completion with DEFAULT_ENGINE chosen by the bundled latency benchmark, the word-dropping fallback, Fuse.js site suggestions over domain-rank, createAutocompleteHandler for /api/agent/autocomplete, and the React SearchBox, AutocompleteDropdown and useAutocomplete hook. Use when autocomplete is slow or empty, when changing or benchmarking the suggest engine, when adding an engine adapter, or when putting the search box or its dropdown into another input.
 ---
 
 # Working With search-autocomplete
 
-`packages/search-autocomplete`, a private workspace package named **search-autocomplete** (not on npm — npm refuses the name, so `research-agent-ui` bundles it). Three entries:
+`packages/search/search-autocomplete`, a private workspace package named **search-autocomplete** (not on npm — npm refuses the name, so `research-agent-ui` bundles it). Three entries:
 
 | Entry | Holds | Safe in a browser |
 | --- | --- | --- |
@@ -67,6 +67,6 @@ honours the client's base URL.
 | --- | --- |
 | Suggestions stopped entirely | The default engine is failing from the Worker (often a 403 to datacenter IPs). The log says `Autocomplete engine '<name>' failed`. Re-run the benchmark and switch `DEFAULT_ENGINE`. |
 | Benchmark says "Fastest: none" | Every request failed — outbound network is blocked where it ran. |
-| Dropdown unstyled in the app | The app's `globals.css` needs `@source` for `packages/search-autocomplete/src`. |
+| Dropdown unstyled in the app | The app's `globals.css` needs `@source` for `packages/search/search-autocomplete/src`. |
 | Domain dataset in a client bundle | Something imported `search-autocomplete/server` from client code; use the root or `./react` entry. |
 | Consumers see stale code | This package is consumed as built `dist/`: `bun run build`. |

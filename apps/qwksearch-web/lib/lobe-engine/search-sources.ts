@@ -2,7 +2,7 @@
  * @fileoverview Search sources for the LobeChat chat engine.
  *
  * LobeChat's web-browsing tool talks to a `SearchService`. Here that service
- * is the search-sources API in `packages/search-web-api`: its `Search` class
+ * is the search-sources API in `packages/search/search-web-api`: its `Search` class
  * fans a query out to the 70+ engine adapters of a category in parallel,
  * dedupes and scores what comes back, and returns one ranked list. When that
  * list comes back empty (every engine in the category blocked or down) the

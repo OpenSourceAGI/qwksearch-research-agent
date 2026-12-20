@@ -23,5 +23,5 @@ Published.
   folder.
 
 ```bash
-cd packages/ads-in-chat-answers && bun run test
+cd packages/widgets/ads-in-chat-answers && bun run test
 ```

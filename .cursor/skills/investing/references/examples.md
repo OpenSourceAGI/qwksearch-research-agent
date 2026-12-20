@@ -5,7 +5,7 @@
 > Source: https://investing-lib.vercel.app/docs/examples
 
 Four complete projects live in
-[`packages/investing/examples`](https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/investing/examples).
+[`packages/finance/investing/examples`](https://github.com/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/finance/investing/examples).
 Each button opens the project in StackBlitz, installs `investing` from npm and runs `npm start`. Every
 project also runs locally with `npm install && npm start`.
 
@@ -18,7 +18,7 @@ project also runs locally with `npm install && npm start`.
 
 ### Stock momentum agent
 
-[Open `stock-momentum-agent` in StackBlitz](https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/investing/examples/stock-momentum-agent?file=src%2Findex.ts) · source: `packages/investing/examples/stock-momentum-agent`
+[Open `stock-momentum-agent` in StackBlitz](https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/finance/investing/examples/stock-momentum-agent?file=src%2Findex.ts) · source: `packages/finance/investing/examples/stock-momentum-agent`
 
 Ranks a watchlist by trend (close above the 50-day SMA) and 3-month momentum, picks the top names and
 plans an equal-weight rebalance on your Alpaca paper account with
@@ -43,7 +43,7 @@ const signal = computeSignal("NVDA", bars.map((b) => b.c));
 
 ### Prediction market agent
 
-[Open `prediction-market-agent` in StackBlitz](https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/investing/examples/prediction-market-agent?file=src%2Findex.ts) · source: `packages/investing/examples/prediction-market-agent`
+[Open `prediction-market-agent` in StackBlitz](https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/finance/investing/examples/prediction-market-agent?file=src%2Findex.ts) · source: `packages/finance/investing/examples/prediction-market-agent`
 
 Pulls the most-traded live Polymarket events from the public Gamma API (no key needed) and hands each
 event's markets to the [event-analysis agent](https://investing-lib.vercel.app/docs/prediction-agent/event-analysis), which returns its own
@@ -99,7 +99,7 @@ npm run deploy
 
 ### Stock agent cron worker
 
-[Open `stock-cron-worker` in StackBlitz](https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/investing/examples/stock-cron-worker?file=src%2Fagent.ts) · source: `packages/investing/examples/stock-cron-worker`
+[Open `stock-cron-worker` in StackBlitz](https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/finance/investing/examples/stock-cron-worker?file=src%2Fagent.ts) · source: `packages/finance/investing/examples/stock-cron-worker`
 
 Runs the momentum agent at `0 15 * * 1-5` (15:00 UTC, mid-session every US trading day), checks Alpaca's
 market clock, and rebalances the paper account when `DRY_RUN` is `"false"` in `wrangler.jsonc`. It imports
@@ -117,7 +117,7 @@ export default {
 
 ### Prediction market cron worker
 
-[Open `prediction-cron-worker` in StackBlitz](https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/investing/examples/prediction-cron-worker?file=src%2Fagent.ts) · source: `packages/investing/examples/prediction-cron-worker`
+[Open `prediction-cron-worker` in StackBlitz](https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/finance/investing/examples/prediction-cron-worker?file=src%2Fagent.ts) · source: `packages/finance/investing/examples/prediction-cron-worker`
 
 Every hour it scans the top 25 Polymarket events, keeps markets that moved more than `MIN_MOVE`
 (default 10 points) in 24h, asks the event-analysis agent whether the move overshot for the top

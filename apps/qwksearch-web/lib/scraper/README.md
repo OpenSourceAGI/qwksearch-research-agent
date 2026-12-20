@@ -222,16 +222,16 @@ await renderUrlToHtml(url, {
 ## Documentation
 
 - [Integration Guide](../../../../docs/SCRAPER_CLOUDFLARE_INTEGRATION.md) - Full documentation
-- [Quick Start](../../../../packages/render-url-to-html/scraper-cloudflare/QUICKSTART.md) - Deployment guide
+- [Quick Start](../../../../packages/render/render-url-to-html/scraper-cloudflare/QUICKSTART.md) - Deployment guide
 - [Examples](./EXAMPLES.md) - Code examples
-- [scraper-cloudflare](../../../../packages/render-url-to-html/scraper-cloudflare/) - Source code
+- [scraper-cloudflare](../../../../packages/render/render-url-to-html/scraper-cloudflare/) - Source code
 
 ## Deployment
 
 Deploy the scraper service:
 
 ```bash
-cd packages/render-url-to-html/scraper-cloudflare
+cd packages/render/render-url-to-html/scraper-cloudflare
 wrangler secret put SCRAPER_API_KEY
 wrangler deploy
 ```

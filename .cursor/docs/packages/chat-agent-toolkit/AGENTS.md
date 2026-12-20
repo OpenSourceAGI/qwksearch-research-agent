@@ -32,6 +32,6 @@ or an entry in that panel, **not** a file in the repo's `skills/` directory.
 `.` · `./connectors` · `./*`
 
 ```bash
-cd packages/chat-agent-toolkit && bun run test
+cd packages/agents/chat-agent-toolkit && bun run test
 bunx turbo run build --filter=chat-agent-toolkit
 ```

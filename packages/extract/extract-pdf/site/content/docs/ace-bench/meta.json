@@ -1,0 +1,11 @@
+{
+  "title": "ACE-BENCH",
+  "pages": [
+    "index",
+    "fixtures",
+    "research-queries",
+    "parallel-search-evals",
+    "fine-tuned-models",
+    "live-api"
+  ]
+}

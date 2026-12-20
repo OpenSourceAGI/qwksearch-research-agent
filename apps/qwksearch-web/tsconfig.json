@@ -36,58 +36,58 @@
         "../qwk-in-lobe/packages/prompts/src/prompts/search/index.ts"
       ],
       "chat-agent-toolkit": [
-        "../../packages/chat-agent-toolkit/src/index.ts"
+        "../../packages/agents/chat-agent-toolkit/src/index.ts"
       ],
       "chat-agent-toolkit/*": [
-        "../../packages/chat-agent-toolkit/src/*"
+        "../../packages/agents/chat-agent-toolkit/src/*"
       ],
       "research-agent-ui": [
-        "../../packages/research-agent-ui/src/index.ts"
+        "../../packages/ui/research-agent-ui/src/index.ts"
       ],
       "research-agent-ui/chunk-error-reload": [
-        "../../packages/research-agent-ui/src/app/useChunkErrorReload.ts"
+        "../../packages/ui/research-agent-ui/src/app/useChunkErrorReload.ts"
       ],
       "research-agent-ui/file-sources": [
-        "../../packages/research-agent-ui/src/lib/file-sources.ts"
+        "../../packages/ui/research-agent-ui/src/lib/file-sources.ts"
       ],
       "research-agent-ui/google-drive": [
-        "../../packages/research-agent-ui/src/lib/google-drive-source.ts"
+        "../../packages/ui/research-agent-ui/src/lib/google-drive-source.ts"
       ],
       "research-agent-ui/*": [
-        "../../packages/research-agent-ui/src/*"
+        "../../packages/ui/research-agent-ui/src/*"
       ],
       "search-web-api": [
-        "../../packages/search-web-api/src/index.ts"
+        "../../packages/search/search-web-api/src/index.ts"
       ],
       "search-web-api/*": [
-        "../../packages/search-web-api/src/*"
+        "../../packages/search/search-web-api/src/*"
       ],
       "education-playlists": [
-        "../../packages/education-playlists/src/index.ts"
+        "../../packages/widgets/education-playlists/src/index.ts"
       ],
       "education-playlists/*": [
-        "../../packages/education-playlists/src/*"
+        "../../packages/widgets/education-playlists/src/*"
       ],
       "trending-news-api": [
-        "../../packages/trending-news-api/src/index.ts"
+        "../../packages/widgets/trending-news-api/src/index.ts"
       ],
       "trending-news-api/*": [
-        "../../packages/trending-news-api/src/*"
+        "../../packages/widgets/trending-news-api/src/*"
       ],
       "write-language": [
-        "../../packages/write-language/src/index.ts"
+        "../../packages/agents/write-language/src/index.ts"
       ],
       "write-language/*": [
-        "../../packages/write-language/src/*"
+        "../../packages/agents/write-language/src/*"
       ],
       "extract-pdf": [
-        "../../packages/extract-pdf/src/pdf-to-html.ts"
+        "../../packages/extract/extract-pdf/src/pdf-to-html.ts"
       ],
       "extract-webpage": [
-        "../../packages/extract-webpage/src/index.ts"
+        "../../packages/extract/extract-webpage/src/index.ts"
       ],
       "extract-webpage/*": [
-        "../../packages/extract-webpage/src/*"
+        "../../packages/extract/extract-webpage/src/*"
       ]
     },
     "target": "ES2018"

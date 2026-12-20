@@ -1,11 +1,11 @@
 ---
 name: chat-agent-toolkit
-description: Guide to chat-agent-toolkit (packages/chat-agent-toolkit), the agent orchestration layer over write-language — MetaSearchAgent search handlers (webSearch / academicSearch / writingAssistant / youtubeSearch and friends), Mastra agents, workflows, RAG and evals, MCP tool sessions, OpenConnector OAuth sessions, the long-term memory manager with in-memory / Drizzle / D1 / KV storage, and the model + config registries. Use when wiring an agent, adding a tool or MCP server, changing search-and-answer behaviour, debugging memory persistence, or when a re-exported symbol resolves to the wrong package's version.
+description: Guide to chat-agent-toolkit (packages/agents/chat-agent-toolkit), the agent orchestration layer over write-language — MetaSearchAgent search handlers (webSearch / academicSearch / writingAssistant / youtubeSearch and friends), Mastra agents, workflows, RAG and evals, MCP tool sessions, OpenConnector OAuth sessions, the long-term memory manager with in-memory / Drizzle / D1 / KV storage, and the model + config registries. Use when wiring an agent, adding a tool or MCP server, changing search-and-answer behaviour, debugging memory persistence, or when a re-exported symbol resolves to the wrong package's version.
 ---
 
 # Working With chat-agent-toolkit
 
-`packages/chat-agent-toolkit`, published as **chat-agent-toolkit**. It composes
+`packages/agents/chat-agent-toolkit`, published as **chat-agent-toolkit**. It composes
 `write-language` (generation), `search-web-api`/`extract-webpage` (retrieval) and
 Mastra (agents, workflows, RAG) into the research-agent behaviour the web app and the
 MCP server both call. Symbol-by-symbol surface: [API.md](API.md).

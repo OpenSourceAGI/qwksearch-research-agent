@@ -41,7 +41,7 @@ by hand.
 ## Tests
 
 - Add or update tests for every behaviour change and bug fix.
-- Run the touched package's own suite first (`cd packages/<name> && bun run test`)
+- Run the touched package's own suite first (`cd packages/<category>/<name> && bun run test`)
   — it is far faster than the root run — then `bun run test` from the root.
 - Tests run under Node. Passing tests do **not** prove the code runs on a
   Cloudflare Worker; see [web-app.md](web-app.md).
@@ -50,7 +50,7 @@ by hand.
 
 | Workflow | Trigger | What it guards |
 | --- | --- | --- |
-| `test-coverage.yml` | push to master, PR | One matrix job per covered `packages/*` and `apps/*` workspace, `fail-fast: false`, uploads to Codecov |
+| `test-coverage.yml` | push to master, PR | One matrix job per covered `packages/<category>/*` and `apps/*` workspace, `fail-fast: false`, uploads to Codecov |
 | `test-web-api.yml` | paths under `apps/qwksearch-web` and two packages | The web app's own suite |
 | `lobehub-engine.yml` | paths under `apps/qwk-in-lobe` | The one job that installs that workspace: the QwkSearch type-check and integration suite |
 | `lockfile.yml` | push, PR | `bun install --frozen-lockfile` with the pinned bun — this is what the Cloudflare build runs |

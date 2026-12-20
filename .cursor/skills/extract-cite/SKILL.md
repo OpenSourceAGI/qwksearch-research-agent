@@ -1,11 +1,11 @@
 ---
 name: extract-cite
-description: Guide to extract-cite (packages/extract-cite) — regex/metadata citation extraction (extractCite) plus extractCiteLLM, an OpenRouter-by-default LLM pass that completes the full APA citation, scores confidence per part, flags parts for review, extracts author qualifications and formats APA/MLA/Chicago/Harvard/IEEE/BibTeX. Use when a citation is wrong or incomplete, when adding a citation style, or when changing the prompt or the checks on the model's reply.
+description: Guide to extract-cite (packages/extract/extract-cite) — regex/metadata citation extraction (extractCite) plus extractCiteLLM, an OpenRouter-by-default LLM pass that completes the full APA citation, scores confidence per part, flags parts for review, extracts author qualifications and formats APA/MLA/Chicago/Harvard/IEEE/BibTeX. Use when a citation is wrong or incomplete, when adding a citation style, or when changing the prompt or the checks on the model's reply.
 ---
 
 # Working With extract-cite
 
-`packages/extract-cite`, published as **extract-cite**. It owns the citation code
+`packages/extract/extract-cite`, published as **extract-cite**. It owns the citation code
 that used to sit in `extract-webpage/src/html-to-cite`; `extract-webpage` imports it
 and re-exports `extractCite`, `convertURLToDomain`, `isURLValid`.
 
@@ -44,9 +44,9 @@ be valid and match an element on the page, or they are dropped.
 | Symptom | Cause |
 | --- | --- |
 | Three-word person name cited as an organization | Slim entry: no names DB loaded. `await loadHumanNamesDB()` (CDN) or import `extract-cite/full`. |
-| `extract-webpage` tests can't resolve `extract-cite` | It is consumed as built `dist`. `bun run build` in `packages/extract-cite` (CI does it). |
+| `extract-webpage` tests can't resolve `extract-cite` | It is consumed as built `dist`. `bun run build` in `packages/extract/extract-cite` (CI does it). |
 | `401 No API key` | Neither `apiKey` nor `OPENROUTER_API_KEY` is set. |
 | NYT and other sites 403 | They block server fetches. Fetch the HTML elsewhere and pass `html`. |
 | Site typecheck fails after changing `types.ts` | Update `extract-pdf/site/types/extract-cite.d.ts`. |
 
-Demo: Citation tab of `packages/extract-pdf/site` (`/demo#cite`, `POST /api/cite`).
+Demo: Citation tab of `packages/extract/extract-pdf/site` (`/demo#cite`, `POST /api/cite`).

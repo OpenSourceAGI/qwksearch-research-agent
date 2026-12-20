@@ -91,6 +91,19 @@ export function BlogShell({
             </li>
             <li>
               <Link
+                href="/blog?tag=paper"
+                onClick={() => setOpen(false)}
+                className={`flex items-center rounded-lg px-2.5 py-2 text-sm transition-colors ${
+                  activeTag === "paper"
+                    ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                    : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-foreground"
+                }`}
+              >
+                Paper releases
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/features"
                 onClick={() => setOpen(false)}
                 className="flex items-center rounded-lg px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-foreground"

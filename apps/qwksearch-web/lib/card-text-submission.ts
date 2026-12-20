@@ -4,7 +4,7 @@
  * whose quoted text is missing. The form posts to `POST /api/card-text-submissions`
  * (see that route for how the pieces connect).
  *
- * The limits repeat `packages/extract-refdoc/src/card-text-submission.ts`, which
+ * The limits repeat `packages/extract/extract-refdoc/src/card-text-submission.ts`, which
  * runs the same check in the browser before sending; this copy is the one that
  * counts, since the endpoint is public.
  */

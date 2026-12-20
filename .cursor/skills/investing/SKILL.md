@@ -1,14 +1,14 @@
 ---
 name: investing
-description: Guide to investing (packages/investing), the financial-data, trading-agent and prediction-market package, with the full docs site bundled under references/ — the Alpaca SDK client and the fetch-only createAlpacaRest client for Cloudflare Workers, the StackBlitz-ready stock, prediction-market and cron-Worker agent examples, Yahoo/Finnhub/SEC stock data and the unified quote service, the Polymarket sync/analysis layer under investing/prediction, the LangGraph debate agents under investing/trading-agents, the XGBoost correlate models, the D1/drizzle schemas, and the merged PredictionAgent core on investing/prediction-agent (runEventAnalysisAgent, runBookmakerAgent, runMapperAgent, findArbitrage, getEvents, the Kalshi/DFlow and Polymarket/Dome data clients, and the OpenAI/Grok/BlockRun AI clients). Use when importing from investing or any of its subpaths, when building a trading or prediction-market agent or a scheduled agent on Cloudflare Workers, when a subpath import resolves to nothing after an edit, when an agent throws about a missing model/markets/url parameter, when D1 says no connection is available, or when a prediction-market call 401s on DOME_API_KEY / DFLOW_API_KEY.
+description: Guide to investing (packages/finance/investing), the financial-data, trading-agent and prediction-market package, with the full docs site bundled under references/ — the Alpaca SDK client and the fetch-only createAlpacaRest client for Cloudflare Workers, the StackBlitz-ready stock, prediction-market and cron-Worker agent examples, Yahoo/Finnhub/SEC stock data and the unified quote service, the Polymarket sync/analysis layer under investing/prediction, the LangGraph debate agents under investing/trading-agents, the XGBoost correlate models, the D1/drizzle schemas, and the merged PredictionAgent core on investing/prediction-agent (runEventAnalysisAgent, runBookmakerAgent, runMapperAgent, findArbitrage, getEvents, the Kalshi/DFlow and Polymarket/Dome data clients, and the OpenAI/Grok/BlockRun AI clients). Use when importing from investing or any of its subpaths, when building a trading or prediction-market agent or a scheduled agent on Cloudflare Workers, when a subpath import resolves to nothing after an edit, when an agent throws about a missing model/markets/url parameter, when D1 says no connection is available, or when a prediction-market call 401s on DOME_API_KEY / DFLOW_API_KEY.
 ---
 
 # Working With investing
 
-`packages/investing`, published as **investing**. A vendored package (it originates in
+`packages/finance/investing`, published as **investing**. A vendored package (it originates in
 [`ai-broker-investing-agent`](https://github.com/OpenSourceAGI/ai-broker-investing-agent))
 covering four fairly separate concerns behind one name. Full user docs, with examples
-and a live playground, are the Fumadocs site in `packages/investing/site`, deployed at
+and a live playground, are the Fumadocs site in `packages/finance/investing/site`, deployed at
 <https://investing-lib.vercel.app>. **Every docs page is copied into
 [`references/`](references/) as Markdown** — see [All docs pages](#all-docs-pages) and read
 the page for the area you are working on before answering from memory.
@@ -28,7 +28,7 @@ package is `rights.institute/prosper`.
 ## Setup
 
 ```bash
-cd packages/investing
+cd packages/finance/investing
 bun run build     # vite lib build — multi-entry, see "The subpath trap"
 bun run test      # vitest; the live-network suites self-skip without keys
 ```
@@ -114,9 +114,9 @@ before the request when keys are missing (`hasKeys` checks first), and throws
 
 ### Ready-to-run examples (StackBlitz)
 
-Four projects in `packages/investing/examples/`, each with a `.stackblitzrc`
+Four projects in `packages/finance/investing/examples/`, each with a `.stackblitzrc`
 (`npm start`) and a README; the docs page is [examples](references/examples.md).
-Open one with `https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/investing/examples/<name>`.
+Open one with `https://stackblitz.com/github/OpenSourceAGI/qwksearch-research-agent/tree/master/packages/finance/investing/examples/<name>`.
 
 | Example | Shape |
 | --- | --- |
@@ -203,7 +203,7 @@ same D1 database over Cloudflare's REST API.
 | --- | --- |
 | A `investing/prediction-agent/*` import resolves to nothing | The subpath exports point at `dist/`, and the entry has to be declared in `vite.config.ts`'s `build.lib.entry` map as well as in `package.json`'s `exports`. Add it in **both**, then `bun run build`. |
 | `investing/constants` or `/utils` resolve to nothing | Declared in `exports` but never built (`src/constants` does not exist). `./alpaca`, `./stocks`, `./prediction` and `./trading-agents` are built since the docs-site change; on ≤0.1.346 they were missing too, so import those names from the barrel there. |
-| A package edit "doesn't show up" in the web app | Consumers read `dist/`, not `src/`. `bun run build` in `packages/investing`. |
+| A package edit "doesn't show up" in the web app | Consumers read `dist/`, not `src/`. `bun run build` in `packages/finance/investing`. |
 | `Missing required parameter: 'model'` / `'url'` / `Missing or invalid 'markets'` | PredictionAgent validates by throwing. `findArbitrage` needs both `url` *and* `model`; `runEventAnalysisAgent` needs `markets`, `eventIdentifier`, `pmType` and `model`. |
 | `NoTradeError` out of `runMapperAgent` | Not a bug — the analysis recommended NO TRADE. Catch it; it is exported from `investing/prediction-agent`. |
 | `Could not detect prediction market type from URL` | `getEvents` only recognises Kalshi, Polymarket and Jupiter prediction-market URLs. |
@@ -221,7 +221,7 @@ same D1 database over Cloudflare's REST API.
 
 ## Also
 
-- README: [`packages/investing/README.md`](../../packages/investing/README.md) — the API
+- README: [`packages/finance/investing/README.md`](../../packages/finance/investing/README.md) — the API
   reference, the PredictionAgent section, the Deno→Node refactor notes and what is not ported.
 - The debate agents have their own notes in `src/trading-agents/README.md` and
   `IMPROVEMENTS.md`; the correlate models in `src/correlate/README.md`; the quote
@@ -229,11 +229,11 @@ same D1 database over Cloudflare's REST API.
 
 ## All docs pages
 
-Generated from `packages/investing/site/content/docs` by
-`bun run skill:docs` in `packages/investing` (re-run it after editing the docs). Each file
+Generated from `packages/finance/investing/site/content/docs` by
+`bun run skill:docs` in `packages/finance/investing` (re-run it after editing the docs). Each file
 is the page's full content with the Fumadocs components flattened to Markdown.
 
-<!-- DOCS-INDEX:START (generated by packages/investing/scripts/build-skill-docs.mjs) -->
+<!-- DOCS-INDEX:START (generated by packages/finance/investing/scripts/build-skill-docs.mjs) -->
 **Guide**
 
 - [Introduction](references/index.md) — A TypeScript toolkit for market data, brokerage, prediction-market analysis and AI trading agents, published on npm as investing.

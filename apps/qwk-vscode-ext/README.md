@@ -37,7 +37,7 @@ as a VS Code extension and talking to the live QwkSearch API.
 - **Ask About Selection** — select text in any file, right-click, and choose
   "QwkSearch: Ask About Selection" to send it straight to the composer.
 - **Reason editor for `.md` and `.docx`** — opening a Markdown or Word file
-  loads it in [`react-reason-editor`](../../packages/reason-editor)'s
+  loads it in [`react-reason-editor`](../../packages/ui/reason-editor)'s
   rich-text (WYSIWYG) surface instead of plain text, with its full toolbar
   (tables, images, KaTeX, Mermaid, comments, Word import/export, ...). An
   **Ask QwkSearch** button in its toolbar sends the current selection (or the
@@ -51,7 +51,7 @@ as a VS Code extension and talking to the live QwkSearch API.
 
 ## Why this isn't a literal re-export of `research-agent-ui`
 
-[`research-agent-ui`](../../packages/research-agent-ui) is a React component
+[`research-agent-ui`](../../packages/ui/research-agent-ui) is a React component
 library built specifically for Next.js apps: it uses `next/navigation`
 (`useRouter`, `useSearchParams`, dynamic `/c/[chatId]` routes) and `next/image`
 throughout, and its data hooks call relative paths like `fetch("/api/agent/chat")`

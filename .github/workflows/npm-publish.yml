@@ -466,28 +466,34 @@ jobs:
           # only the "version" field should be committed.
           node -e "
             const fs = require('fs');
+            const path = require('path');
             const cp = require('child_process');
-            for (const d of fs.readdirSync('packages')) {
-              const f = 'packages/' + d + '/package.json';
-              if (!fs.existsSync(f)) continue;
-              const now = JSON.parse(fs.readFileSync(f, 'utf8'));
-              let raw;
-              try {
-                raw = cp.execSync('git show HEAD:' + f, { encoding: 'utf8' });
-              } catch { continue; }
-              const orig = JSON.parse(raw);
-              if (orig.version !== now.version) {
-                // Patch only the version string so the file keeps its formatting.
-                raw = raw.replace(
-                  '\"version\": \"' + orig.version + '\"',
-                  '\"version\": \"' + now.version + '\"'
-                );
-                console.log('Keeping version bump for', now.name, '->', now.version);
+            // packages/<category>/<name>/package.json
+            for (const category of fs.readdirSync('packages')) {
+              const categoryDir = path.join('packages', category);
+              if (!fs.statSync(categoryDir).isDirectory()) continue;
+              for (const name of fs.readdirSync(categoryDir)) {
+                const f = path.join(categoryDir, name, 'package.json');
+                if (!fs.existsSync(f)) continue;
+                const now = JSON.parse(fs.readFileSync(f, 'utf8'));
+                let raw;
+                try {
+                  raw = cp.execSync('git show HEAD:' + f, { encoding: 'utf8' });
+                } catch { continue; }
+                const orig = JSON.parse(raw);
+                if (orig.version !== now.version) {
+                  // Patch only the version string so the file keeps its formatting.
+                  raw = raw.replace(
+                    '\"version\": \"' + orig.version + '\"',
+                    '\"version\": \"' + now.version + '\"'
+                  );
+                  console.log('Keeping version bump for', now.name, '->', now.version);
+                }
+                fs.writeFileSync(f, raw);
               }
-              fs.writeFileSync(f, raw);
             }
           "
-          git add packages/*/package.json
+          git add packages/*/*/package.json
           git diff --staged --quiet && echo "No version changes to commit" && exit 0
 
           # Refresh the lockfile in the same commit as the package.json edits.

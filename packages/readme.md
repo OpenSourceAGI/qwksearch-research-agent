@@ -1,7 +1,18 @@
 
 ## 📦 Packages
 
-### 🔍 Search & Discovery
+Libraries live under category folders that match the sections below
+(`packages/search/…`, `packages/extract/…`, `packages/render/…`,
+`packages/agents/…`, `packages/ui/…`, `packages/widgets/…`,
+`packages/finance/…`, `packages/platform/…`). Package names on npm are
+unchanged; only the monorepo path moved. Use the category path
+(`packages/extract/extract-pdf`, `packages/extract/extract-pdf/site`, and so
+on). Six git-tracked redirects remain so existing Vercel Root Directory
+settings still resolve: `ads-in-chat-answers`, `extract-pdf`,
+`language-model-training`, `react-weather-forecast`, `domain-rank`, and
+`investing`.
+
+### 🔍 Search & Discovery → `packages/search/`
 
 - <a href="https://www.npmx.dev/package/search-web-api"><img src="https://img.shields.io/npm/dm/search-web-api.svg" alt="Monthly Downloads"></a> **search-web-api** — Provides access to 70+ search engines across 10 categories (web, academic, news, images, etc.) plus a scrape/extract API served via a Hono HTTP server. Includes Hugging Face Transformers integration for AI-powered processing.
 
@@ -11,7 +22,7 @@
 
 - <a href="https://www.npmx.dev/package/domain-rank"><img src="https://img.shields.io/npm/dm/domain-rank.svg" alt="Monthly Downloads"></a> **domain-rank** — Looks up top-ranked domains from the Tranco List and CommonCrawl backlink data to retrieve their human-readable source label, influence rank, and favicon. Useful for search/URL autocomplete, bookmark launchers, and domain reputation scoring.
 
-### 📄 Content Extraction & Citation
+### 📄 Content Extraction & Citation → `packages/extract/`
 
 - <a href="https://www.npmx.dev/package/extract-webpage"><img src="https://img.shields.io/npm/dm/extract-webpage.svg" alt="Monthly Downloads"></a> **extract-webpage** — Searches, extracts, cites, and outlines web content for a topic using an AI Research Agent. Combines PDF extraction, YouTube transcript extraction, DOM parsing, and LLM-based summarization to produce structured content from arbitrary web pages.
 
@@ -29,7 +40,7 @@
 
 - **ace-bench** — ACE-BENCH (Article & Cite Extraction Benchmark): 50 Vitest fixtures for webpage, PDF and YouTube extraction plus QwkSearch cite search, and research/queries benchmarking over 24 563 Quora+science questions (random-100 sample). Fixture-backed for CI; `ACE_BENCH_LIVE=1` for live URLs/API. Docs at [extract.js.org/docs/ace-bench](https://extract.js.org/docs/ace-bench).
 
-### 🌐 Page Rendering & Scraping
+### 🌐 Page Rendering & Scraping → `packages/render/`
 
 - <a href="https://www.npmx.dev/package/html-renderer-api"><img src="https://img.shields.io/npm/dm/html-renderer-api.svg" alt="Monthly Downloads"></a> **html-renderer-api** — A Cloudflare Worker that renders pages with Puppeteer via Browser Rendering. A Durable Object keeps the browser warm and persists cookies per session id, so pages behind a login or a Cloudflare challenge can be scraped, with Swagger UI and an OpenAPI spec on the worker itself.
 
@@ -37,7 +48,7 @@
 
 - <a href="https://www.npmx.dev/package/notebooklm-api-client"><img src="https://img.shields.io/npm/dm/notebooklm-api-client.svg" alt="Monthly Downloads"></a> **notebooklm-api-client** — A Cloudflare Worker and on-demand Python container that drive Google's NotebookLM, which has no public API. One authenticated POST endpoint covers list/create/ask/summarize/delete, and a Puppeteer login flow captures the Google session for the container. The container sleeps after 5 minutes idle to conserve cost.
 
-### 🤖 AI Agents & Language Models
+### 🤖 AI Agents & Language Models → `packages/agents/`
 
 - <a href="https://www.npmx.dev/package/chat-agent-toolkit"><img src="https://img.shields.io/npm/dm/chat-agent-toolkit.svg" alt="Monthly Downloads"></a> **chat-agent-toolkit** — A multi-provider AI agent toolkit that generates language responses, searches the web, extracts content, and manages memory across 10+ LLM providers. It integrates the Vercel AI SDK, Mastra framework, and MCP protocol to orchestrate research agent workflows.
 
@@ -45,7 +56,7 @@
 
 - **language-model-training** — A from-scratch GPT-style transformer implementation built on Tinygrad that trains a next-word-prediction language model with a full Wikipedia pipeline. Ships with a FastAPI control API, Docker Compose orchestration, and a Next.js dashboard for monitoring training jobs.
 
-### ✍️ Editor & Research UI
+### ✍️ Editor & Research UI → `packages/ui/`
 
 - <a href="https://www.npmx.dev/package/research-agent-ui"><img src="https://img.shields.io/npm/dm/research-agent-ui.svg" alt="Monthly Downloads"></a> **research-agent-ui** — The chat research agent UI: conversation window, article reader, search config, file uploads, and chat history, along with the shadcn primitives and icons it depends on. Drops into a Next.js app behind a small config/injection surface for auth, branding, and media-search preferences.
 
@@ -59,7 +70,7 @@
 
 - <a href="https://www.npmx.dev/package/use-voice-control"><img src="https://img.shields.io/npm/dm/use-voice-control.svg" alt="Monthly Downloads"></a> **use-voice-control** — React voice control with speech transcription, vocalization and interruption (STT/TTS/VAD), plus a CLI that reads Markdown and text files aloud to audio files.
 
-### 🧩 Widgets & Add-ons
+### 🧩 Widgets & Add-ons → `packages/widgets/`
 
 - <a href="https://www.npmx.dev/package/trending-news-api"><img src="https://img.shields.io/npm/dm/trending-news-api.svg" alt="Monthly Downloads"></a> **trending-news-api** — A React trending-news widget backed by Wikipedia's daily pageviews joined to The News API through a bundled Cloudflare Worker proxy, with a 10-minute client cache.
 
@@ -69,11 +80,11 @@
 
 - <a href="https://www.npmx.dev/package/ads-in-chat-answers"><img src="https://img.shields.io/npm/dm/ads-in-chat-answers.svg" alt="Monthly Downloads"></a> **ads-in-chat-answers** — Sponsored placements for AI chat answers: a labelled product-carousel ad under an answer and one sponsored "Learn more about …" follow-up question, chosen by a relevance-gated, second-price keyword auction that runs after the answer is written. Ships the React components, a self-serve advertiser panel where an LLM proposes the keywords to buy, a Worker-safe handler, and a Vercel demo of how the placements work.
 
-### 📈 Investing & Finance
+### 📈 Investing & Finance → `packages/finance/`
 
 - <a href="https://www.npmx.dev/package/investing"><img src="https://img.shields.io/npm/dm/investing.svg" alt="Monthly Downloads"></a> **investing** — Investment utilities, trading agents and financial data tools: an Alpaca brokerage client, Yahoo/Finnhub/SEC stock data behind a unified quote service, XGBoost timeseries correlation, a Polymarket sync/analysis layer over Cloudflare D1, and LangGraph bull-vs-bear debate agents. Includes the PredictionAgent prediction-market core on `investing/prediction-agent` — multi-agent event analysis, Kalshi (DFlow) and Polymarket (Dome) data clients, and cross-platform arbitrage detection.
 
-### 🛠️ Platform, API & Docs
+### 🛠️ Platform, API & Docs → `packages/platform/`
 
 - <a href="https://www.npmx.dev/package/qwksearch-api-client"><img src="https://img.shields.io/npm/dm/qwksearch-api-client.svg" alt="Monthly Downloads"></a> **qwksearch-api-client** — An auto-generated TypeScript API client for the QwkSearch platform, built from an OpenAPI specification. Provides typed fetch-based bindings for interacting with the QwkSearch backend API.
 

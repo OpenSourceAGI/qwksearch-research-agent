@@ -602,5 +602,5 @@ tracker.report();
 ## Next Steps
 
 - Read [Integration Documentation](../../../../docs/SCRAPER_CLOUDFLARE_INTEGRATION.md)
-- Check [Quick Start Guide](../../../../../packages/render-url-to-html/scraper-cloudflare/QUICKSTART.md)
+- Check [Quick Start Guide](../../../../../packages/render/render-url-to-html/scraper-cloudflare/QUICKSTART.md)
 - View [Client Source Code](../cloudflare-scraper-client.ts)

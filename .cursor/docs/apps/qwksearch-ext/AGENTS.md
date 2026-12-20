@@ -35,5 +35,5 @@ fails in ways that look unrelated.
 - Each entrypoint has a different environment. `offscreen` exists specifically
   for work the service worker cannot do; don't collapse them.
 
-It renders `packages/research-agent-ui` in the side panel, which is much
+It renders `packages/ui/research-agent-ui` in the side panel, which is much
 narrower than the web app — check layout there.

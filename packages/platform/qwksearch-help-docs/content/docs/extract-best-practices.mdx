@@ -1,0 +1,35 @@
+---
+title: "Extract best practices"
+description: "URLs that extract well, what to avoid, and how to use citations."
+icon: "FileCheck"
+---
+
+## Prefer canonical article URLs
+
+Extract works best on public article, docs, and Wikipedia pages. Avoid:
+
+- Search-engine result pages (`google.com/search`, Bing, DuckDuckGo)
+- Login walls and paywalled HTML that never renders body text
+- Pure video hosts other than YouTube (Vimeo / Twitch short-circuit)
+
+## Cache
+
+`GET /api/doc/article` caches successful extracts. Re-running the same URL in
+the playground may return `cached: true` — useful for demos, less useful for
+latency benchmarks.
+
+## Citations
+
+Author and date come from meta tags and page heuristics, then name validation.
+Treat `cite` as APA-oriented metadata, not a legal guarantee.
+
+## Scraper fallback
+
+When in-process extraction is thin, the article route can fall back through
+Cloudflare scraping / configured extract providers. Configure keys under
+**Settings → Search**.
+
+## Next
+
+- [Extract API quickstart](/docs/extract-quickstart)
+- [Reading & extraction](/docs/reader)

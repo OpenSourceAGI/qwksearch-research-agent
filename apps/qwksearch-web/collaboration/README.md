@@ -4,7 +4,7 @@ The [Hocuspocus](https://tiptap.dev/docs/hocuspocus/introduction) WebSocket
 server behind the Reason Editor's collaboration rooms — the thing that makes two
 people editing one document see each other's cursors and keystrokes.
 
-It backs **both** editor engines in `packages/reason-editor`, persists every room
+It backs **both** editor engines in `packages/ui/reason-editor`, persists every room
 to SQLite, and verifies who may open which document before the first sync frame
 goes out.
 

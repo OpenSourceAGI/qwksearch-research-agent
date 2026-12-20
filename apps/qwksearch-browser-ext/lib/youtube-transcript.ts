@@ -3,7 +3,7 @@
  * tab, for the synced transcript panel the content script draws beside the
  * player.
  *
- * It follows the same route as `packages/extract-youtube` — the watch page's
+ * It follows the same route as `packages/extract/extract-youtube` — the watch page's
  * InnerTube key, the `ANDROID` player endpoint (whose caption URLs do not need
  * the web client's proof-of-origin token), then the timed-text XML — but with
  * no dependencies: the content script already runs on youtube.com, so every

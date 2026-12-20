@@ -33,9 +33,9 @@ resolved from the registry rather than `../packages/`:
 
 | Package | Source of truth | Used by |
 |---|---|---|
-| `extract-webpage` | `packages/extract-webpage` | F2 — `extractContentAndCite` over rendered HTML |
-| `extract-youtube` | `packages/extract-youtube` | F2 — the YouTube transcript tier |
-| `extract-pdf` | `packages/extract-pdf` | F2 — the PDF/arXiv tier |
+| `extract-webpage` | `packages/extract/extract-webpage` | F2 — `extractContentAndCite` over rendered HTML |
+| `extract-youtube` | `packages/extract/extract-youtube` | F2 — the YouTube transcript tier |
+| `extract-pdf` | `packages/extract/extract-pdf` | F2 — the PDF/arXiv tier |
 
 Publishing is the update path: a fix in `packages/extract-*` reaches the engine
 through `npm publish` (the `ship` script in each package) and a version bump in
@@ -588,7 +588,7 @@ Secrets (`wrangler secret put`): `KEY_VAULTS_SECRET`, `AUTH_SECRET`,
 
 **antd 6 + `@lobehub/ui` + antd-style inside the engine; Tailwind 4 + shadcn
 outside** (homepage, marketing, REASON editor). No cross-imports between
-`apps/qwk-in-lobe/src` and `packages/research-agent-ui`. The one planned exception
+`apps/qwk-in-lobe/src` and `packages/ui/research-agent-ui`. The one planned exception
 is the REASON editor mounted inside the engine's `/docs` page — it ships its own
 scoped stylesheet (`react-reason-editor/style.css`).
 

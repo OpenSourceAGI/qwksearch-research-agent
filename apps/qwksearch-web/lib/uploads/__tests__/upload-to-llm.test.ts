@@ -18,8 +18,8 @@ import {
   loadUploadImages,
 } from 'chat-agent-toolkit';
 // Pure UI helpers imported directly from the research-agent-ui source.
-import { canSubmitMessage } from '../../../../../packages/research-agent-ui/src/lib/composer';
-import { formatRelativeTime } from '../../../../../packages/research-agent-ui/src/lib/relative-time';
+import { canSubmitMessage } from '../../../../../packages/ui/research-agent-ui/src/lib/composer';
+import { formatRelativeTime } from '../../../../../packages/ui/research-agent-ui/src/lib/relative-time';
 
 afterEach(() => {
   // Reset the module-level loader so tests don't leak into one another.

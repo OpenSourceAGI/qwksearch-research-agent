@@ -1,0 +1,35 @@
+---
+title: "Pricing"
+description: "QwkSearch is open source — hosted guest use, bring-your-own keys, or self-host."
+icon: "BadgeDollarSign"
+---
+
+QwkSearch is **not** a metered Parallel-style credits product. There is no
+Stripe balance chip in the API playground.
+
+## Options
+
+| Plan | What you get |
+|---|---|
+| **Hosted, signed-out** | Free guest search / extract / chat with [rate limits](/docs/rate-limits) |
+| **Hosted, signed-in** | History, uploads, API key, your own LLM provider keys |
+| **Self-hosted** | Run the monorepo on Cloudflare Workers / local — see [Self-hosting](/docs/self-hosting) |
+
+## API keys
+
+Create a personal key under **Settings → Account**. Send it as:
+
+```http
+Authorization: Bearer <your-api-key>
+```
+
+## Third-party costs
+
+When you attach OpenAI / Anthropic / etc. keys, those providers bill you
+directly. Search backends (Octen, Tavily, …) configured under
+**Settings → Search** likewise use your keys.
+
+## Next
+
+- [Rate limits](/docs/rate-limits)
+- [API reference](/docs/api)

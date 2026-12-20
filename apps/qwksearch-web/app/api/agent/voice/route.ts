@@ -2,8 +2,8 @@ import { createVoiceHandler } from "research-agent-ui/api";
 import { getUserId } from "@/lib/auth/agent-session";
 import { checkTTSRateLimit } from "@/lib/rate-limit/guestRateLimiter";
 import { getCloudflareContext } from "@/lib/cloudflare/context";
-import { generateSpeech } from "../../../../../../packages/use-voice-control/speech";
-import { generateDeepgramSpeech } from "../../../../../../packages/use-voice-control/speech/core/deepgram";
+import { generateSpeech } from "../../../../../../packages/ui/use-voice-control/speech";
+import { generateDeepgramSpeech } from "../../../../../../packages/ui/use-voice-control/speech/core/deepgram";
 
 export const runtime = "nodejs";
 

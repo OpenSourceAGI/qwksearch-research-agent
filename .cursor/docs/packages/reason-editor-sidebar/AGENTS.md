@@ -1,4 +1,4 @@
-# AGENTS.md — `react-reason-editor-sidebar` (`packages/reason-editor-sidebar`)
+# AGENTS.md — `react-reason-editor-sidebar` (`packages/ui/reason-editor-sidebar`)
 
 **npm name:** `react-reason-editor-sidebar`. **Read
 [`skills/reason-editor-sidebar`](../../../skills/reason-editor-sidebar/SKILL.md)
@@ -21,5 +21,5 @@ Published.
   not recoverable. Treat them with different levels of care.
 
 ```bash
-cd packages/reason-editor-sidebar && bun run test
+cd packages/ui/reason-editor-sidebar && bun run test
 ```

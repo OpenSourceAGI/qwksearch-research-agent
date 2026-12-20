@@ -27,5 +27,5 @@ and its `API.md` first.**
   fixtures.
 
 ```bash
-cd packages/search-web-api && bun run test
+cd packages/search/search-web-api && bun run test
 ```
