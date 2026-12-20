@@ -9,6 +9,12 @@ import './cf/globals';
 import { ensureD1Schema } from './cf/d1Schema';
 import { ensureKeyVaultsSecret } from './cf/keyVaultsSecret';
 import { runWithRequestContext } from './cf/requestContext';
+import {
+  resolveFedcmSession,
+  SHARED_FEDCM_USER_ID,
+  withSetCookie,
+  withSetLogin,
+} from './fedcm/cookies';
 import { isSharedUserMode } from './users/mode';
 import { resolveVisitor, withVisitorCookie } from './users/visitor';
 
@@ -33,11 +39,24 @@ export default {
     // Every browser is its own guest user (`worker/users`), unless the
     // deployment opted back into one shared user.
     const visitor = isSharedUserMode() ? undefined : resolveVisitor(request);
+    // FedCM credentialed requests are cross-site, so they cannot use the
+    // SameSite=Lax visitor cookie. Mint a SameSite=None session for the same id.
+    const fedcm = resolveFedcmSession(
+      request,
+      visitor?.visitorId ?? (isSharedUserMode() ? SHARED_FEDCM_USER_ID : undefined),
+    );
 
     const response = await runWithRequestContext(
       { executionContext: ctx, request, visitorId: visitor?.visitorId },
       () => Promise.resolve(appInstance.fetch(request)),
     );
-    return withVisitorCookie(response, visitor?.setCookie);
+
+    let next = withVisitorCookie(response, visitor?.setCookie);
+    next = withSetCookie(next, fedcm?.setCookie);
+    // Login Status API: a logout handler already set `logged-out`; leave it.
+    if (!next.headers.has('Set-Login') && fedcm) {
+      next = withSetLogin(next, 'logged-in');
+    }
+    return next;
   },
 };
