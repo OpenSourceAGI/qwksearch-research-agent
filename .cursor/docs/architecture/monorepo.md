@@ -22,7 +22,7 @@ packages/search/domain-rank/site
 Category globs are listed by name (`packages/search/*`, `packages/extract/*`,
 and the other category folders) so each library is a workspace once.
 
-Packages live under the category folders that mirror `packages/readme.md`:
+Packages live only under the category folders that mirror `packages/readme.md`:
 `search/`, `extract/`, `render/`, `agents/`, `ui/`, `widgets/`, `finance/`,
 `platform/`. Put a new library in the matching category.
 
