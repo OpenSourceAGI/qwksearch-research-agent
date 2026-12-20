@@ -1,11 +1,11 @@
 ---
 name: searxng-search
-description: Guide to searxng-search-cloudflare (packages/searxng-search-cloudflare), the deployment config for a private SearXNG metasearch instance — the two Dockerfiles, searxng-settings.yml (JSON output format, limiter, secret key, Redis/valkey), the per-engine shortcut list in searxng-engines.yml, and how chat-agent-toolkit's searchSearxng consumes it. Use when standing up or tuning a private SearXNG backend, when SearXNG returns 403 or HTML instead of JSON, when enabling or disabling an engine, or when agent search is configured to a SearXNG URL.
+description: Guide to searxng-search-cloudflare (packages/search/search-web-api/searxng-service-setup), the deployment config for a private SearXNG metasearch instance — the two Dockerfiles, searxng-settings.yml (JSON output format, limiter, secret key, Redis/valkey), the per-engine shortcut list in searxng-engines.yml, and how chat-agent-toolkit's searchSearxng consumes it. Use when standing up or tuning a private SearXNG backend, when SearXNG returns 403 or HTML instead of JSON, when enabling or disabling an engine, or when agent search is configured to a SearXNG URL.
 ---
 
 # Working With searxng-search-cloudflare
 
-`packages/searxng-search-cloudflare` has no code — it is the Docker image and settings
+`packages/search/search-web-api/searxng-service-setup` has no code — it is the Docker image and settings
 for a private [SearXNG](https://docs.searxng.org) instance. SearXNG aggregates many
 engines without tracking, and this repo uses it as the retrieval backend behind
 `chat-agent-toolkit`'s injected `searchSearxng` function (`getSearxngURL()` supplies
@@ -46,7 +46,7 @@ ui:
 **Run it locally.**
 
 ```bash
-cd packages/searxng-search-cloudflare
+cd packages/search/search-web-api/searxng-service-setup
 docker build -t searxng-private .
 docker run -p 8080:8080 -e SEARXNG_BASE_URL=http://localhost:8080 searxng-private
 curl "http://localhost:8080/search?q=test&format=json"

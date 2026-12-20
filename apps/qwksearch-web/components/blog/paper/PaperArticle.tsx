@@ -14,8 +14,10 @@ import { PaperMarkdown } from "./PaperMarkdown";
 import { RelatedPapersGrid } from "./RelatedPapersGrid";
 
 /**
- * Parallel-style paper-release layout: rails grid, Human/Machine modes,
+ * QwkSearch paper-release layout: rails grid, Human/Machine modes,
  * methodology aside, benchmark figure, dark code, related grid.
+ * The Fumadocs Home Layout already supplies the site navbar, so this
+ * article does not draw a second header.
  */
 export function PaperArticle({
   post,
@@ -33,34 +35,6 @@ export function PaperArticle({
       className="paper-article min-h-screen bg-[var(--paper-bg)] text-foreground"
       data-mode={mode}
     >
-      <header className="border-b border-[var(--paper-stroke)]">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-[var(--paper-space-24)]">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
-              Q
-            </span>
-            <span className="text-sm font-semibold tracking-tight">{config.appName}</span>
-          </Link>
-          <nav className="flex items-center gap-4 text-sm">
-            <Link
-              href="/blog?tag=paper"
-              className="text-muted-foreground hover:text-foreground"
-            >
-              Papers
-            </Link>
-            <Link href="/blog" className="text-muted-foreground hover:text-foreground">
-              Blog
-            </Link>
-            <Link
-              href="/"
-              className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              Open app
-            </Link>
-          </nav>
-        </div>
-      </header>
-
       <article>
         <ArticleRails>
           <ArticleColumn>

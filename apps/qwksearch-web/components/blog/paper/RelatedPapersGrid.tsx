@@ -26,7 +26,7 @@ export function RelatedPapersGrid({ posts }: { posts: BlogPostRow[] }) {
           Related papers & posts
         </h2>
         <Link
-          href="/blog?tag=paper"
+          href="/blog/tags/paper"
           className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--paper-tertiary)] hover:text-foreground"
         >
           View all →

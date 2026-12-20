@@ -23,6 +23,7 @@ in `app/`.
 | API playground | `/play/search`, `/play/extract` | QwkSearch Search + Extract playgrounds (Human \| Machine). `POST /api/play/search` → `/api/agent/search`; `POST /api/play/extract` → `/api/doc/article`. Agent index at `/llms.txt`. |
 | News | `/news` | The trending-news widget, served by `/api/news/trending` so keys stay server-side. |
 | Docs | `/docs` | Fumadocs over `packages/platform/qwksearch-help-docs`. |
+| Blog | `/blog` | Fumadocs list and tags. Regular posts use the announcement layout; `/blog/qwk-citecomp-deep-research` keeps the paper-release layout. |
 | Accounts | `/login`, `/settings` | better-auth — Google, Discord and LinkedIn OAuth, plus email via Resend. |
 | Admin | `/admin` | Gated on `ADMIN_EMAILS`; nobody is an admin when it is unset. |
 | Marketing | `/features`, `/enterprise` | Static pages. |
