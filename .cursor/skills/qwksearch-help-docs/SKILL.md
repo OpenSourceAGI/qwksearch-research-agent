@@ -56,7 +56,7 @@ index time.
 `content/docs/`: `index`, `quickstart`, `choose-an-api`, `rate-limits`, `pricing`,
 `features`, `search-quickstart`, `search-best-practices`, `extract-quickstart`,
 `extract-best-practices`, `chat-quickstart`, `api-playground`, `search`, `chat`,
-`reader`, `reason-editor`, `blog`, `api`, `glossary`, `mcp-server`,
+`reader`, `reason-editor`, `blog` (the public `/blog` Fumadocs UI, not this help page), `api`, `glossary`, `mcp-server`,
 `browser-extension`, `desktop-app`, `vscode-extension`, `self-hosting`,
 `comparison`, `faq`, `packages`, plus `notebooklm/` and `meta.json`.
 
