@@ -114,7 +114,17 @@ export const resolveSpaVariant = (request: Request): SpaVariant => {
 /**
  * Backend prefixes that must never fall through to the SPA HTML.
  */
-export const BACKEND_PREFIXES = ['/api', '/trpc', '/webapi', '/oidc', '/oauth/connector', '/f/'];
+export const BACKEND_PREFIXES = [
+  '/api',
+  '/trpc',
+  '/webapi',
+  '/oidc',
+  '/oauth/connector',
+  '/f/',
+  '/.well-known/web-identity',
+  '/fedcm.json',
+  '/fedcm',
+];
 
 export const isBackendPath = (pathname: string) =>
   BACKEND_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix));

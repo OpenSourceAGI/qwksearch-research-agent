@@ -7,8 +7,9 @@ Libraries live under category folders that match the sections below
 `packages/finance/…`, `packages/platform/…`). Package names on npm are
 unchanged; only the monorepo path moved. Use the category path
 (`packages/extract/extract-pdf`, `packages/extract/extract-pdf/site`, and so
-on). Packages live only in those category folders as real directories.
-
+on). Vercel Root Directory is a dashboard setting and should use those same
+category paths, for example `packages/widgets/ads-in-chat-answers/demo` and
+`packages/search/domain-rank/site`.
 
 ### 🔍 Search & Discovery → `packages/search/`
 
@@ -77,6 +78,8 @@ on). Packages live only in those category folders as real directories.
 - <a href="https://www.npmx.dev/package/education-playlists"><img src="https://img.shields.io/npm/dm/education-playlists.svg" alt="Monthly Downloads"></a> **education-playlists** — Self-paced education playlists organized like a college catalog (category → major → program), seeded from MIT OpenCourseWare with per-item provenance and time estimates. Learners check items off, keep private or public playlists, share by link or invite, and plan a custom playlist with an LLM that asks follow-up questions and turns the answers into searches. Ships the homepage Learn widget and a Worker-safe planner handler.
 
 - <a href="https://www.npmx.dev/package/ads-in-chat-answers"><img src="https://img.shields.io/npm/dm/ads-in-chat-answers.svg" alt="Monthly Downloads"></a> **ads-in-chat-answers** — Sponsored placements for AI chat answers: a labelled product-carousel ad under an answer and one sponsored "Learn more about …" follow-up question, chosen by a relevance-gated, second-price keyword auction that runs after the answer is written. Ships the React components, a self-serve advertiser panel where an LLM proposes the keywords to buy, a Worker-safe handler, and a Vercel demo of how the placements work.
+
+- <a href="https://www.npmx.dev/package/share-img"><img src="https://img.shields.io/npm/dm/share-img.svg" alt="Monthly Downloads"></a> **share-img** — Uploads images to Imgur anonymously by URL, file, or folder and prints the Imgur link for each one. JPEG is converted to PNG. Ships a Node CLI and a local HTTP API with a Scalar demo.
 
 ### 📈 Investing & Finance → `packages/finance/`
 

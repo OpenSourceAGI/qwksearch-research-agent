@@ -26,6 +26,11 @@ Packages live only under the category folders that mirror `packages/readme.md`:
 `search/`, `extract/`, `render/`, `agents/`, `ui/`, `widgets/`, `finance/`,
 `platform/`. Put a new library in the matching category.
 
+Vercel Root Directory is a dashboard setting. Point each project at the
+category path, for example `packages/extract/extract-pdf/site`,
+`packages/widgets/react-weather-forecast/site`, or
+`packages/finance/investing/site`.
+
 The apps are listed one by one rather than globbed as `apps/*`, so that a root
 `bun install` cannot walk into `apps/qwk-in-lobe`. A new app is a new line here.
 

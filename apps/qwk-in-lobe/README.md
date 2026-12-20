@@ -16,6 +16,7 @@ apps/qwk-in-lobe/
 │   ├── app.ts                 # route composition
 │   ├── cf/                    # bindings bridge (env, request context)
 │   ├── routes/                # trpc, webapi, api, spa, qwksearch/*
+│   ├── fedcm/                 # FedCM identity provider (well-known, accounts, assertion)
 │   ├── qwksearch/             # D1 schema + article extraction chain
 │   └── shims/                 # next/*, Node-only packages, unsupported builtins
 ├── src/features/QwkSearch/    # SPA features: ArticlePanel (extract side panel) and Docs (REASON editor)
@@ -74,7 +75,7 @@ upstream LobeHub. Users can still add their own keys under Settings → Provider
 | --- | --- | --- |
 | HTTP shell | Next.js route handlers + middleware | One Hono app (`worker/app.ts`) mounting the same handlers: tRPC (lambda/tools/mobile/async), `/webapi/*`, `/api/v1` OpenAPI, agent/workflow/webhook Hono apps, `/f/:id`, SPA shells |
 | Database | Postgres via Neon serverless or `pg` | Worker `lobe`: D1 (`DATABASE_DRIVER=d1`), through a Postgres-to-SQLite driver, see below. Worker `lobe-production`: Postgres from `DATABASE_URL` (Neon), or a `HYPERDRIVE` binding |
-| Auth | Better Auth (Drizzle adapter) | Removed. No sign-in form: every browser is its own guest user, recorded in D1 (see below) |
+| Auth | Better Auth (Drizzle adapter) | Removed. No sign-in form: every browser is its own guest user, recorded in D1 (see below). FedCM IdP endpoints list that guest as the signed-in account |
 | Email | nodemailer / Resend | New `cloudflare` provider on the `EMAIL` (Email Routing) binding; Resend still works |
 | Redis | ioredis | Not reachable from Workers → `DISABLE_REDIS=1`; the `@/libs/redis` client runs on D1 instead (`src/libs/redis/d1.ts`), pub/sub and streams use in-memory fallbacks |
 | OIDC provider (CLI/desktop sign-in) | `oidc-provider` (Koa) | Removed with sign-in; `/oidc/*` answers 501 |
@@ -446,6 +447,85 @@ rebuilds its route's response from the real resolver. The deploy-time build guar
 cases that matter for a deploy — no outputs, half the outputs, a failing build, a green build that
 writes nothing — are checked without spending a Worker build.
 
+## FedCM identity provider
+
+This Worker can act as a FedCM identity provider so other sites, and this site
+itself, can show Chrome's native account chooser for the browser's QwkSearch
+session.
+
+There is still no password sign-in. The signed-in account is the same guest
+user the rest of the Worker already uses (`lobe_uid`, or `qwk-local-user` when
+`LOBE_SHARED_USER=1`). The visitor cookie stays `SameSite=Lax`. FedCM requests
+are credentialed and cross-site, so the Worker also sets `lobe_fedcm` with
+`SameSite=None; Secure; HttpOnly`. That cookie carries the same user id.
+
+Public URLs are built from `APP_URL` (production: `https://qwksearch.com` in
+`wrangler.jsonc`). Do not hardcode another host. Chrome requires a secure
+context: HTTPS, or `http://localhost` for local wrangler.
+
+### Endpoints
+
+| Path | Role |
+| --- | --- |
+| `/.well-known/web-identity` | `{ "provider_urls": ["<APP_URL>/fedcm.json"], "accounts_endpoint", "login_url" }` |
+| `/fedcm.json` | `accounts_endpoint`, `id_assertion_endpoint`, `login_url`, `client_metadata_endpoint`, `disconnect_endpoint`, `branding` |
+| `GET /fedcm/accounts` | Credentialed account list (`id`, `name`, `email`, `picture`) |
+| `POST /fedcm/assertion` | Checks `Origin` against the client's registered origins; returns `{ "token": "<authorization code>" }` |
+| `POST /fedcm/token` | RP backend exchanges the code + nonce for the user |
+| `GET /fedcm/client-metadata` | RP privacy policy and terms URLs |
+| `POST /fedcm/disconnect` | Revokes the RP grant |
+| `GET /fedcm/login` | `login_url` |
+| `GET /fedcm/logout` | Clears `lobe_fedcm` and sends `Set-Login: logged-out` |
+| `GET /fedcm/rp.js` | Relying-party SDK wrapping `navigator.credentials.get()` |
+| `GET /fedcm/rp-demo` | Same-origin Chrome demo |
+
+Responses that establish a session send `Set-Login: logged-in`. The next page
+view after logout mints a new FedCM cookie, because visiting this app always
+creates a guest session.
+
+Relying parties:
+
+```bash
+# Public registry (no secrets). Origins must match the RP's Origin header.
+FEDCM_RP_CLIENTS='[{"client_id":"partner-app","origins":["https://partner.example"],"privacy_policy_url":"https://partner.example/privacy","terms_of_service_url":"https://partner.example/terms"}]'
+
+# Optional confidential clients. Store with wrangler secret put.
+FEDCM_RP_CLIENT_SECRETS='{"partner-app":"<secret>"}'
+
+# First-party client id for this origin. Default: qwksearch
+FEDCM_FIRST_PARTY_CLIENT_ID=qwksearch
+```
+
+The first-party client is always registered for the `APP_URL` origin.
+
+RP browser:
+
+```html
+<script src="https://qwksearch.com/fedcm/rp.js"></script>
+<script>
+  const nonce = QwkSearchFedCM.createNonce();
+  const { token } = await QwkSearchFedCM.signIn({
+    configURL: 'https://qwksearch.com/fedcm.json',
+    clientId: 'partner-app',
+    nonce,
+  });
+  // POST token + nonce to your backend
+</script>
+```
+
+RP backend: copy `worker/fedcm/rp-backend.ts` (`redeemFedcmCode`). It checks
+the nonce, exchanges the code at `/fedcm/token`, and returns the user.
+
+### Chrome testing
+
+1. Deploy or run wrangler with HTTPS/`localhost` and `APP_URL` set to that origin.
+2. Open the IdP origin once so the Worker can set `lobe_fedcm` and `Set-Login: logged-in`.
+3. Register the RP origin in `FEDCM_RP_CLIENTS` (or use the first-party client).
+4. Open `/fedcm/rp-demo` on the IdP origin, or load the SDK on the RP.
+5. Chrome shows the account chooser. After Continue, the demo exchanges the code at `/fedcm/token`.
+6. `chrome://flags/#fedcm-without-well-known-enforcement` helps when the registrable domain cannot serve `/.well-known/web-identity` (for example a `*.workers.dev` preview). Production `APP_URL` is `https://qwksearch.com`, so the well-known file is on that registrable domain.
+7. Unit tests: `cd apps/qwk-in-lobe && pnpm exec vitest run worker/fedcm`.
+
 ## What changed vs. upstream LobeHub
 
 - `packages/database/src/core/web-server.ts`: Hyperdrive branch (`resolveHyperdriveConnectionString`).
@@ -470,7 +550,7 @@ writes nothing — are checked without spending a Worker build.
   once per isolate as `[lambda-context] could not load the request's user`. API keys still authenticate as their owner, and an invalid API key or bearer token is still
   rejected. The old auth URLs (`/signin`, `/signup`, `/oauth/*`, …) redirect to their same-origin
   `callbackUrl`, else `/`. The Better Auth tables stay in the database schema so no migration is
-  needed.
+  needed. FedCM identity-provider support is documented in [FedCM identity provider](#fedcm-identity-provider).
 - `apps/server/src/services/email/*`: `cloudflare` provider (Email Routing binding), default on Workers.
 - `apps/server/src/services/search/impls/`: new `qwksearch` provider (`SearchImplType.QwkSearch`),
   plus its settings resolver and D1-backed user preferences. Upstream edits there and around it

@@ -46,6 +46,7 @@ things look similar:
 | Speech-to-text, text-to-speech, read-aloud CLI | `use-voice-control` | use-voice-control |
 | The dock, the settings form, weather, trending news | `shadcn-app-dock`, `shadcn-settings`, `react-weather-forecast`, `trending-news-api` | shadcn-app-dock, shadcn-settings, weather-forecast, trending-news |
 | Homepage Imgur wallpaper catalog / randomize helpers | `wallpaper-art` | wallpaper-art |
+| Anonymous Imgur upload CLI, library, and Scalar HTTP demo | `share-image` | share-image |
 | Sponsored ads in chat answers and follow-ups, advertiser keyword panel | `ads-in-chat-answers` | ads-in-chat-answers |
 | The `/docs` help site | `qwksearch-help-docs` | qwksearch-help-docs |
 | Training a GPT from scratch on Wikipedia (Python) | `language-model-training` | language-model-training |
@@ -80,9 +81,9 @@ cd packages/<category>/<name> && bun run test   # much faster while iterating
 
 Workspaces are per-category globs (`packages/search/*`, `packages/extract/*`, … ui,
 widgets, finance, platform), `packages/render/render-url-to-html/*` (the two scrapers
-are their own workspaces) and listed `apps/*` entries. Packages live only at
-`packages/<category>/<name>`.
-
+are their own workspaces) and listed `apps/*` entries. Packages live at
+`packages/<category>/<name>`. Vercel Root Directory settings should use those
+same category paths.
 
 ## Recipes
 
