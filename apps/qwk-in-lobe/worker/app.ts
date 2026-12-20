@@ -6,6 +6,7 @@
  */
 import { type Context, Hono } from 'hono';
 
+import { fedcmApp } from './fedcm/app';
 import { apiApp } from './routes/api';
 import { spaApp } from './routes/spa';
 import { trpcApp } from './routes/trpc';
@@ -39,6 +40,10 @@ export const createApp = () => {
   app.route('/', trpcApp);
   app.route('/', webapiApp);
   app.route('/', apiApp);
+
+  // FedCM IdP: well-known, config, accounts, assertion, token, RP SDK.
+  // Registered before the SPA catch-all so these paths never return HTML.
+  app.route('/', fedcmApp);
 
   // SPA shell.
   app.route('/', spaApp);
