@@ -37,6 +37,7 @@ jobs:
           - { flag: qwksearch-mcp-server, dir: packages/platform/qwksearch-mcp-server }
           - { flag: react-weather-forecast, dir: packages/widgets/react-weather-forecast }
           - { flag: reason-editor, dir: packages/ui/reason-editor }
+          - { flag: reason-editor-sidebar, dir: packages/ui/reason-editor-sidebar }
           - { flag: research-agent-ui, dir: packages/ui/research-agent-ui }
           - { flag: search-autocomplete, dir: packages/search/search-autocomplete }
           - { flag: search-web-api, dir: packages/search/search-web-api }
