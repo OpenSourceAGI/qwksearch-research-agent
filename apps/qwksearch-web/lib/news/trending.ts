@@ -25,10 +25,12 @@
  *    back to.
  */
 import {
+  CURRENT_EVENTS_SOURCE,
   HCKR_SOURCE,
   HCKRNEWS_SOURCE,
   parseHckrLimit,
   parseHckrNewsLimit,
+  parseCurrentEventsLimit,
   fetchWikipediaTopPages,
   handleTrendingNewsRequest,
   parseTopicLimit,
@@ -219,7 +221,11 @@ export async function serveTrendingNews(request: Request): Promise<Response> {
   const kv = getKV();
 
   const source = url.searchParams.get("source");
-  if (source === HCKRNEWS_SOURCE || source === HCKR_SOURCE) {
+  if (
+    source === HCKRNEWS_SOURCE ||
+    source === HCKR_SOURCE ||
+    source === CURRENT_EVENTS_SOURCE
+  ) {
     return serveHackerNews(request, url, kv, cacheSeconds, source);
   }
 
@@ -365,6 +371,8 @@ const HCKRNEWS_MAX_CACHE_SECONDS = 10 * 60;
  * `?source=hckrnews`: headlines scraped from hckrnews.com, each with its
  * article's preview image already looked up. `?source=hckr`: the most-upvoted
  * stories from the same site, parsed with cheerio, without images.
+ * `?source=current-events`: Wikipedia's Portal:Current_events, one topic per
+ * story, cached on the same short window.
  *
  * It needs no News API key and is not written to the D1 archive (that table
  * is keyed by topic, and a domain is not one). A cold answer costs one page
@@ -376,17 +384,25 @@ async function serveHackerNews(
   url: URL,
   kv: any,
   cacheSeconds: number,
-  source: typeof HCKRNEWS_SOURCE | typeof HCKR_SOURCE,
+  source:
+    | typeof HCKRNEWS_SOURCE
+    | typeof HCKR_SOURCE
+    | typeof CURRENT_EVENTS_SOURCE,
 ): Promise<Response> {
+  const rawLimit = url.searchParams.get("limit");
   const limit =
     source === HCKR_SOURCE
-      ? parseHckrLimit(url.searchParams.get("limit"))
-      : parseHckrNewsLimit(url.searchParams.get("limit"));
+      ? parseHckrLimit(rawLimit)
+      : source === CURRENT_EVENTS_SOURCE
+        ? parseCurrentEventsLimit(rawLimit)
+        : parseHckrNewsLimit(rawLimit);
   const images = url.searchParams.get("images") !== "0";
   const key =
     source === HCKR_SOURCE
       ? `${CACHE_PREFIX}hckr:${limit}`
-      : `${CACHE_PREFIX}hckrnews:${limit}:${images ? "img" : "noimg"}`;
+      : source === CURRENT_EVENTS_SOURCE
+        ? `${CACHE_PREFIX}current-events:${limit}`
+        : `${CACHE_PREFIX}hckrnews:${limit}:${images ? "img" : "noimg"}`;
   const seconds = Math.min(cacheSeconds, HCKRNEWS_MAX_CACHE_SECONDS);
 
   if (kv) {

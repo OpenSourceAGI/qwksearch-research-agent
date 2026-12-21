@@ -28,8 +28,10 @@ export type NewsArticle = {
  *   each story's preview image prefetched by the server.
  * - `hckr` — the most-upvoted Hacker News stories of the last day or so, read
  *   from hckrnews.com ("hckr news") and parsed with cheerio; no images.
+ * - `current-events` — the dated summaries on Wikipedia's Portal:Current_events,
+ *   one topic per story with each event's sources; no images, no API key.
  */
-export const TRENDING_NEWS_SOURCES = ['trending', 'hckrnews', 'hckr'] as const;
+export const TRENDING_NEWS_SOURCES = ['trending', 'hckrnews', 'hckr', 'current-events'] as const;
 
 export type TrendingNewsSource = (typeof TRENDING_NEWS_SOURCES)[number];
 
