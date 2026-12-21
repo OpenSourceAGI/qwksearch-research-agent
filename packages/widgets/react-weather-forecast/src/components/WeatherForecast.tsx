@@ -4,6 +4,7 @@ import type { DailyWeather, TemperatureUnit, WeatherForecastOptions, WindSpeedUn
 import { WeatherIcon } from '../icons/WeatherIcon';
 import { SunriseIcon, SunsetIcon, WindIcon } from '../icons/weather-icons';
 import { getDaySunTimes, getNextSunEvent, isSunUp, type NextSunEvent } from '../lib/sun';
+import { formatRainOutlook, getRainOutlook, RAIN_EVENT_HORIZON_HOURS } from '../lib/rain';
 
 type Props = WeatherForecastOptions & {
   className?: string;
@@ -231,11 +232,16 @@ const styles = {
 // Precipitation chance is only surfaced once it represents a meaningful risk.
 const RAIN_RISK_THRESHOLD = 2;
 
-function RainBadge({ probability, compact }: { probability?: number; compact?: boolean }) {
+function RainBadge({ probability, compact, title }: { probability?: number; compact?: boolean; title?: string }) {
   if (probability === undefined || probability === null || probability <= RAIN_RISK_THRESHOLD) return null;
   // The compact card puts the badge in a flex cell, where a leading space
   // would be trimmed, so it is spaced with a margin there instead.
-  if (compact) return <span style={{ ...styles.rain, marginLeft: 6 }}>{probability}%</span>;
+  if (compact)
+    return (
+      <span style={{ ...styles.rain, marginLeft: 6 }} title={title} data-testid="rain-badge">
+        {probability}%
+      </span>
+    );
   return <span style={styles.rain}> · {probability}% rain</span>;
 }
 
@@ -252,7 +258,13 @@ function SingleWeatherForecast(props: Props) {
     setUnit(props.temperatureUnit ?? 'fahrenheit');
   }, [props.temperatureUnit]);
 
-  const { data, loading, error } = useWeatherForecast({ ...props, temperatureUnit: unit });
+  // The rain outlook on the weather icon's hover looks 12 hours past the
+  // current one, so at least that many hourly entries are always fetched.
+  const { data, loading, error } = useWeatherForecast({
+    ...props,
+    temperatureUnit: unit,
+    forecastHours: Math.max(props.forecastHours ?? 24, RAIN_EVENT_HORIZON_HOURS + 1),
+  });
 
   // A ticking clock so the displayed current time stays accurate to the second.
   const [now, setNow] = useState(() => new Date());
@@ -322,6 +334,11 @@ function SingleWeatherForecast(props: Props) {
           .filter(Boolean)
           .join(' · ');
 
+  // Hover text for the weather icon (and the compact card's rain badge): the
+  // chance of rain over the next few hours and when it starts or stops. It is
+  // left off entirely when no rain is in the outlook.
+  const rainOutlook = formatRainOutlook(getRainOutlook(data.hourly, now, timezone, data.current));
+
   if (props.compact) {
     const today = data.daily[0];
     const windSpeedUnitLabel = WIND_SPEED_UNIT_LABELS[props.windSpeedUnit ?? 'mph'];
@@ -337,7 +354,13 @@ function SingleWeatherForecast(props: Props) {
         </div>
 
         <div style={styles.compactCell}>
-          <WeatherIcon condition={data.current.icon} width={20} height={20} title="Current weather" />
+          <WeatherIcon
+            condition={data.current.icon}
+            width={20}
+            height={20}
+            title={rainOutlook ?? 'Current weather'}
+            data-testid="current-weather-icon"
+          />
           <strong style={styles.compactTemp}>{data.current.temperature}</strong>
           {renderUnitSwitch(11)}
         </div>
@@ -347,7 +370,7 @@ function SingleWeatherForecast(props: Props) {
         {today && (
           <div style={{ ...styles.compactCell, gap: 0 }} title="Today's high and low">
             {today.max}&deg;<span style={{ opacity: 0.6 }}>&nbsp;/ {today.min}&deg;</span>
-            <RainBadge probability={today.precipitationProbabilityMax} compact />
+            <RainBadge probability={today.precipitationProbabilityMax} compact title={rainOutlook} />
           </div>
         )}
 
@@ -416,7 +439,13 @@ function SingleWeatherForecast(props: Props) {
           {timezone ? ` · ${timezone}` : ''}
         </div>
         <div style={{ ...styles.row, marginTop: 8 }}>
-          <WeatherIcon condition={data.current.icon} width={28} height={28} title="Current weather" />
+          <WeatherIcon
+            condition={data.current.icon}
+            width={28}
+            height={28}
+            title={rainOutlook ?? 'Current weather'}
+            data-testid="current-weather-icon"
+          />
           <strong style={{ fontSize: 28 }}>{data.current.temperature}</strong>
           {renderUnitSwitch(14)}
         </div>

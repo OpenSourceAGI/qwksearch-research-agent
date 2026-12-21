@@ -33,3 +33,15 @@ export {
   type SunEventType,
 } from './lib/sun';
 export * from './components/WeatherForecast';
+export {
+  getRainOutlook,
+  formatRainOutlook,
+  describeRainEvent,
+  RAIN_OUTLOOK_WINDOWS,
+  RAIN_OUTLOOK_MIN_CHANCE,
+  RAIN_LIKELY_CHANCE,
+  RAIN_EVENT_HORIZON_HOURS,
+  type RainOutlook,
+  type RainOutlookWindow,
+  type RainOutlookEvent,
+} from './lib/rain';
