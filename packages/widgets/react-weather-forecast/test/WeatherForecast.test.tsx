@@ -359,3 +359,52 @@ describe('<WeatherForecast />', () => {
     expect(await screen.findByText('Nowhere')).toBeTruthy();
   });
 });
+
+describe('rain outlook on hover', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  function hourly(chances: number[]) {
+    return chances.map((chance, index) => ({
+      time: `2024-01-01T${String(12 + index).padStart(2, '0')}:00`,
+      temperature: 70,
+      weatherCode: 3,
+      icon: 'clouds' as const,
+      precipitationProbability: chance,
+    }));
+  }
+
+  it('puts the coming rain on the compact card\'s weather icon and rain badge', async () => {
+    // 12:10 PM CST, so the 12:00 entry is the current hour.
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2024-01-01T18:10:00Z') });
+    vi.spyOn(forecastApi, 'getWeatherForecast').mockResolvedValue(
+      forecast({ hourly: hourly([0, 0, 30, 65, 65, 0, 0, 0, 0, 0, 0, 0]) })
+    );
+
+    render(<WeatherForecast latitude={1} longitude={2} compact />);
+
+    const icon = await screen.findByTestId('current-weather-icon');
+    expect(icon.querySelector('title')?.textContent).toMatch(/^Rain likely in 3 hours \(65%\)\nChance of rain:\n {2}next 3 hours: 30%/);
+    expect(screen.getByTestId('rain-badge').getAttribute('title')).toMatch(/^Rain likely in 3 hours/);
+  });
+
+  it('leaves the hover plain when no rain is coming', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2024-01-01T18:10:00Z') });
+    vi.spyOn(forecastApi, 'getWeatherForecast').mockResolvedValue(forecast({ hourly: hourly(Array(12).fill(0)) }));
+
+    render(<WeatherForecast latitude={1} longitude={2} compact />);
+
+    const icon = await screen.findByTestId('current-weather-icon');
+    expect(icon.querySelector('title')?.textContent).toBe('Current weather');
+  });
+
+  it('always fetches enough hours to look 12 hours ahead', async () => {
+    const spy = vi.spyOn(forecastApi, 'getWeatherForecast').mockResolvedValue(forecast());
+
+    render(<WeatherForecast latitude={1} longitude={2} compact forecastHours={6} />);
+
+    await screen.findByTestId('current-weather-icon');
+    expect(spy.mock.calls[0][0]).toMatchObject({ forecastHours: 13 });
+  });
+});

@@ -54,6 +54,12 @@ export const NEWS_PROVIDERS: readonly NewsProvider[] = [
     description: 'Top Hacker News stories by points, from hckrnews.com',
     fetch: viaWorker('hckr'),
   },
+  {
+    id: 'current-events',
+    label: 'Current events',
+    description: 'Wikipedia’s Portal:Current events, with each story’s sources',
+    fetch: viaWorker('current-events'),
+  },
 ];
 
 /** Provider shown when the user has not chosen one — what the widget always showed. */

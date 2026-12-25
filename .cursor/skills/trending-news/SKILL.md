@@ -109,6 +109,13 @@ deliberate:
   parses to nothing falls through to the daily ranking, and an explicit `?topic=` wins
   over `?topics=`.
 
+**Wikipedia current events.** `source: 'current-events'` (server:
+`?source=current-events`) parses https://en.wikipedia.org/wiki/Portal:Current_events with
+cheerio in `src/server/current-events.ts`. Each `div.current-events-main` is a day; any
+`li` whose own text holds an external link is an event, and the wiki-linked `li`s around
+it are its story. The answer is one topic per story per day, each event an article whose
+`url` is its first source and `source` the source names. No images, no API key.
+
 **Yesterday's data.** Wikipedia pageviews lag about a day, so the worker deliberately
 requests **yesterday's** UTC date.
 

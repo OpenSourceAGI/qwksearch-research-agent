@@ -91,6 +91,16 @@ with `Intl.DateTimeFormat` in `data.location.timezone`. The full card shows the 
 (the first bold, with a countdown) and `↑/↓` per daily row; the compact card shows only the next
 event. `showSunTimes={false}` hides all of it.
 
+Rain outlook comes from `src/lib/rain.ts`. `getRainOutlook(hourly, now, timeZone, current)`
+starts at the hourly entry covering `now` (naive local strings compared to
+`toZonedIsoMinutes(now, zone)`), lists the peak chance over the next 1/2/3/5/10 hours when it is
+above 10%, and finds when rain reaches 50% (`start`) or, if it is raining now (current rain,
+showers, a wet WMO code, or ≥50% this hour), when it drops below (`end`) within 12 hours. It
+returns `null` when none of that applies. `formatRainOutlook` turns it into the multi-line hover
+text set as the current weather icon's SVG `<title>` (both layouts) and as the compact rain
+badge's `title`; with no outlook the icon keeps `Current weather`. The component always fetches
+at least 13 hourly entries so the 12-hour look-ahead has data.
+
 Data: `WeatherForecastData { location, current, hourly[], daily[] }` with
 `CurrentWeather { time, temperature, weatherCode, icon, isDay?, rain?, showers?,
 snowfall?, windSpeed? }`, `HourlyWeather` (adds `precipitationProbability`) and

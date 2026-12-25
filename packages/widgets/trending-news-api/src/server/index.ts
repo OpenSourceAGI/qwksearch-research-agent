@@ -15,6 +15,11 @@
 
 import { HCKRNEWS_SOURCE, getHckrNewsHeadlines, parseHckrNewsLimit } from './hckrnews';
 import { HCKR_SOURCE, getHckrHeadlines, parseHckrLimit } from './hckr';
+import {
+  CURRENT_EVENTS_SOURCE,
+  getCurrentEventsHeadlines,
+  parseCurrentEventsLimit,
+} from './current-events';
 import type {
   TrendingNewsWireArticle,
   TrendingNewsWireResponse,
@@ -24,6 +29,7 @@ import type {
 
 export * from './hckrnews';
 export * from './hckr';
+export * from './current-events';
 export type {
   TrendingNewsWireArticle,
   TrendingNewsWireResponse,
@@ -572,6 +578,9 @@ export async function getTopicHeadlines(
  * - `GET /?source=hckr` — the most-upvoted stories on hckrnews.com ("hckr
  *   news"), parsed with cheerio (`?limit=` stories, default 20, by points).
  *   No images, no News API key.
+ * - `GET /?source=current-events` — Wikipedia's Portal:Current_events, parsed
+ *   with cheerio (`?limit=` stories, default 25): one topic per story per day,
+ *   each event with its source links. No images, no News API key.
  *
  * Always answers with JSON, including for failures, so a widget that only
  * reads `error` never has to parse an HTML error page.
@@ -621,6 +630,25 @@ export async function handleTrendingNewsRequest(
       return jsonResponse(
         {
           error: 'Failed to fetch hckr news headlines',
+          details: e instanceof Error ? e.message : String(e),
+        },
+        502
+      );
+    }
+  }
+
+  if (params.get('source') === CURRENT_EVENTS_SOURCE) {
+    try {
+      return jsonResponse(
+        await getCurrentEventsHeadlines({
+          limit: parseCurrentEventsLimit(params.get('limit')),
+          fetchImpl,
+        })
+      );
+    } catch (e) {
+      return jsonResponse(
+        {
+          error: 'Failed to fetch Wikipedia current events',
           details: e instanceof Error ? e.message : String(e),
         },
         502

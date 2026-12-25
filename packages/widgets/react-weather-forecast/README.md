@@ -38,6 +38,9 @@ React weather forecast component using Open-Meteo for current, hourly, and daily
 - Next days forecast.
 - Sunrise and sunset, computed on the device with [SunCalc](https://www.npmx.dev/package/suncalc)
   (no API call), with whichever comes next highlighted and a countdown to it.
+- Rain outlook on hover: the weather icon's hover text lists the chance of rain
+  over the next 1, 2, 3, 5 and 10 hours (when above 10%) and says when rain is
+  likely to start, or stop if it is already raining, within 12 hours.
 - Four weather upstreams tried in order, four IP geolocation upstreams behind that.
 - Every request validated before it is sent, retried with backoff when it can recover.
 - A resolved location cached for 12 hours, so a refreshing widget never spends a
@@ -212,6 +215,29 @@ getDaySunTimes('2027-01-15', 37.3688, -122.0363, 'America/Los_Angeles');
 `null` means the event does not happen (SunCalc's Invalid Date is never passed
 on). `getSunSummary(now, lat, lng)` returns today's times, the next event and
 `isUp` in one call.
+
+## Rain outlook
+
+Hovering the current weather icon (and, on the compact card, today's blue rain
+percentage) shows the short-term rain outlook from the hourly forecast:
+
+```text
+Rain likely in 3 hours (65%)
+Chance of rain:
+  next 3 hours: 30%
+  next 5 hours: 65%
+  next 10 hours: 65%
+```
+
+- A window (1, 2, 3, 5 or 10 hours from the current hour) is listed only when
+  its highest chance is above 10%.
+- Rain counts as likely at 50%. When it is not raining, the first line says how
+  many hours until rain is likely, looking up to 12 hours ahead. When it is
+  raining now, it says when rain should end, or that it continues for 12 hours.
+- With no rain in the outlook the icon keeps its plain `Current weather` hover.
+
+The widget always requests at least 13 hourly entries so the 12-hour look-ahead
+has data. The logic is exported as `getRainOutlook` and `formatRainOutlook`.
 
 ## Direct API usage
 
