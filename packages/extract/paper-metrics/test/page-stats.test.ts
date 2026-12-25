@@ -61,6 +61,18 @@ describe("pageStats", () => {
   it("counts author-date citations", () => {
     expect(countAuthorDateCitations("As Smith (2004) and (Jones and Lee 1999a; Park 2001) show.")).toBe(3)
   })
+
+  it("counts an ordinary table and returns quickly on a page of blank lines", () => {
+    expect(pageStats("| a | b |\n| --- | --- |\n| 1 | 2 |\n").tables).toBe(1)
+    expect(pageStats("  | :--- | ---: |\n| left | right |\n").tables).toBe(1)
+
+    const blankLines = "\n".repeat(4000)
+    const started = Date.now()
+    const stats = pageStats(`Intro paragraph.\n${blankLines}Closing paragraph.\n`)
+    expect(readableProse(blankLines)).toBe(blankLines)
+    expect(stats.tables).toBe(0)
+    expect(Date.now() - started).toBeLessThan(1000)
+  })
 })
 
 describe("pageInfoRows", () => {

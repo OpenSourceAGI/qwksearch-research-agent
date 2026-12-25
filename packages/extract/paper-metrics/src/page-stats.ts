@@ -41,6 +41,23 @@ const HAS_WORD = /[\p{L}\p{N}]/u
 const AUTHOR_DATE =
   /(?:\((?:cf\. |see )?|; )\p{Lu}[\p{L}'’.-]+(?: (?:et al\.|and|&) \p{Lu}[\p{L}'’.-]*)?,? \d{4}[a-z]?(?=[;,:)])|\p{Lu}[\p{L}'’.-]+(?: et al\.)?(?:'s|’s)? \(\d{4}[a-z]?[,)]/gu
 const FENCE = /^(```|~~~)[^\n]*\n[\s\S]*?^\1[ \t]*$/gm
+/**
+ * Horizontal whitespace only. `\s` matches line breaks, and with the `m` flag
+ * `^\s*` retries from every line and can rescan the rest of the page, which is
+ * quadratic (the table rule below is worse, because several `\s*` groups overlap).
+ */
+const HSPACE = "[^\\S\\n\\r\\u2028\\u2029]"
+const IMPORT_EXPORT = new RegExp(`^${HSPACE}*(import|export)\\s.*$`, "gm")
+const TABLE_ROW = new RegExp(`^${HSPACE}*\\|.*$`, "gm")
+const LIST_OR_QUOTE = new RegExp(
+  `^${HSPACE}*[-*+]\\s+|^${HSPACE}*\\d+[.)]\\s+|^${HSPACE}*>\\s?`,
+  "gm",
+)
+/** GFM delimiter row, kept on one line so a match cannot walk across line breaks. */
+const TABLE_RULE = new RegExp(
+  `^${HSPACE}*(?:\\|${HSPACE}*)?:?-{3,}:?${HSPACE}*(?:\\|${HSPACE}*:?-{3,}:?${HSPACE}*)+(?:\\|${HSPACE}*)?$`,
+  "gm",
+)
 
 /** Number of author-date citations in `text`, `(Smith 2004; Lee 1999)` counting as two. */
 export function countAuthorDateCitations(text: string): number {
@@ -52,7 +69,7 @@ function proseOf(markdown: string): string {
   return markdown
     .replace(FENCE, " ")
     .replace(/^---\n[\s\S]*?\n---\n/, " ")
-    .replace(/^\s*(import|export)\s.*$/gm, " ")
+    .replace(IMPORT_EXPORT, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/<[^>]+>/g, " ")
@@ -70,10 +87,10 @@ export function readableProse(markdown: string): string {
   return markdown
     .replace(FENCE, "\n\n")
     .replace(/^---\n[\s\S]*?\n---\n/, "\n\n")
-    .replace(/^\s*(import|export)\s.*$/gm, "")
+    .replace(IMPORT_EXPORT, "")
     .replace(/^\s{0,3}#{1,6}\s.*$/gm, "\n")
-    .replace(/^\s*\|.*$/gm, "")
-    .replace(/^\s*[-*+]\s+|^\s*\d+[.)]\s+|^\s*>\s?/gm, "")
+    .replace(TABLE_ROW, "")
+    .replace(LIST_OR_QUOTE, "")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[\^[^\]]+\]:?/g, "")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
@@ -113,7 +130,7 @@ export function pageStats(markdown: string, toc: ReadonlyArray<{ depth: number }
     headings: toc.length,
     links: withoutCode.match(/(?<!!)\[[^\]]+\]\([^)]+\)/g)?.length ?? 0,
     figures: (withoutCode.match(/!\[[^\]]*\]\([^)]+\)/g)?.length ?? 0) + (withoutCode.match(/<img\b/gi)?.length ?? 0),
-    tables: withoutCode.match(/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/gm)?.length ?? 0,
+    tables: withoutCode.match(TABLE_RULE)?.length ?? 0,
     codeBlocks: markdown.match(FENCE)?.length ?? 0,
     citations: countAuthorDateCitations(withoutCode) + (withoutCode.match(/\[\^[^\]]+\](?!:)/g)?.length ?? 0),
     highlights: withoutCode.match(/==(?=\S)[\s\S]*?\S==/g)?.length ?? 0,
