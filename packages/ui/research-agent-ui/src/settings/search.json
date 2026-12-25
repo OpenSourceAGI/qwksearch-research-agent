@@ -277,13 +277,14 @@
     "key": "trendingNewsSource",
     "type": "select",
     "required": false,
-    "description": "Where the news widget's headlines come from: the daily trending topics, the Hacker News front page (scraped from hckrnews.com, with a preview image for each story), or hckr news's top stories by points. The cog on the news card changes the same setting.",
+    "description": "Where the news widget's headlines come from: the daily trending topics, the Hacker News front page (scraped from hckrnews.com, with a preview image for each story), hckr news's top stories by points, or Wikipedia's Portal:Current events. The cog on the news card changes the same setting.",
     "default": "trending",
     "scope": "client",
     "options": [
       { "name": "Trending topics (default)", "value": "trending" },
       { "name": "Hacker News (hckrnews.com)", "value": "hckrnews" },
-      { "name": "hckr news top stories (hckrnews.com)", "value": "hckr" }
+      { "name": "hckr news top stories (hckrnews.com)", "value": "hckr" },
+      { "name": "Wikipedia current events", "value": "current-events" }
     ]
   },
   {

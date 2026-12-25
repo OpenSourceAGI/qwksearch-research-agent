@@ -220,6 +220,7 @@ function topicMeta(topic: TrendingTopic): string {
 function defaultHeading(source: string | undefined): string {
   if (source === 'hckrnews') return 'Hacker News';
   if (source === 'hckr') return 'hckr news';
+  if (source === 'current-events') return 'Current Events';
   if (source === 'custom_topics') return 'Your Topics';
   return 'Trending';
 }

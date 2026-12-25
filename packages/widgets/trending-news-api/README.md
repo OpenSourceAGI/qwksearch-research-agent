@@ -151,7 +151,15 @@ npm run build
     discussion URL and when they were posted; there are no images. The parsed page is cached in
     memory for five minutes, and a stale copy is served if a refresh fails. Needs no News API key.
 
-On the client, pass `source="hckrnews"` or `source="hckr"` to `<TrendingNews />` (or
+  - `GET /?source=current-events` — the dated news summaries on Wikipedia's
+    [Portal:Current events](https://en.wikipedia.org/wiki/Portal:Current_events) (`?limit=` stories,
+    default 25, capped at 80), parsed with cheerio. Each story of each day ("Russian invasion of
+    Ukraine", or the category such as "Disasters and accidents" when an event has no story) is one
+    topic; its articles are the event sentences, linked to their first source, with the source names
+    ("Reuters, AP") and the day as `published_at`. No images. The parsed page is cached in memory
+    for ten minutes, and a stale copy is served if a refresh fails. Needs no News API key.
+
+On the client, pass `source="hckrnews"`, `source="hckr"` or `source="current-events"` to `<TrendingNews />` (or
 `getTrendingNews`) to use them; the widget also warms each lead image in the browser cache as soon
 as the list arrives.
 
