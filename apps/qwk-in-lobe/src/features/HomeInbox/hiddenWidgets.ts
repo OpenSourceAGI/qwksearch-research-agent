@@ -29,6 +29,9 @@ export const hasVisibleRailWidget = ({
     if (hideRunning && key === 'running') return false;
     if (hideUnread && key === 'unread') return false;
     if (!usageActive && key === 'usage') return false;
+    // Suggestions sit at the bottom of the main column, never in the rail, so
+    // they must not hold an otherwise empty rail open.
+    if (key === 'suggestions') return false;
 
     return !hiddenWidgets.includes(key);
   });

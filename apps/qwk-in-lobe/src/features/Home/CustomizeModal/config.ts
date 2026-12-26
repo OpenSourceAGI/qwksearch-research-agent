@@ -29,8 +29,8 @@ export type HomeWidgetKey = (typeof HOME_WIDGET_KEYS)[number];
  * it rather than by recalling a category name.
  *
  * That makes membership a fact about the page, not a taste call: the main
- * column carries the agent feeds and the two task blocks, and the rail carries
- * goals, news and suggestions (`RAIL_INBOX_PROPS` hides needs-you, running and
+ * column carries the agent feeds, the two task blocks and the suggestions at
+ * its bottom, and the rail carries goals and news (`RAIL_INBOX_PROPS` hides needs-you, running and
  * unread from the rail; `ownsRailSections` decides the rest). A widget that
  * moves columns must move groups with it.
  *
@@ -38,9 +38,9 @@ export type HomeWidgetKey = (typeof HOME_WIDGET_KEYS)[number];
  * and scanning Home walk the same path.
  */
 export const HOME_WIDGET_GROUPS = [
-  { key: 'agent', widgets: ['unread', 'needsYou', 'running', 'recents'] },
+  { key: 'agent', widgets: ['unread', 'needsYou', 'running', 'recents', 'suggestions'] },
   { key: 'task', widgets: ['tasks', 'scheduledTasks'] },
-  { key: 'rail', widgets: ['goals', 'news', 'usage', 'suggestions'] },
+  { key: 'rail', widgets: ['goals', 'news', 'usage'] },
 ] as const satisfies ReadonlyArray<{ key: string; widgets: readonly HomeWidgetKey[] }>;
 
 export type HomeWidgetGroupKey = (typeof HOME_WIDGET_GROUPS)[number]['key'];
