@@ -529,22 +529,21 @@ const HomeModeContent = memo<HomeModeContentProps>(({ inlineRail, mode, onSugges
     });
 
     // The empty short-circuit predates the fold-in: with the rail open it only
-    // skips the main column's own blocks, while news and suggestions live on in
-    // the rail. Folded, it would swallow them too — news needs no activity to
-    // exist. Mirror the expanded page instead: suggestions first, then whatever
-    // folded in (both sections render null when there is nothing to carry).
+    // skips the main column's own blocks, while news lives on in the rail.
+    // Folded, it would swallow it too — news needs no activity to exist. So the
+    // starters come first, then whatever folded in, then the suggestions that
+    // always close the main column (each renders null with nothing to carry).
     if (state === 'empty') {
       // The starters are what the recents section shows when it has nothing to
       // list, so switching that section off takes them with it.
       const starters = recentsHidden ? null : <EmptySuggestions onSelect={onSuggestionSelect} />;
 
-      if (!inlineRail) return starters;
-
+      // Suggestions always close the main column: they are not a rail widget.
       return (
         <Flexbox gap={32}>
           {starters}
-          <HomeInbox inlineRail variant={'main'} />
-          <Recommendations variant={'main'} />
+          {inlineRail && <HomeInbox inlineRail variant={'main'} />}
+          {isLogin && <Recommendations variant={'main'} />}
         </Flexbox>
       );
     }
@@ -589,7 +588,7 @@ const HomeModeContent = memo<HomeModeContentProps>(({ inlineRail, mode, onSugges
             )}
           </GroupBlock>
         )}
-        {inlineRail && <Recommendations variant={'main'} />}
+        {isLogin && <Recommendations variant={'main'} />}
       </Flexbox>
     );
   }
@@ -611,7 +610,13 @@ const HomeModeContent = memo<HomeModeContentProps>(({ inlineRail, mode, onSugges
       </Flexbox>
     );
 
-    if (!inlineRail) return taskBlocks;
+    if (!inlineRail)
+      return (
+        <Flexbox gap={32}>
+          {taskBlocks}
+          <Recommendations variant={'main'} />
+        </Flexbox>
+      );
 
     // The rail's sections sit beside task mode while it is open, so a folded
     // rail must not take them away here either: goals and reports above the

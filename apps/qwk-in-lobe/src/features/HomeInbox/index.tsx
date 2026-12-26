@@ -255,7 +255,7 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
       <Flexbox gap={12}>
         <BriefCardSkeleton />
         <BriefCardSkeleton />
-        <Recommendations variant={variant} />
+        {variant === 'default' && <Recommendations />}
       </Flexbox>
     );
   }
@@ -503,7 +503,7 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
     });
   }
 
-  // The rail's LAST card, below even the suggestions: usage is passive
+  // The rail's LAST card: usage is passive
   // reference data, glanceable but never urgent, so it sits under everything
   // that reports actual work. Same shell as every other rail widget.
   const usageCard =
@@ -519,13 +519,8 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
   if (visibleSections.length === 0) {
     if (isMain) return null;
 
-    if (isRail)
-      return recommendationsVisible || usageCard ? (
-        <Flexbox gap={12}>
-          {recommendationsVisible && <Recommendations variant={'rail'} />}
-          {usageCard}
-        </Flexbox>
-      ) : null;
+    // Suggestions live at the bottom of the main column, not in the rail.
+    if (isRail) return usageCard || null;
 
     // With no titled block above it, the bare recommendations list doesn't need
     // the full section gap below the input area — offset the parent's gap so it
@@ -607,7 +602,7 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
         },
       )}
 
-      {!isMain && <Recommendations variant={variant} />}
+      {variant === 'default' && <Recommendations />}
       {usageCard}
     </Flexbox>
   );

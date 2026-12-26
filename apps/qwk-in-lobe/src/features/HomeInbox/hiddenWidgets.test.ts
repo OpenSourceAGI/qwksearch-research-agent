@@ -86,6 +86,14 @@ describe('hasVisibleRailWidget', () => {
     ).toBe(false);
   });
 
+  // Suggestions render at the bottom of the main column, so leaving them on
+  // must not keep an otherwise empty rail on screen.
+  it('does not count suggestions as a rail widget', () => {
+    expect(
+      hasVisibleRailWidget({ ...railColumn, hiddenWidgets: ['goals', 'running', 'news'] }),
+    ).toBe(false);
+  });
+
   it('drops the rail when every widget is off', () => {
     expect(
       hasVisibleRailWidget({
