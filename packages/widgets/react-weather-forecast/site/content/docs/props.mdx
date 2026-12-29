@@ -5,7 +5,7 @@ icon: SlidersHorizontal
 ---
 
 The component, the hook and `getWeatherForecast` take the same options. The
-component adds `compact`, `showSunTimes`, `className` and `style`.
+component adds `compact`, `showSunTimes`, `showChart`, `className` and `style`.
 
 ## Location
 
@@ -49,4 +49,5 @@ component adds `compact`, `showSunTimes`, `className` and `style`.
 | --- | --- | --- | --- |
 | `compact` | `boolean` | `false` | The one-row card. |
 | `showSunTimes` | `boolean` | `true` | Sunrise and sunset, computed on the device from the coordinates. The next one is highlighted. See [Variants](/docs/variants#sunrise-and-sunset). |
+| `showChart` | `boolean` | `true` | On the full card, chart temperature and precipitation risk over the hours and days. Hover shows a tooltip. Ignored on the compact card. |
 | `className`, `style` | | | On the card's root. |

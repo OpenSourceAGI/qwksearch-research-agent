@@ -11,13 +11,20 @@ and the [Storybook](/storybook/index.html) has each variant with controls.
 ## Full card
 
 The default: the place and its local time, the current temperature with a
-°F/°C switch, the next hours (scrolling sideways) and one row per day.
+°F/°C switch, a chart of temperature and precipitation risk (hover a time for
+the values), the next hours (scrolling sideways) and one row per day.
 
 <WeatherPreview />
 
 ```tsx
 <WeatherForecast forecastDays={5} forecastHours={12} />
 ```
+
+The chart uses the same live hourly and daily forecast as the lists. **Hours**
+plots temperature and precipitation chance for each hour; **Days** plots each
+day's high, low and peak rain chance. Hover a point for the time, temperature
+and precipitation risk. Hide it with `showChart={false}`. The compact card
+never shows the chart.
 
 ## Compact card
 

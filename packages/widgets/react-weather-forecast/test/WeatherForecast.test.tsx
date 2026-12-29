@@ -66,7 +66,7 @@ describe('<WeatherForecast />', () => {
     render(<WeatherForecast latitude={1} longitude={2} />);
 
     expect(await screen.findByText('Austin, Texas')).toBeTruthy();
-    expect(screen.getByText('72')).toBeTruthy();
+    expect(screen.getByText('72', { selector: 'strong' })).toBeTruthy();
   });
 
   it('renders the next hours and next days sections', async () => {
@@ -76,9 +76,50 @@ describe('<WeatherForecast />', () => {
 
     expect(await screen.findByText('Next hours')).toBeTruthy();
     expect(screen.getByText('Next days')).toBeTruthy();
+    expect(screen.getByTestId('weather-chart')).toBeTruthy();
     // Precipitation is only surfaced when the chance is non-zero.
     expect(screen.getByText('40%')).toBeTruthy();
-    expect(screen.queryByText('0%')).toBeNull();
+    // The chart's 0% axis label is expected; hourly cards still hide a 0% chance.
+    expect(screen.queryByText('0% rain')).toBeNull();
+  });
+
+  it('shows a hover tooltip on the forecast chart', async () => {
+    vi.spyOn(forecastApi, 'getWeatherForecast').mockResolvedValue(forecast());
+
+    render(<WeatherForecast latitude={1} longitude={2} />);
+
+    const svg = (await screen.findByTestId('weather-chart-svg')) as unknown as SVGSVGElement;
+    svg.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        width: 640,
+        height: 188,
+        right: 640,
+        bottom: 188,
+        x: 0,
+        y: 0,
+        toJSON() {
+          return {};
+        },
+      }) as DOMRect;
+    fireEvent.mouseMove(svg, { clientX: 600, clientY: 80 });
+
+    const tooltip = screen.getByTestId('weather-chart-tooltip');
+    expect(tooltip.textContent).toMatch(/68°F/);
+    expect(tooltip.textContent).toMatch(/40%/);
+  });
+
+  it('hides the chart on the compact card and when showChart is false', async () => {
+    vi.spyOn(forecastApi, 'getWeatherForecast').mockResolvedValue(forecast());
+
+    const { rerender } = render(<WeatherForecast latitude={1} longitude={2} compact />);
+    await screen.findByText('Austin, Texas');
+    expect(screen.queryByTestId('weather-chart')).toBeNull();
+
+    rerender(<WeatherForecast latitude={1} longitude={2} showChart={false} />);
+    await screen.findByText('Next hours');
+    expect(screen.queryByTestId('weather-chart')).toBeNull();
   });
 
   it('toggles the temperature unit when the F/C switch is clicked', async () => {

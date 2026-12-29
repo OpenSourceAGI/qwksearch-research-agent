@@ -33,6 +33,14 @@ export {
   type SunEventType,
 } from './lib/sun';
 export * from './components/WeatherForecast';
+export { WeatherChart } from './components/WeatherChart';
+export {
+  hourlyChartPoints,
+  dailyChartPoints,
+  temperatureDomain,
+  nearestIndex,
+  type ChartPoint,
+} from './lib/chart';
 export {
   getRainOutlook,
   formatRainOutlook,
