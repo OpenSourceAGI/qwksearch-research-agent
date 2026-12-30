@@ -5,6 +5,7 @@ import { WeatherIcon } from '../icons/WeatherIcon';
 import { SunriseIcon, SunsetIcon, WindIcon } from '../icons/weather-icons';
 import { getDaySunTimes, getNextSunEvent, isSunUp, type NextSunEvent } from '../lib/sun';
 import { formatRainOutlook, getRainOutlook, RAIN_EVENT_HORIZON_HOURS } from '../lib/rain';
+import { WeatherChart } from './WeatherChart';
 
 type Props = WeatherForecastOptions & {
   className?: string;
@@ -16,6 +17,12 @@ type Props = WeatherForecastOptions & {
    * highlighted; the full card also lists them for each day.
    */
   showSunTimes?: boolean;
+  /**
+   * default=true On the full card, plot temperature and precipitation risk
+   * over the hourly and daily forecast. Hovering a time shows that step's
+   * values. The compact card never shows the chart.
+   */
+  showChart?: boolean;
 };
 
 const WIND_SPEED_UNIT_LABELS: Record<WindSpeedUnit, string> = {
@@ -470,6 +477,15 @@ function SingleWeatherForecast(props: Props) {
           </div>
         )}
       </div>
+
+      {props.showChart !== false && (
+        <WeatherChart
+          hourly={data.hourly}
+          daily={data.daily}
+          forecastHours={props.forecastHours ?? 12}
+          temperatureUnit={unit}
+        />
+      )}
 
       <div style={{ marginTop: 20 }}>
         <h4 style={{ margin: '0 0 10px 0' }}>Next hours</h4>
