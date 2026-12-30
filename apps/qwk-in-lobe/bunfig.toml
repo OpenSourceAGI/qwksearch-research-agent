@@ -1,3 +1,11 @@
+[install]
+# No lockfile here (pnpm-workspace.yaml has `lockfile: false`), so every deploy
+# resolves the newest matching versions. On 2026-12-29 a Workers Build resolved
+# ai@7.1.22 seconds after it was published, before its tarball and its new
+# @ai-sdk/gateway@4.0.182 dependency had reached the registry CDN, and the
+# install failed with a 404. Skip versions younger than one day.
+minimumReleaseAge = 86400
+
 [install.cache]
 # Workers Builds restores a dependency cache that can come back partial
 # (three-stdlib missing files broke the SPA build). Always fetch fresh tarballs.
