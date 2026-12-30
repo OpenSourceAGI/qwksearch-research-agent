@@ -46,8 +46,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The full card: current conditions, the next hours and the next days. */
+/** The full card: current conditions, the forecast chart, the next hours and the next days. */
 export const Default: Story = {};
+
+/** `showChart={false}` hides the temperature and precipitation chart. */
+export const WithoutChart: Story = {
+  args: { showChart: false },
+};
 
 /**
  * `compact`: the one-row card the qwksearch homepage uses. Place, current

@@ -1,6 +1,6 @@
 ---
 name: weather-forecast
-description: Guide to react-weather-forecast (packages/widgets/react-weather-forecast, published as use-weather-forecast), the Open-Meteo weather widget — getWeatherForecast and its location resolution (explicit coordinates, a geo Worker, or ipwho.is), getClientLocation, the useWeatherForecast hook, the WeatherForecast component and its compact mode, the WMO-code-to-icon mapping, the 12-hour location cache and 30-minute forecast cache in localStorage, and the bundled Cloudflare geo Worker. Use when embedding or restyling the weather widget, when it resolves the wrong location or rate-limits (429), when adding a weather condition or icon, or when deploying the geo Worker.
+description: Guide to react-weather-forecast (packages/widgets/react-weather-forecast, published as use-weather-forecast), the Open-Meteo weather widget — getWeatherForecast and its location resolution (explicit coordinates, a geo Worker, or ipwho.is), getClientLocation, the useWeatherForecast hook, the WeatherForecast component and its compact mode, the full-card temperature and precipitation chart with hover tooltips, the WMO-code-to-icon mapping, the 12-hour location cache and 30-minute forecast cache in localStorage, and the bundled Cloudflare geo Worker. Use when embedding or restyling the weather widget, when it resolves the wrong location or rate-limits (429), when adding a weather condition or icon, or when deploying the geo Worker.
 ---
 
 # Working With react-weather-forecast
@@ -68,7 +68,7 @@ default chain — requesting it raises the permission prompt. Put it first expli
 | `reloadAttempts` | `2` | Whole reloads after a load that failed on every provider; `0` shows the error at once |
 | `reloadDelay` | `3000` | Milliseconds before the first reload, doubling after that |
 
-The component adds `className`, `style`, `compact` and `showSunTimes` (default `true`).
+The component adds `className`, `style`, `compact`, `showSunTimes` (default `true`) and `showChart` (default `true`).
 
 `compact` is a single fluid row, 36px tall (`COMPACT_ROW_HEIGHT`): place, current
 temperature and the °F / °C switch, today's range, wind, clock and zone, the next sunrise
@@ -78,6 +78,14 @@ too narrow the trailing cells wrap onto a clipped second line — whole items dr
 end (date first, then the later days) instead of the card growing. Order the cells by
 priority for that reason. On the qwksearch homepage it sits below the chat input and the
 other widgets, so never let it grow a second line; trim or reorder content instead.
+
+The **full** card also draws a forecast chart (`src/components/WeatherChart.tsx`) from
+the same hourly and daily arrays the rest of the card uses — live Open-Meteo (or a
+fallback provider), never hardcoded sample numbers. **Hours** plots each hour's
+temperature as a line and precipitation chance as bars; **Days** plots daily high and
+low plus the day's peak rain chance. Hovering (or arrow-keying) a time shows a tooltip
+with that step's time, temperature and precipitation risk. `showChart={false}` hides
+it. The compact card never includes the chart, so the homepage row stays 36px.
 
 Sunrise and sunset come from `src/lib/sun.ts`, computed on the device with `suncalc` from
 `data.location.latitude/longitude` (no request, so every provider and cached forecast gets

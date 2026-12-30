@@ -36,6 +36,9 @@ React weather forecast component using Open-Meteo for current, hourly, and daily
 - Current weather.
 - Next hours forecast.
 - Next days forecast.
+- A forecast chart on the full card: hourly (or daily) temperature as a line and
+  precipitation risk as bars, with a hover tooltip for the time, temperature and
+  chance of rain.
 - Sunrise and sunset, computed on the device with [SunCalc](https://www.npmx.dev/package/suncalc)
   (no API call), with whichever comes next highlighted and a countdown to it.
 - Rain outlook on hover: the weather icon's hover text lists the chance of rain
@@ -238,6 +241,21 @@ Chance of rain:
 
 The widget always requests at least 13 hourly entries so the 12-hour look-ahead
 has data. The logic is exported as `getRainOutlook` and `formatRainOutlook`.
+
+## Forecast chart
+
+The full card (not `compact`) draws temperature and precipitation risk over
+the same hours and days the lists already show. Data comes from the live
+forecast, not a hardcoded place.
+
+- **Hours** (the default): each hour's temperature as a line, precipitation
+  chance as bars.
+- **Days**: each day's high and low, plus the day's peak rain chance.
+- Hover a time, or focus the chart and use the arrow keys, to see a tooltip
+  with the time, temperature and precipitation risk.
+
+Turn the chart off with `showChart={false}`. The compact homepage card never
+shows it.
 
 ## Direct API usage
 
